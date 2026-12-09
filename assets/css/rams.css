@@ -332,6 +332,8 @@ input:focus-visible {
   text-transform: uppercase;
   padding: 3px 8px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hw-chip:hover {
@@ -875,6 +877,11 @@ input:focus-visible {
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
+  background-color: #F3F2EE;
+}
+
+html[data-theme="dark"] .media-plate.cad-plate img {
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.06);
 }
 
 .media-plate figcaption {

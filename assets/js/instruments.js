@@ -357,11 +357,12 @@
         parts = data;
         if (selWrap) {
           selWrap.innerHTML = "";
+          const shortNames = ["GEAR", "COUPLING", "MANIFOLD", "HEATSINK", "CLEVIS"];
           parts.forEach((p, idx) => {
             const b = document.createElement("button");
             b.type = "button";
             b.className = "hw-chip" + (idx === 0 ? " is-active" : "");
-            b.textContent = p.label.split("//")[0].trim();
+            b.textContent = shortNames[idx] || p.label.split("//")[0].trim();
             b.addEventListener("click", () => {
               activeIdx = idx;
               selWrap.querySelectorAll(".hw-chip").forEach((c) => c.classList.remove("is-active"));
