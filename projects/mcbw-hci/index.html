@@ -3,18 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Multimodal HCI &amp; Vision System (MCBW 2026) | Amin Rasti Pour</title>
+  <title>Multimodal HCI &amp; Vision: MCBW 2026 | Amin Rasti Pour</title>
   <meta name="description" content="Real-time multimodal human-computer interaction system exhibited at Munich Creative Business Week 2026, coupling 60 FPS OpenCV tracking with ESP32/Arduino ultrasonic and IR arrays over Serial/UDP.">
   <link rel="canonical" href="https://pxlphase.github.io/projects/mcbw-hci/">
 
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Multimodal HCI &amp; Vision System: MCBW 2026">
-  <meta property="og:description" content="60 FPS OpenCV optical-flow tracking fused with ESP32/Arduino ultrasonic and infrared sensor arrays over asynchronous Serial/UDP for TouchDesigner &amp; GLSL.">
-  <meta property="og:url" content="https://pxlphase.github.io/projects/mcbw-hci/">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/atelier-2027.css">
 </head>
 <body>
@@ -24,65 +19,53 @@
     <div class="header-inner">
       <a class="brand-lockup" href="/">
         <span class="logo-slot" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/>
-            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
-            <circle cx="15.8" cy="6.4" r="2.8" fill="#E86A33"/>
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.35"/>
+            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+            <circle cx="15.8" cy="6.4" r="2.7" fill="#E87A42"/>
           </svg>
         </span>
         <span>Amin Rasti Pour</span>
-        <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#work">Systems</a>
-        <a href="/projects/prompt-mixing/">← Prompt Mixing</a>
+        <a href="/#work">Work</a>
+        <a href="/#industrial">Industrial</a>
+        <a href="/#realtime">Real-Time</a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
-        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command index"><span>Index</span><kbd>⌘K</kbd></button>
-        <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
+        <button type="button" class="theme-btn" id="themeToggle"><span class="dot" aria-hidden="true"></span>Dark</button>
       </nav>
     </div>
   </header>
 
   <main class="studio-main">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Systems</a> / 04 MCBW 2026 HCI</div>
-      <h1>Multimodal HCI &amp; Vision System: MCBW 2026</h1>
+      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Work</a> / MCBW 2026</div>
+      <h1>Multimodal HCI &amp; Vision: MCBW 2026</h1>
       <p class="case-lede">
-        Real-time multimodal human-computer interaction prototype showcased at Munich Creative Business Week 2026, linking 60 FPS <code>OpenCV</code> perception and real-time procedural pipelines (<code>TouchDesigner</code>, <code>GLSL</code>) with calibrated <code>ESP32</code> and <code>Arduino</code> ultrasonic/infrared sensor arrays over a low-latency Python Serial/UDP interface.
+        Real-time multimodal interaction system exhibited at Munich Creative Business Week 2026, linking 60 FPS <code>OpenCV</code> perception and <code>TouchDesigner</code>/<code>GLSL</code> shaders with calibrated <code>ESP32</code> and <code>Arduino</code> sensor arrays over asynchronous Python Serial/UDP.
       </p>
 
-      <div class="cta-row">
-        <button
-          type="button"
-          class="btn btn-primary"
-          data-vimeo-id="1075174075"
-          data-vimeo-hash="7b1b4ac5b7"
-          data-vimeo-ratio="portrait"
-          data-vimeo-title="Fluid Canvas: Related Real-Time Vision-to-GLSL Tracking Capture (0:51)"
-        >
-          ▶ Live Vision-to-GLSL Capture (0:51)
-        </button>
-        <a class="btn" href="/#realtime">Real-Time Graphics Lab</a>
+      <div class="hero-links">
+        <a class="is-primary" href="/#realtime">Real-Time Graphics ↓</a>
       </div>
 
-      <div class="case-kpi-grid">
-        <div class="case-kpi"><span class="case-kpi-k">Vision Loop</span><span class="case-kpi-v">60 FPS (&lt;16.7 ms)</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">Transport</span><span class="case-kpi-v">115200 UART + Async UDP</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">Embedded Nodes</span><span class="case-kpi-v">ESP32 &amp; Arduino (C++)</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">Exhibition</span><span class="case-kpi-v">MCBW 2026, Munich</span></div>
+      <div class="case-meta-row">
+        <div><span class="cm-k">Vision Loop</span><span class="cm-v">60 FPS (&lt;16.7 ms)</span></div>
+        <div><span class="cm-k">Transport</span><span class="cm-v">115200 UART + UDP</span></div>
+        <div><span class="cm-k">Embedded</span><span class="cm-v">ESP32 &amp; Arduino</span></div>
+        <div><span class="cm-k">Venue</span><span class="cm-v">MCBW 2026, Munich</span></div>
       </div>
     </header>
 
     <section class="case-section">
       <div class="case-split">
-        <div class="case-col-label"><span>01</span>System Problem</div>
+        <div class="case-label">01 / System Problem</div>
         <div class="case-prose">
           <p>
-            Public exhibition venues break single-sensor interaction setups: camera tracking alone degrades under shifting daylight, cast shadows, and multi-visitor occlusion, while ultrasonic or infrared proximity sensors give reliable radial range without lateral velocity vectors or crowd flow.
+            Public venues break single-sensor tracking: camera pipelines drift under shifting daylight and occlusion, while ultrasonic or IR proximity nodes measure radial distance without lateral flow vectors.
           </p>
           <p>
-            To keep visual actuation locked at 60 FPS across continuous exhibition hours, the system fuses wide-field <code>OpenCV</code> optical flow and adaptive foreground presence with staggered hardware time-of-flight arrays, isolating real-time GPU rendering from microcontroller serial stalls through an asynchronous Python UDP bridge.
+            Fusing wide-field <code>OpenCV</code> optical flow with staggered microcontroller time-of-flight arrays over a non-blocking Python UDP bridge kept GPU rendering locked at 60 FPS across continuous exhibition hours.
           </p>
         </div>
       </div>
@@ -90,37 +73,17 @@
 
     <section class="case-section">
       <div class="case-split">
-        <div class="case-col-label"><span>02</span>Pipeline Specifications</div>
+        <div class="case-label">02 / Specifications</div>
         <div class="table-scroll">
           <table class="spec-table">
             <thead>
-              <tr>
-                <th>Subsystem</th>
-                <th>Engineering Specification</th>
-                <th class="num">Operating Envelope</th>
-              </tr>
+              <tr><th>Subsystem</th><th>Implementation</th><th class="num">Envelope</th></tr>
             </thead>
             <tbody>
-              <tr class="is-best">
-                <td>Computer-Vision Perception</td>
-                <td>Threaded <code>OpenCV</code> capture, adaptive MOG2 presence masks, dense Farnebäck optical flow</td>
-                <td class="num">60 FPS (16.67 ms budget)</td>
-              </tr>
-              <tr>
-                <td>Embedded Sensor Firmware</td>
-                <td><code>ESP32</code> &amp; <code>Arduino</code> C/C++ firmware polling staggered ultrasonic ToF + active IR gates</td>
-                <td class="num">115200 baud / Wi-Fi UDP</td>
-              </tr>
-              <tr>
-                <td>Signal Conditioning</td>
-                <td>Median-of-5 acoustic spike rejection + exponential moving average (EMA) smoothing + zone hysteresis</td>
-                <td class="num">&lt; 4.5 ms bridge jitter</td>
-              </tr>
-              <tr>
-                <td>Procedural GPU Output</td>
-                <td>Non-blocking localhost UDP datagrams feeding <code>TouchDesigner</code> CHOP/DAT uniforms &amp; <code>GLSL</code> shaders</td>
-                <td class="num">60 Hz locked rendering</td>
-              </tr>
+              <tr class="is-best"><td>Vision Perception</td><td>Threaded <code>OpenCV</code> capture, adaptive MOG2 masks, dense Farnebäck optical flow</td><td class="num">60 FPS (16.67 ms)</td></tr>
+              <tr><td>Sensor Firmware</td><td><code>ESP32</code> &amp; <code>Arduino</code> C/C++ polling staggered ultrasonic ToF + IR gates</td><td class="num">115200 baud / UDP</td></tr>
+              <tr><td>Conditioning</td><td>Median-of-5 spike rejection + EMA smoothing + zone hysteresis</td><td class="num">&lt; 4.5 ms jitter</td></tr>
+              <tr><td>GPU Output</td><td>Non-blocking localhost UDP datagrams into <code>TouchDesigner</code> &amp; <code>GLSL</code></td><td class="num">60 Hz locked</td></tr>
             </tbody>
           </table>
         </div>
@@ -129,44 +92,22 @@
 
     <section class="case-section">
       <div class="case-split">
-        <div class="case-col-label"><span>03</span>Field Failure Modes &amp; Mitigations</div>
+        <div class="case-label">03 / Field Notes</div>
         <div class="case-prose">
           <ul>
-            <li><strong>Ambient lighting drift breaking static background subtraction:</strong> Venue daylight shifts triggered false foreground floods on static reference frames; solved by gating adaptive MOG2 contours with dense optical-flow magnitude thresholds.</li>
-            <li><strong>Ultrasonic crosstalk and soft-fabric dropouts:</strong> Adjacent transducers firing simultaneously caused phantom close-range spikes while heavy coats dropped echoes to timeout. Mitigated with staggered C++ round-robin trigger timing, median-of-5 rejection, and active IR fallback below <code>50 cm</code>.</li>
-            <li><strong>Render-loop stutters from blocking UART reads:</strong> Reading serial synchronously inside the graphics host caused <code>20-50 ms</code> frame drops on buffer fragmentation; decoupling serial ingestion into an independent Python producer with watchdog auto-reconnect and fire-and-forget <code>UDP</code> packets kept shaders locked at 60 FPS.</li>
+            <li><strong>Daylight drift:</strong> Venue light shifts triggered false foreground floods on static reference frames; solved by gating MOG2 contours with optical-flow thresholds.</li>
+            <li><strong>Acoustic crosstalk:</strong> Simultaneous ultrasonic firing caused phantom spikes while heavy coats dropped echoes; solved with staggered round-robin triggers, median-of-5 filtering, and IR fallback under <code>50 cm</code>.</li>
+            <li><strong>Serial blocking:</strong> Synchronous UART reads caused <code>20-50 ms</code> frame drops; decoupling serial parsing into an async Python producer with fire-and-forget UDP kept shaders locked at 60 FPS.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
-      <div class="solver-left"><span class="status-dot optical" aria-hidden="true"></span><span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span></div>
-      <div class="solver-right"><button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button><button type="button" class="solver-btn" data-solver="vector">Vector</button><button type="button" class="solver-btn" data-solver="contour">Contour</button></div>
-    </div>
-
     <footer class="site-footer">
-      <a href="/projects/prompt-mixing/">← Previous: Prompt Mixing</a>
-      <a href="/">Back to Portfolio →</a>
+      <a href="/projects/prompt-mixing/">← Prompt Mixing</a>
+      <a href="/">Home →</a>
     </footer>
   </main>
-
-  <div class="modal-backdrop" id="captureModal" role="dialog" aria-modal="true" aria-label="High-resolution simulation capture">
-    <div class="capture-modal-frame">
-      <div class="capture-embed-box" id="captureEmbedBox"></div>
-      <div class="modal-bar">
-        <span id="captureTitle"></span>
-        <button type="button" class="modal-close" id="captureClose">Close [ESC]</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation command index">
-    <div class="cmd-dialog">
-      <div class="cmd-input-wrap"><span>INDEX &gt;</span><input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to system, case study, solver mode, or CV PDF..." autocomplete="off"></div>
-      <div class="cmd-list" id="cmdList"></div>
-    </div>
-  </div>
 
   <script type="module" src="/assets/js/atelier-studio.js"></script>
 </body>

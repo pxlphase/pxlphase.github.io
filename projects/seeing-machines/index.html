@@ -3,19 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seeing Machines: Multimodal RAG Case Study | Amin Rasti Pour</title>
-  <meta name="description" content="Multimodal RAG and VLM pareidolia benchmark over 346 synthetic generative frames combining SigLIP 2 with 4-bit NF4 Gemma 3 4B structured captions (+15% visual, +55% caption Precision@5 lift).">
+  <title>Seeing Machines | Amin Rasti Pour</title>
+  <meta name="description" content="Multimodal RAG and VLM pareidolia benchmark over 346 generative frames combining SigLIP 2 with 4-bit NF4 Gemma 3 4B structured captions (+15% visual, +55% caption Precision@5 lift).">
   <link rel="canonical" href="https://pxlphase.github.io/projects/seeing-machines/">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Seeing Machines: Multimodal RAG &amp; VLM Pareidolia Benchmark">
-  <meta property="og:description" content="Dual-route SigLIP 2 + 4-bit Gemma 3 4B retrieval over 346 procedural frames achieving +15% lift over visual-only and +55% over caption-only Precision@5.">
-  <meta property="og:url" content="https://pxlphase.github.io/projects/seeing-machines/">
-  <meta property="og:image" content="https://pxlphase.github.io/assets/media/gen_02_filament.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/atelier-2027.css">
 </head>
 <body>
@@ -25,114 +19,83 @@
     <div class="header-inner">
       <a class="brand-lockup" href="/">
         <span class="logo-slot" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/>
-            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
-            <circle cx="15.8" cy="6.4" r="2.8" fill="#E86A33"/>
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.35"/>
+            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+            <circle cx="15.8" cy="6.4" r="2.7" fill="#E87A42"/>
           </svg>
         </span>
         <span>Amin Rasti Pour</span>
-        <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#work">Systems</a>
-        <a href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Interactive Atlas ↗</a>
-        <a href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">GitHub Repo</a>
-        <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
-        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command index"><span>Index</span><kbd>⌘K</kbd></button>
-        <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
+        <a href="/#work">Work</a>
+        <a href="/#industrial">Industrial</a>
+        <a href="/#realtime">Real-Time</a>
+        <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
+        <button type="button" class="theme-btn" id="themeToggle"><span class="dot" aria-hidden="true"></span>Dark</button>
       </nav>
     </div>
   </header>
 
   <main class="studio-main">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Systems</a> / 03 Seeing Machines</div>
-      <h1>Seeing Machines: Multimodal Retrieval &amp; Pareidolia</h1>
+      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Work</a> / Seeing Machines</div>
+      <h1>Seeing Machines</h1>
       <p class="case-lede">
-        A multimodal RAG pipeline and evaluation study over 346 personal procedural renders (TouchDesigner, particle solvers, and GLSL shaders) designed to separate what a vision-language model literally observes from figurative meaning projected onto abstract geometry, fusing <code>SigLIP 2</code> embeddings with 9-field JSON captions from 4-bit NF4 <code>Gemma 3 4B</code> and <code>all-MiniLM-L6-v2</code>.
+        Multimodal retrieval and pareidolia evaluation over 346 TouchDesigner and GLSL procedural renders, combining <code>SigLIP 2</code> embeddings with 9-field JSON captions from 4-bit NF4 <code>Gemma 3 4B</code> and <code>all-MiniLM-L6-v2</code>.
       </p>
 
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Open Interactive 20-Query Atlas ↗</a>
-        <a class="btn" href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">pxlphase/Seeing-Machines ↗</a>
+      <div class="hero-links">
+        <a class="is-primary" href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Open Live Atlas ↗</a>
+        <a href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">pxlphase/Seeing-Machines ↗</a>
       </div>
 
-      <div class="case-kpi-grid">
-        <div class="case-kpi"><span class="case-kpi-k">Hybrid Precision@5</span><span class="case-kpi-v">0.31 (76% of 0.41 Ceiling)</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">Relative Lift</span><span class="case-kpi-v">+15% Vis / +55% Cap</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">Archive &amp; Gold Labels</span><span class="case-kpi-v">346 Frames · 20 Queries</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">VLM Footprint</span><span class="case-kpi-v">4-Bit NF4 Gemma 3 4B</span></div>
+      <div class="case-meta-row">
+        <div><span class="cm-k">Hybrid P@5</span><span class="cm-v">0.31 (76% of 0.41)</span></div>
+        <div><span class="cm-k">Relative Lift</span><span class="cm-v">+15% Vis / +55% Cap</span></div>
+        <div><span class="cm-k">Corpus</span><span class="cm-v">346 Frames · 20 Queries</span></div>
+        <div><span class="cm-k">VLM</span><span class="cm-v">4-Bit Gemma 3 4B</span></div>
       </div>
     </header>
 
-    <section class="case-section" aria-label="Corpus visual specimens">
+    <section class="case-section" aria-label="Corpus plates">
       <div class="corpus-mosaic">
-        <div class="glass-card cm-item cm-wide" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Plate 01: Crystalline Particle Filament Solver (TouchDesigner / GLSL)">
-          <img src="/assets/media/gen_02_filament.jpg" alt="Monochrome particle filament cluster">
-          <div class="cm-cap"><span>Plate 01 · Particle Filament</span><span>TouchDesigner</span></div>
+        <div class="cm-card" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Plate 01: Particle Filament Solver (TouchDesigner)">
+          <img src="/assets/media/gen_02_filament.jpg" alt="Particle filament render">
+          <div class="cm-cap">01 · Particle Filament</div>
         </div>
-        <div class="glass-card cm-item cm-wide" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="Plate 02: Voronoi Reaction-Diffusion Surface Relief">
-          <img src="/assets/media/gen_05_cellular.jpg" alt="Monochrome cellular reaction-diffusion surface">
-          <div class="cm-cap"><span>Plate 02 · Cellular Relief</span><span>Procedural Solver</span></div>
+        <div class="cm-card" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="Plate 02: Cellular Reaction-Diffusion Relief">
+          <img src="/assets/media/gen_05_cellular.jpg" alt="Cellular surface render" loading="lazy">
+          <div class="cm-cap">02 · Cellular Relief</div>
         </div>
-        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="Plate 03: Discrete Sub-Grid Pixel Matrix">
-          <img src="/assets/media/gen_04_matrix.png" alt="Algorithmic pixel grid automaton" loading="lazy">
-          <div class="cm-cap"><span>Plate 03 · Grid Matrix</span><span>Automaton</span></div>
+        <div class="cm-card" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="Plate 03: Discrete Pixel Grid Matrix">
+          <img src="/assets/media/gen_04_matrix.png" alt="Pixel grid render" loading="lazy">
+          <div class="cm-cap">03 · Grid Matrix</div>
         </div>
-        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Plate 04: Radial Feedback Interference">
-          <img src="/assets/media/gen_06_interference.jpg" alt="Radial feedback interference shader" loading="lazy">
-          <div class="cm-cap"><span>Plate 04 · Radial</span><span>GLSL</span></div>
+        <div class="cm-card" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Plate 04: Radial Feedback Interference (GLSL)">
+          <img src="/assets/media/gen_06_interference.jpg" alt="Radial interference render" loading="lazy">
+          <div class="cm-cap">04 · Radial Interference</div>
         </div>
-        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Plate 05: 2D Fluid Chromatography">
-          <img src="/assets/media/gen_01_fluid.jpg" alt="2D fluid simulation chromatography" loading="lazy">
-          <div class="cm-cap"><span>Plate 05 · Fluid 2D</span><span>Solver</span></div>
+        <div class="cm-card" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Plate 05: 2D Fluid Chromatography">
+          <img src="/assets/media/gen_01_fluid.jpg" alt="2D fluid render" loading="lazy">
+          <div class="cm-cap">05 · Fluid 2D</div>
         </div>
-        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Plate 06: Parametric Concentric Rings">
-          <img src="/assets/media/gen_03_rings.jpg" alt="Concentric spectral cylinder rings" loading="lazy">
-          <div class="cm-cap"><span>Plate 06 · Rings</span><span>Parametric</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-split">
-        <div class="case-col-label"><span>01</span>Precision@5 Comparison</div>
-        <div>
-          <p class="case-lede" style="font-size:0.94rem;margin-bottom:20px;">
-            Across 20 hand-labeled queries (41 total positive frames, 1 to 4 matches per query), the maximum achievable oracle <code>Precision@5</code> is <code>0.41</code> (41 / 100 slots). Min-max normalized hybrid fusion (<code>α = 0.5</code>) recovers <strong>76% of the oracle ceiling</strong>.
-          </p>
-          <div class="metric-bars">
-            <div class="mbar-row">
-              <div class="mbar-head"><span>Caption-Only (4-bit Gemma 3 4B JSON + MiniLM-L6-v2)</span><span>0.20 (49% of ceiling)</span></div>
-              <div class="mbar-track"><div class="mbar-fill" style="width:48.8%;"></div></div>
-            </div>
-            <div class="mbar-row">
-              <div class="mbar-head"><span>Visual-Only (SigLIP 2 base-patch16-224)</span><span>0.27 (66% of ceiling)</span></div>
-              <div class="mbar-track"><div class="mbar-fill" style="width:65.9%;"></div></div>
-            </div>
-            <div class="mbar-row">
-              <div class="mbar-head"><span><strong>Hybrid Score Fusion (α = 0.50, min-max calibrated)</strong></span><span><strong>0.31 (+15% vs Vis · +55% vs Cap)</strong></span></div>
-              <div class="mbar-track"><div class="mbar-fill is-accent" style="width:75.6%;"></div></div>
-            </div>
-            <div class="mbar-row">
-              <div class="mbar-head"><span>Oracle Gold-Set Ceiling (41 positives / 100 Top-5 slots)</span><span>0.41 (100%)</span></div>
-              <div class="mbar-track"><div class="mbar-fill is-ceiling" style="width:100%;"></div></div>
-            </div>
-          </div>
+        <div class="cm-card" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Plate 06: Parametric Concentric Rings">
+          <img src="/assets/media/gen_03_rings.jpg" alt="Concentric rings render" loading="lazy">
+          <div class="cm-cap">06 · Concentric Rings</div>
         </div>
       </div>
     </section>
 
     <section class="case-section">
       <div class="case-split">
-        <div class="case-col-label"><span>02</span>Dual-Route Method &amp; Schema</div>
+        <div class="case-label">01 / Method &amp; Scores</div>
         <div class="case-prose">
           <p>
-            Free-text captions conflate physical visual traits with hallucinated objects. Constraining 4-bit NF4 <code>Gemma 3 4B</code> to a 9-field JSON schema forbids real-world object nouns inside <code>literal_description</code> while isolating figurative commitment into <code>perceived_subject</code> and <code>resemblance_confidence</code> (<code>abstract | low | medium | high</code>), turning pareidolia into a structured, searchable signal.
+            Free-text captions blend physical appearance with hallucinated subjects. Splitting 4-bit <code>Gemma 3 4B</code> output into a 9-field JSON schema isolates literal geometry inside <code>literal_description</code> from figurative interpretation inside <code>perceived_subject</code> and <code>resemblance_confidence</code>.
           </p>
           <p>
-            Because pairwise-sigmoid <code>SigLIP 2</code> similarities (768-d) and <code>MiniLM-L6-v2</code> caption cosines (384-d) occupy different numeric ranges, each route is min-max normalized per query across all 346 frames before linear blending in an interactive <code>Gradio</code> interface.
+            Across 20 labeled queries (oracle ceiling <code>0.41</code>), min-max normalized hybrid fusion (<code>α = 0.50</code>) reached <code>0.31</code> Precision@5 compared to <code>0.27</code> visual-only (<code>SigLIP 2</code>) and <code>0.20</code> caption-only.
           </p>
         </div>
       </div>
@@ -140,42 +103,30 @@
 
     <section class="case-section">
       <div class="case-split">
-        <div class="case-col-label"><span>03</span>Failure Modes</div>
+        <div class="case-label">02 / Failure Modes</div>
         <div class="case-prose">
           <ul>
-            <li><strong>Noise amplification under fixed <code>α = 0.5</code> (<em>"cool blue tones"</em>, <code>0.60 → 0.20</code>):</strong> When the caption route produces flat noise, corpus min-max stretches its top noise hit to <code>1.0</code>, diluting sharp visual hits; motivates pre-normalization z-score gating <code>α(q)</code> or Reciprocal Rank Fusion.</li>
-            <li><strong>Schema conservatism vs. recall (<em>"tree"</em> vs. <em>"galaxy"</em>):</strong> Prohibiting object nouns suppressed a true conical evergreen silhouette (tagged <code>abstract</code>) yet still allowed radial GLSL streaks to be rationalized as cosmic nebulae.</li>
-            <li><strong>Frozen index-time mood errors (<em>"a calm and peaceful scene"</em>):</strong> High-contrast monochrome patterns captioned <code>"serene"</code> outranked genuinely calmer gradients without a second-stage visual cross-encoder reranker.</li>
+            <li><strong>Fixed-weight dilution (<em>"cool blue tones"</em>, <code>0.60 → 0.20</code>):</strong> Min-max scaling stretches flat caption noise to <code>1.0</code> when visual similarity is already decisive, pointing to query-adaptive <code>α(q)</code>.</li>
+            <li><strong>Underclaiming vs. overclaiming (<em>"tree"</em> vs. <em>"galaxy"</em>):</strong> Conservative schema instructions suppressed a genuine conical silhouette while radial GLSL streaks were still rationalized as nebulae.</li>
+            <li><strong>Index-time mood drift (<em>"calm and peaceful"</em>):</strong> High-contrast monochrome patterns captioned as serene outranked calmer gradients without second-stage reranking.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
-      <div class="solver-left"><span class="status-dot optical" aria-hidden="true"></span><span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span></div>
-      <div class="solver-right"><button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button><button type="button" class="solver-btn" data-solver="vector">Vector</button><button type="button" class="solver-btn" data-solver="contour">Contour</button></div>
-    </div>
-
     <footer class="site-footer">
-      <a href="/projects/prompt-to-cad/">← Previous: Prompt-to-CAD Agent</a>
-      <a href="/projects/prompt-mixing/">Next: Prompt Mixing in Diffusion Models →</a>
+      <a href="/projects/prompt-to-cad/">← Prompt-to-CAD</a>
+      <a href="/projects/prompt-mixing/">Prompt Mixing →</a>
     </footer>
   </main>
 
-  <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Full-screen visual inspection">
-    <div class="lightbox-frame">
-      <img id="pxlLightboxImg" src="" alt="Expanded visual specimen">
+  <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Visual inspection">
+    <div class="modal-box">
+      <img id="pxlLightboxImg" src="" alt="Expanded frame">
       <div class="modal-bar">
         <span id="pxlLightboxCap"></span>
         <button type="button" class="modal-close" id="pxlLightboxClose">Close [ESC]</button>
       </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation command index">
-    <div class="cmd-dialog">
-      <div class="cmd-input-wrap"><span>INDEX &gt;</span><input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to system, case study, solver mode, or CV PDF..." autocomplete="off"></div>
-      <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 

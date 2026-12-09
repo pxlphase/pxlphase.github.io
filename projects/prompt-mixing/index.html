@@ -4,17 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prompt Mixing in Diffusion Models | Amin Rasti Pour</title>
-  <meta name="description" content="Methodology and multi-GPU evaluation framework for strong vs. weak prompt conditioning in FLUX and Stable Diffusion 3.5 at TH Nürnberg (Cohen's kappa = 0.88, 32 pytest tests).">
+  <meta name="description" content="Multi-GPU evaluation framework studying strong vs. weak prompt conditioning in FLUX and Stable Diffusion 3.5 at TH Nürnberg (Cohen's kappa = 0.88, 32 pytest tests).">
   <link rel="canonical" href="https://pxlphase.github.io/projects/prompt-mixing/">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Prompt Mixing in Diffusion Models: TH Nürnberg Research">
-  <meta property="og:description" content="Multi-GPU evaluation harness studying strong vs. weak prompt conditioning in FLUX and SD 3.5 (κ = 0.88 human calibration, 32 pytest unit tests).">
-  <meta property="og:url" content="https://pxlphase.github.io/projects/prompt-mixing/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/atelier-2027.css">
 </head>
 <body>
@@ -24,51 +19,49 @@
     <div class="header-inner">
       <a class="brand-lockup" href="/">
         <span class="logo-slot" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/>
-            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
-            <circle cx="15.8" cy="6.4" r="2.8" fill="#E86A33"/>
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.35"/>
+            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+            <circle cx="15.8" cy="6.4" r="2.7" fill="#E87A42"/>
           </svg>
         </span>
         <span>Amin Rasti Pour</span>
-        <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#work">Systems</a>
-        <a href="/projects/mcbw-hci/">Next: MCBW 2026 →</a>
+        <a href="/#work">Work</a>
+        <a href="/#industrial">Industrial</a>
+        <a href="/#realtime">Real-Time</a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
-        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command index"><span>Index</span><kbd>⌘K</kbd></button>
-        <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
+        <button type="button" class="theme-btn" id="themeToggle"><span class="dot" aria-hidden="true"></span>Dark</button>
       </nav>
     </div>
   </header>
 
   <main class="studio-main">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Systems</a> / 02 Prompt Mixing</div>
+      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Work</a> / Prompt Mixing</div>
       <h1>Prompt Mixing in Diffusion Models</h1>
       <p class="case-lede">
-        Active research at Technische Hochschule Nürnberg (supervised by Prof. Moritz Schwind, hosted in a private research repository) investigating how strong and weak text prompts compete, suppress secondary concepts, and shift semantic transition boundaries in rectified-flow diffusion transformers (<code>FLUX</code> and <code>Stable Diffusion 3.5</code>).
+        Active research at TH Nürnberg with Prof. Moritz Schwind (private research repository) measuring how strong and weak prompts compete and shift semantic transition boundaries in <code>FLUX</code> and <code>Stable Diffusion 3.5</code>.
       </p>
 
-      <div class="case-kpi-grid">
-        <div class="case-kpi"><span class="case-kpi-k">Target Backbones</span><span class="case-kpi-v">FLUX &amp; SD 3.5</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">Judge Calibration</span><span class="case-kpi-v">Cohen's κ = 0.88</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">Verification Suite</span><span class="case-kpi-v">32 pytest Unit Tests</span></div>
-        <div class="case-kpi"><span class="case-kpi-k">Compute</span><span class="case-kpi-v">Multi-GPU Linux CUDA</span></div>
+      <div class="case-meta-row">
+        <div><span class="cm-k">Backbones</span><span class="cm-v">FLUX &amp; SD 3.5</span></div>
+        <div><span class="cm-k">Calibration</span><span class="cm-v">Cohen's κ = 0.88</span></div>
+        <div><span class="cm-k">Unit Suite</span><span class="cm-v">32 pytest Tests</span></div>
+        <div><span class="cm-k">Compute</span><span class="cm-v">Multi-GPU CUDA</span></div>
       </div>
     </header>
 
     <section class="case-section">
       <div class="case-split">
-        <div class="case-col-label"><span>01</span>Research Formulation</div>
+        <div class="case-label">01 / Formulation</div>
         <div class="case-prose">
           <p>
-            When blending two prompts across mixing weight <code>λ ∈ [0, 1]</code> in multi-encoder rectified-flow architectures (<code>CLIP-L</code>, <code>OpenCLIP-G</code>, and <code>T5-XXL</code>), semantic transitions rarely sit symmetrically at <code>λ = 0.50</code>. High-prior ("strong") concepts hold visual layout well past the midpoint, compressing low-prior ("weak") prompt emergence into steep transition ridges.
+            When interpolating two prompts across <code>λ ∈ [0, 1]</code> in multi-encoder rectified-flow transformers (<code>CLIP-L</code>, <code>OpenCLIP-G</code>, <code>T5-XXL</code>), semantic transitions rarely sit symmetrically at <code>λ = 0.50</code>. Stronger priors hold spatial composition past the midpoint and compress weaker prompts into sharp transition zones.
           </p>
           <p>
-            To isolate true conditioning asymmetry from initial latent noise variance across heterogeneous servers (<code>RTX 4090</code> and <code>RTX 4070 Ti</code>), the package pre-generates host-CPU seeded <code>bfloat16</code>/<code>float16</code> noise banks prior to device transfer, guaranteeing bitwise-identical initial latents <code>z_T</code> across every sweep point.
+            To separate true conditioning asymmetry from initial latent noise across heterogeneous GPUs (<code>RTX 4090</code> and <code>RTX 4070 Ti</code>), host-CPU seeded noise banks are serialized before device transfer so initial latents <code>z_T</code> stay bitwise identical across every sweep point.
           </p>
         </div>
       </div>
@@ -76,37 +69,17 @@
 
     <section class="case-section">
       <div class="case-split">
-        <div class="case-col-label"><span>02</span>Evaluation Harness</div>
+        <div class="case-label">02 / Evaluation</div>
         <div class="table-scroll">
           <table class="spec-table">
             <thead>
-              <tr>
-                <th>Subsystem</th>
-                <th>Implementation</th>
-                <th class="num">Verified Invariant</th>
-              </tr>
+              <tr><th>Component</th><th>Implementation</th><th class="num">Invariant</th></tr>
             </thead>
             <tbody>
-              <tr class="is-best">
-                <td>Calibrated Object &amp; VLM Scoring</td>
-                <td><code>OWLv2</code> open-vocabulary spatial boxes paired with structured VLM presence scoring</td>
-                <td class="num">κ = 0.88 vs. human labels</td>
-              </tr>
-              <tr>
-                <td>Structural &amp; Semantic Metrics</td>
-                <td><code>DINOv2</code> endpoint trajectory distances + <code>OpenCLIP</code> directional text-image deltas</td>
-                <td class="num">Separates layout from style</td>
-              </tr>
-              <tr>
-                <td>Deterministic Noise Banks</td>
-                <td>CPU-seeded latent tensor banks + SHA-256 run manifests distributed across CUDA workers</td>
-                <td class="num">Cross-GPU z_T parity</td>
-              </tr>
-              <tr>
-                <td>Automated Unit Testing</td>
-                <td>Deterministic verification of interpolation schedules, tensor shapes, and metric bounds</td>
-                <td class="num">32 / 32 pytest passing</td>
-              </tr>
+              <tr class="is-best"><td>Object &amp; VLM Judge</td><td><code>OWLv2</code> open-vocabulary boxes paired with VLM presence checks</td><td class="num">κ = 0.88 vs. human</td></tr>
+              <tr><td>Trajectory Metrics</td><td><code>DINOv2</code> structural distance + <code>OpenCLIP</code> directional deltas</td><td class="num">Layout vs. style</td></tr>
+              <tr><td>Noise Banks</td><td>CPU-seeded latent tensors + SHA-256 run manifests</td><td class="num">Cross-GPU z_T parity</td></tr>
+              <tr><td>Test Suite</td><td>Automated schedule, tensor shape, and metric bound checks</td><td class="num">32 / 32 pytest</td></tr>
             </tbody>
           </table>
         </div>
@@ -115,34 +88,22 @@
 
     <section class="case-section">
       <div class="case-split">
-        <div class="case-col-label"><span>03</span>Bottlenecks &amp; Mitigations</div>
+        <div class="case-label">03 / Bottlenecks</div>
         <div class="case-prose">
           <ul>
-            <li><strong>Heterogeneous CUDA PRNG divergence:</strong> Direct <code>torch.Generator("cuda")</code> calls diverge across distinct GPU architectures and batch sizes; resolved via canonical CPU-seeded noise bank serialization.</li>
-            <li><strong>Global CLIP bag-of-words blindness:</strong> <code>OpenCLIP</code> scores mistake texture/color bleed for genuine object emergence; grounding detection in localized <code>OWLv2</code> bounding boxes + VLM verification lifted human agreement to <code>κ = 0.88</code>.</li>
-            <li><strong>Narrow phase jumps on uniform λ grids:</strong> Rectified-flow models frequently flip concepts inside <code>Δλ &lt; 0.05</code>; coarse grids require adaptive refinement around maximum <code>DINOv2</code> gradient intervals.</li>
+            <li><strong>CUDA PRNG divergence:</strong> Direct <code>torch.Generator("cuda")</code> calls diverge across architectures; resolved with canonical CPU-seeded noise banks.</li>
+            <li><strong>Global CLIP blindness:</strong> Bag-of-words text-image similarity mistakes texture bleed for object emergence; localized <code>OWLv2</code> boxes + VLM checks raised human agreement to <code>κ = 0.88</code>.</li>
+            <li><strong>Steep phase flips:</strong> Concept switches often occur within <code>Δλ &lt; 0.05</code>, requiring adaptive sampling around peak <code>DINOv2</code> gradients.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
-      <div class="solver-left"><span class="status-dot optical" aria-hidden="true"></span><span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span></div>
-      <div class="solver-right"><button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button><button type="button" class="solver-btn" data-solver="vector">Vector</button><button type="button" class="solver-btn" data-solver="contour">Contour</button></div>
-    </div>
-
     <footer class="site-footer">
-      <a href="/projects/seeing-machines/">← Previous: Seeing Machines</a>
-      <a href="/projects/mcbw-hci/">Next: MCBW 2026 Vision &amp; HCI →</a>
+      <a href="/projects/seeing-machines/">← Seeing Machines</a>
+      <a href="/projects/mcbw-hci/">MCBW 2026 →</a>
     </footer>
   </main>
-
-  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation command index">
-    <div class="cmd-dialog">
-      <div class="cmd-input-wrap"><span>INDEX &gt;</span><input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to system, case study, solver mode, or CV PDF..." autocomplete="off"></div>
-      <div class="cmd-list" id="cmdList"></div>
-    </div>
-  </div>
 
   <script type="module" src="/assets/js/atelier-studio.js"></script>
 </body>
