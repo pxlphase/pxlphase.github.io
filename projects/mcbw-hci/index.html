@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multimodal HCI &amp; Vision System (MCBW 2026) — Case Study | Amin Rasti Pour</title>
+  <meta name="description" content="Real-time multimodal human-computer interaction system exhibited at Munich Creative Business Week 2026 coupling 60 FPS OpenCV tracking with ESP32/Arduino ultrasonic/IR arrays over Serial/UDP.">
+  <link rel="canonical" href="https://pxlphase.github.io/projects/mcbw-hci/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Multimodal HCI &amp; Vision System — MCBW 2026">
+  <meta property="og:description" content="60 FPS OpenCV optical-flow tracking fused with ESP32/Arduino ultrasonic and infrared sensor arrays over low-latency Serial/UDP for Munich Creative Business Week 2026.">
+  <meta property="og:url" content="https://pxlphase.github.io/projects/mcbw-hci/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/rams.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Amin Rasti Pour <span>//</span> pxlphase</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#projects">All Projects</a>
+        <a href="/projects/seeing-machines/">← Seeing Machines</a>
+        <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / Multimodal HCI &amp; Vision System — MCBW 2026</div>
+
+    <article>
+      <header class="case-header">
+        <p class="eyebrow">Case Study 04 · Real-Time Vision &amp; Embedded Systems · Munich Creative Business Week (Feb 2026 – May 2026)</p>
+        <h1>Multimodal HCI &amp; Vision System — MCBW 2026</h1>
+        <p class="case-summary">
+          Real-time multimodal human-computer interaction (HCI) prototype engineered for public exhibition at Munich Creative Business Week 2026, linking 60 FPS <code>OpenCV</code> perception with calibrated <code>ESP32</code> / <code>Arduino</code> ultrasonic and infrared sensor arrays and <code>TouchDesigner</code> / <code>GLSL</code> procedural pipelines over a low-latency Python Serial/UDP bridge.
+        </p>
+
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <span class="spec-label">Vision Tracking Rate</span>
+            <span class="spec-val">60 FPS (&lt;16.7 ms Loop)</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Hardware Transport</span>
+            <span class="spec-val">115200 UART + Async UDP</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Embedded Nodes</span>
+            <span class="spec-val">ESP32 &amp; Arduino (C/C++)</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Deployment Venue</span>
+            <span class="spec-val">MCBW 2026 (Munich)</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="case-block" aria-labelledby="hci-problem">
+        <h2 id="hci-problem"><span class="section-num">01</span>Problem Statement</h2>
+        <p>
+          Public physical interaction environments degrade single-modality sensing: camera-only tracking suffers from variable ambient lighting, cast shadows, and depth ambiguity during multi-visitor crowding, while standalone ultrasonic or infrared proximity sensors provide accurate radial range but zero lateral velocity or gesture directionality.
+        </p>
+        <p>
+          To achieve deterministic 60 FPS responsiveness across multi-day exhibition hours at MCBW 2026, the system fused wide-field 2D optical flow and presence segmentation with hardware time-of-flight ranging while isolating real-time GPU rendering from microcontroller serial I/O stalls.
+        </p>
+      </section>
+
+      <section class="case-block" aria-labelledby="hci-visual">
+        <h2 id="hci-visual"><span class="section-num">02</span>Spatial Sensing Topology &amp; Telemetry Schema</h2>
+        <figure class="figure-frame">
+          <img src="/assets/img/mcbw_telemetry_overview.svg" alt="Top-down spatial zone plan showing Far Zone OpenCV optical flow (1.5-3.0m), Mid Zone ultrasonic time-of-flight (0.5-1.5m), Near Zone active IR trigger (<0.5m), and 60 Hz UDP JSON telemetry packet schema" width="1080" height="340">
+          <figcaption class="figure-caption">
+            FIG 4.1 — Three-tier spatial hysteresis zones combining far-field OpenCV motion vectors with mid-range ultrasonic ToF arrays and near-field active IR gates.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="case-block" aria-labelledby="hci-arch">
+        <h2 id="hci-arch"><span class="section-num">03</span>System Architecture (60 FPS Serial / UDP Pipeline)</h2>
+        <figure class="figure-frame">
+          <img src="/assets/img/mcbw_arch.svg" alt="Three-stage pipeline merging 60 FPS OpenCV Farneback optical flow and ESP32/Arduino UART/UDP sensor streams in an asynchronous Python filter bridge feeding TouchDesigner and GLSL shaders" width="1080" height="380">
+          <figcaption class="figure-caption">
+            FIG 4.2 — Decoupled producer-consumer pipeline: threaded camera capture and non-blocking UART ingestion emit filtered 60 Hz UDP datagrams to the GLSL procedural engine.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="case-block" aria-labelledby="hci-results">
+        <h2 id="hci-results"><span class="section-num">04</span>System Specifications &amp; Operational Metrics</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Pipeline Stage</th>
+                <th>Engineering Specification</th>
+                <th class="num">Measured / Target Envelope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>Computer-Vision Perception</td>
+                <td>Threaded <code>OpenCV</code> capture, adaptive MOG2 foreground segmentation, Farnebäck dense optical flow</td>
+                <td class="num">60 FPS (16.67 ms budget)</td>
+              </tr>
+              <tr>
+                <td>Embedded Sensor Acquisition</td>
+                <td><code>ESP32</code> / <code>Arduino</code> C++ firmware polling multi-zone ultrasonic ToF + active IR proximity arrays</td>
+                <td class="num">115200 baud UART / Wi-Fi UDP</td>
+              </tr>
+              <tr>
+                <td>Signal Conditioning &amp; Filtering</td>
+                <td>Median-of-5 spike rejection on ultrasonic echoes + exponential moving average (EMA) velocity smoothing + zone hysteresis</td>
+                <td class="num">&lt; 4.5 ms bridge jitter</td>
+              </tr>
+              <tr>
+                <td>Procedural GPU Synthesis</td>
+                <td>Non-blocking localhost UDP ingestion into <code>TouchDesigner</code> CHOP/DAT uniforms driving real-time <code>GLSL</code> shaders</td>
+                <td class="num">60 Hz locked frame output</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-block" aria-labelledby="hci-failures">
+        <h2 id="hci-failures"><span class="section-num">05</span>Field Failure Modes &amp; Engineering Mitigations</h2>
+        <ul class="failure-list">
+          <li>
+            <strong>Ambient illumination drift breaking static background subtraction:</strong> Shifting daylight and venue spotlights triggered false foreground floods on static reference frames. Mitigated by combining adaptive learning-rate MOG2 masks with optical-flow magnitude gating so stationary lighting shifts produced zero velocity actuation.
+          </li>
+          <li>
+            <strong>Ultrasonic multi-path crosstalk and acoustic absorption on soft clothing:</strong> Adjacent ultrasonic transducers firing simultaneously caused phantom short-range spikes, while heavy coats occasionally dropped return echoes to timeout. Mitigated via staggered round-robin trigger intervals in C++ firmware, median-of-5 window filtering, and active IR short-range fallback below <code>50 cm</code>.
+          </li>
+          <li>
+            <strong>Render-loop frame drops from synchronous serial polling:</strong> Reading UART directly inside the visual host thread caused <code>20–50 ms</code> micro-stutters whenever serial buffers fragmented or USB-UART cables re-enumerated. Decoupling hardware I/O into an independent Python process with watchdog auto-reconnect and fire-and-forget <code>UDP</code> packets kept the GPU pipeline locked at 60 FPS even during live sensor hot-plugging.
+          </li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="/projects/seeing-machines/">← Previous: Seeing Machines</a>
+      <a href="/">Back to Portfolio Overview →</a>
+    </div>
+  </footer>
+</body>
+</html>

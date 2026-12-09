@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seeing Machines — Multimodal RAG Case Study | Amin Rasti Pour (pxlphase)</title>
+  <meta name="description" content="Multimodal RAG and VLM pareidolia benchmark over 346 synthetic images combining SigLIP 2 embeddings with 4-bit NF4 Gemma 3 4B structured captions (+15% and +55% Precision@5 lift).">
+  <link rel="canonical" href="https://pxlphase.github.io/projects/seeing-machines/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Seeing Machines — Multimodal RAG &amp; VLM Pareidolia Benchmark">
+  <meta property="og:description" content="Dual-route SigLIP 2 + 4-bit Gemma 3 4B retrieval achieving +15% lift over visual-only and +55% lift over caption-only Precision@5 across 346 procedural frames.">
+  <meta property="og:url" content="https://pxlphase.github.io/projects/seeing-machines/">
+  <meta property="og:image" content="https://pxlphase.github.io/assets/img/seeing_machines_overview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/rams.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Amin Rasti Pour <span>//</span> pxlphase</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#projects">All Projects</a>
+        <a href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">GitHub Repo</a>
+        <a href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Live Atlas</a>
+        <a href="/projects/mcbw-hci/">Next: MCBW 2026 HCI →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / Seeing Machines</div>
+
+    <article>
+      <header class="case-header">
+        <p class="eyebrow">Case Study 03 · Multimodal Retrieval &amp; VLM Evaluation (Apr 2026 – Aug 2026)</p>
+        <h1>Seeing Machines — Multimodal RAG &amp; VLM Pareidolia Benchmark</h1>
+        <p class="case-summary">
+          Dual-route visual retrieval and grounded VLM critique system over a 346-image synthetic procedural dataset in PyTorch, fusing <code>SigLIP 2</code> embeddings with structured 9-field JSON captions from 4-bit NF4 <code>Gemma 3 4B</code> and <code>sentence-transformers</code> inside a 15 GB VRAM budget.
+        </p>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Open Interactive Retrieval Atlas</a>
+          <a class="btn" href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">View Source (pxlphase/Seeing-Machines)</a>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <span class="spec-label">Hybrid Precision@5</span>
+            <span class="spec-val">0.31 (76% of 0.41 Ceiling)</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Relative Lift</span>
+            <span class="spec-val">+15% vs Vis / +55% vs Cap</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Corpus &amp; Gold Labels</span>
+            <span class="spec-val">346 Frames · 20 Queries</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Quantized VLM Budget</span>
+            <span class="spec-val">4-Bit NF4 Gemma 3 4B</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="case-block" aria-labelledby="sm-problem">
+        <h2 id="sm-problem"><span class="section-num">01</span>Problem Statement</h2>
+        <p>
+          Standard image-text retrieval models are trained on natural photographs where object nouns map cleanly to depicted entities. On non-figurative procedural imagery (particle simulations, 2D fluid fields, and <code>GLSL</code> shaders where ground-truth generative parameters contain zero real-world objects), single-route retrieval breaks down in two opposite ways: joint visual encoders miss structural pareidolia queries (e.g., <em>"a human figure"</em>), while free-form VLM captions conflate literal visual primitives with hallucinated subjects.
+        </p>
+      </section>
+
+      <section class="case-block" aria-labelledby="sm-visual">
+        <h2 id="sm-visual"><span class="section-num">02</span>Corpus Specimens, 9-Field Schema &amp; Benchmark Summary</h2>
+        <figure class="figure-frame">
+          <img src="/assets/img/seeing_machines_overview.png" alt="Seeing Machines overview displaying 4 synthetic corpus and pareidolia dossier specimens, the 9-field Gemma 3 4B JSON schema, and Precision@5 benchmark bars comparing 0.20 caption, 0.27 visual, and 0.31 hybrid against the 0.41 ceiling" width="1440" height="760">
+          <figcaption class="figure-caption">
+            FIG 3.1 — Overview of procedural corpus specimens, 4-bit Gemma 3 4B 9-field pareidolia separation schema, and Precision@5 lift across 20 hand-labeled queries.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="case-block" aria-labelledby="sm-arch">
+        <h2 id="sm-arch"><span class="section-num">03</span>System Architecture</h2>
+        <figure class="figure-frame">
+          <img src="/assets/img/seeing_machines_arch.svg" alt="Dual-route architecture splitting 346 synthetic frames into Route A SigLIP 2 768-d embeddings and Route B 4-bit Gemma 3 4B 9-field JSON to MiniLM 384-d embeddings, fused via per-query min-max normalization into Gradio multimodal grounding" width="1080" height="390">
+          <figcaption class="figure-caption">
+            FIG 3.2 — Dual-route indexing and per-query min-max calibration fusing pairwise-sigmoid SigLIP 2 vectors (768-d) with 9-field JSON MiniLM caption embeddings (384-d).
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="case-block" aria-labelledby="sm-results">
+        <h2 id="sm-results"><span class="section-num">04</span>Quantitative Results</h2>
+        <p>
+          Across the 20 benchmark queries (<code>41</code> total positive frames, <code>1–4</code> positives per query), the maximum achievable oracle <code>Precision@5</code> is <code>41 / 100 = 0.410</code>. Min-max calibrated hybrid fusion (<code>α = 0.5</code>) recovers <code>76%</code> of the oracle ceiling.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Retrieval Route</th>
+                <th>Index Representation</th>
+                <th class="num">Mean P@5</th>
+                <th class="num">Share of 0.41 Ceiling</th>
+                <th class="num">Hybrid Lift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Caption-Only</td>
+                <td>4-bit NF4 <code>Gemma 3 4B</code> 9-field JSON → <code>all-MiniLM-L6-v2</code> (384-d)</td>
+                <td class="num">0.20</td>
+                <td class="num">49%</td>
+                <td class="num">+55% (0.20 → 0.31)</td>
+              </tr>
+              <tr>
+                <td>Visual-Only</td>
+                <td><code>google/siglip2-base-patch16-224</code> joint visual-text (768-d)</td>
+                <td class="num">0.27</td>
+                <td class="num">66%</td>
+                <td class="num">+15% (0.27 → 0.31)</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Hybrid Score Fusion (α = 0.5)</td>
+                <td>Per-query corpus min-max normalization + convex combination</td>
+                <td class="num">0.31</td>
+                <td class="num">76%</td>
+                <td class="num">Best overall</td>
+              </tr>
+              <tr>
+                <td>Oracle Gold Ceiling</td>
+                <td>41 labeled positives across 20 × 5 top-k retrieval slots</td>
+                <td class="num">0.41</td>
+                <td class="num">100%</td>
+                <td class="num">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-block" aria-labelledby="sm-failures">
+        <h2 id="sm-failures"><span class="section-num">05</span>Limitations &amp; Failure Modes</h2>
+        <ul class="failure-list">
+          <li>
+            <strong>Min-max noise amplification under fixed <code>α = 0.5</code> (<em>"cool blue tones"</em>, <code>0.60 → 0.20</code>):</strong> When caption similarity is flat noise, per-query min-max stretches the highest noise sample to <code>1.0</code>, diluting high-SNR visual matches. Next step: query-adaptive gating <code>α(q)</code> weighted by pre-normalization peak-to-median z-score margin (or Reciprocal Rank Fusion).
+          </li>
+          <li>
+            <strong>Epistemic prompt conservatism vs. silhouette recall (<em>"tree"</em> vs. <em>"galaxy"</em>):</strong> Prohibiting object nouns in <code>literal_description</code> caused a true conical evergreen particle cloud to be tagged <code>"abstract"</code> (missed by captions), while radial <code>GLSL</code> symmetries were still rationalized as cosmic nebulae.
+          </li>
+          <li>
+            <strong>Frozen index-time affect errors (<em>"a calm and peaceful scene"</em>):</strong> Captioning a high-contrast monochrome pattern as <code>"serene, contemplative"</code> permanently biased text retrieval ahead of low-contrast sunset gradients; requires a second-stage visual VLM cross-encoder reranker on top-10 candidates.
+          </li>
+          <li>
+            <strong>T4 VRAM ceiling on pixel-grounded RAG:</strong> Co-residency of 4-bit <code>Gemma 3 4B</code>, <code>SigLIP 2</code>, and <code>MiniLM</code> caps live multimodal context at 2 images resized to <code>448 px</code> on a 15 GB GPU.
+          </li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="/projects/prompt-to-cad/">← Previous: Prompt-to-CAD Agent</a>
+      <a href="/projects/mcbw-hci/">Next Case Study: MCBW 2026 Vision &amp; HCI →</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Portfolio & Flagship Case Studies — Amin Rasti Pour (pxlphase)
+Sitemap: https://pxlphase.github.io/sitemap.xml

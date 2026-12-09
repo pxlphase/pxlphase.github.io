@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 340" width="1080" height="340" role="img" aria-label="Conceptual Illustration of Strong vs Weak Prompt Boundary Shift Under Fixed Latent Seed">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .well { fill: #F7F7F5; stroke: #D8D8D2; stroke-width: 1; }
+      .axis { stroke: #111214; stroke-width: 1.25; }
+      .grid { stroke: #E2E2DC; stroke-width: 1; stroke-dasharray: 3 3; }
+      .curve-strong { stroke: #111214; stroke-width: 2.2; fill: none; }
+      .curve-weak { stroke: #C84B31; stroke-width: 2.2; fill: none; }
+      .ridge { stroke: #C84B31; stroke-width: 1.3; stroke-dasharray: 5 3; }
+      .head { font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 700; fill: #111214; }
+      .mono { font-family: 'IBM Plex Mono', monospace; font-size: 10px; fill: #4A4E57; }
+      .tag { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600; fill: #C84B31; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1080" height="340"/>
+  <rect x="0.5" y="0.5" width="1079" height="339" fill="none" stroke="#D8D8D2" stroke-width="1"/>
+
+  <text class="tag" x="24" y="28">CONCEPTUAL METHODOLOGY DIAGRAM // NON-CONFIDENTIAL ILLUSTRATION</text>
+  <text class="head" x="24" y="48">Asymmetric Concept Dominance Along Fixed-Seed Conditioning Interpolation (λ ∈ [0, 1])</text>
+
+  <!-- Left Plot: Concept Presence Response Curve -->
+  <rect class="well" x="24" y="68" width="600" height="244"/>
+  <line class="grid" x1="84" y1="104" x2="596" y2="104"/>
+  <line class="grid" x1="84" y1="180" x2="596" y2="180"/>
+  <line class="grid" x1="84" y1="256" x2="596" y2="256"/>
+  <line class="grid" x1="340" y1="90" x2="340" y2="268"/>
+
+  <!-- Symmetric reference midpoint lambda = 0.50 -->
+  <text class="mono" x="340" y="84" text-anchor="middle">Symmetric Reference (λ = 0.50)</text>
+
+  <!-- Shifted Transition Ridge -->
+  <line class="ridge" x1="448" y1="90" x2="448" y2="268"/>
+  <text class="tag" x="454" y="122">Shifted Transition Ridge (λ* &gt; 0.50)</text>
+
+  <!-- Axes -->
+  <line class="axis" x1="84" y1="268" x2="600" y2="268"/>
+  <line class="axis" x1="84" y1="90" x2="84" y2="268"/>
+
+  <!-- Strong Concept Dominance Curve (persists past 0.50) -->
+  <path class="curve-strong" d="M 84 106 C 240 106, 390 110, 430 155 C 460 190, 480 252, 596 256"/>
+  <!-- Weak Concept Emergence Curve (suppressed until high lambda) -->
+  <path class="curve-weak" d="M 84 256 C 260 256, 395 252, 438 205 C 468 168, 492 108, 596 104"/>
+
+  <text class="mono" x="52" y="108">1.0</text>
+  <text class="mono" x="52" y="184">0.5</text>
+  <text class="mono" x="52" y="260">0.0</text>
+  <text class="mono" x="84" y="288" text-anchor="middle">0.0 (Strong A)</text>
+  <text class="mono" x="340" y="288" text-anchor="middle">0.50</text>
+  <text class="mono" x="580" y="288" text-anchor="middle">1.0 (Weak B)</text>
+  <text class="mono" x="102" y="124">Strong Prompt Concept Score</text>
+  <text class="tag" x="478" y="242">Weak Prompt Concept Score</text>
+
+  <!-- Right Panel: Measurement Controls -->
+  <rect class="well" x="648" y="68" width="408" height="244"/>
+  <text class="tag" x="666" y="94">EXPERIMENTAL CONTROLS</text>
+  <text class="head" x="666" y="114">Isolating Prompt Strength from Seed Variance</text>
+  <text class="mono" x="666" y="142">1. Fixed Initial Latent z_T:</text>
+  <text class="mono" x="666" y="158">   Eliminates spatial layout jitter across λ steps.</text>
+  <text class="mono" x="666" y="184">2. Multi-Metric Triangulation:</text>
+  <text class="mono" x="666" y="200">   • DINOv2 cosine distance from endpoints (λ=0, 1)</text>
+  <text class="mono" x="666" y="216">   • OpenCLIP text-image directional delta</text>
+  <text class="mono" x="666" y="232">   • OWLv2 + VLM calibrated presence (κ = 0.88)</text>
+  <text class="mono" x="666" y="258">3. Automated Software QA:</text>
+  <text class="mono" x="666" y="274">   • 32 pytest unit tests on tensor shapes, PRNG</text>
+  <text class="mono" x="666" y="290">     parity, and metric boundary monotonicity.</text>
+</svg>
