@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,47 +14,58 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/bauhaus-rams.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css">
 </head>
 <body>
-  <aside class="drafting-rail-y" aria-hidden="true">
-    <div class="vernier-y" id="vernierY"></div>
-    <span class="rail-coord" id="railCoord">X 000 · Y 0000 MM</span>
-  </aside>
+  <canvas id="ambientField" aria-hidden="true"></canvas>
 
-  <header class="site-bar">
-    <div class="site-bar-inner">
+  <header class="site-header">
+    <div class="header-inner">
       <a class="brand-lockup" href="/">
         <span class="logo-slot" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.75" y="0.75" width="20.5" height="20.5" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="11" y1="1" x2="11" y2="21" stroke="currentColor" stroke-width="1"/>
-            <circle cx="15.5" cy="6.5" r="3.2" fill="#DC4B24"/>
+            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+            <circle cx="15.8" cy="6.4" r="2.8" fill="#E86A33"/>
           </svg>
         </span>
         <span>Amin Rasti Pour</span>
+        <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#exhibition">Exhibition</a>
+        <a href="/#work">Work</a>
         <a href="/projects/prompt-mixing/">← Prompt Mixing</a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <a class="legacy-link" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
-        <button type="button" class="rams-toggle" id="themeToggle"><span class="dot dot-green"></span>Paper Light</button>
+        <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
+        <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
       </nav>
     </div>
-    <div class="vernier-track-x" aria-hidden="true"><div class="vernier-x" id="vernierX"></div></div>
   </header>
 
-  <main class="workbench-shell">
-    <header class="case-header">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#works">Works</a> / 01.4 MCBW 2026 HCI</div>
+  <main class="studio-main">
+    <header class="case-hero">
+      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Work</a> / 04 MCBW 2026 HCI</div>
       <h1>Multimodal HCI &amp; Vision System — MCBW 2026</h1>
       <p class="case-lede">
         Real-time multimodal human-computer interaction prototype showcased at Munich Creative Business Week 2026, linking 60 FPS <code>OpenCV</code> perception and real-time procedural pipelines (<code>TouchDesigner</code>, <code>GLSL</code>) with calibrated <code>ESP32</code> and <code>Arduino</code> ultrasonic/infrared sensor arrays over a low-latency Python Serial/UDP interface.
       </p>
 
-      <div class="case-kpi-bar">
+      <div class="cta-row">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-vimeo-id="1075174075"
+          data-vimeo-hash="7b1b4ac5b7"
+          data-vimeo-ratio="portrait"
+          data-vimeo-title="Interactive Canvas — Related Real-Time Vision-to-GLSL Tracking Demo (0:51)"
+        >
+          ▶ Watch Related Vision-to-GLSL Demo (0:51)
+        </button>
+        <a class="btn" href="/#motion">All Real-Time Reels</a>
+      </div>
+
+      <div class="case-kpi-grid">
         <div class="case-kpi"><span class="case-kpi-k">Vision Loop</span><span class="case-kpi-v">60 FPS (&lt;16.7 ms)</span></div>
         <div class="case-kpi"><span class="case-kpi-k">Transport</span><span class="case-kpi-v">115200 UART + Async UDP</span></div>
         <div class="case-kpi"><span class="case-kpi-k">Embedded Nodes</span><span class="case-kpi-v">ESP32 &amp; Arduino (C++)</span></div>
@@ -62,9 +73,9 @@
       </div>
     </header>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>01</span>System Problem</div>
+        <div class="case-col-label"><span>01</span>System Problem</div>
         <div class="case-prose">
           <p>
             Public exhibition venues break single-sensor interaction setups: camera tracking alone degrades under shifting daylight, cast shadows, and multi-visitor occlusion, while ultrasonic or infrared proximity sensors give reliable radial range without lateral motion vectors or crowd velocity.
@@ -76,9 +87,9 @@
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>02</span>Pipeline Specifications</div>
+        <div class="case-col-label"><span>02</span>Pipeline Specifications</div>
         <div class="table-scroll">
           <table class="spec-table">
             <thead>
@@ -115,9 +126,9 @@
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>03</span>Field Failure Modes &amp; Mitigations</div>
+        <div class="case-col-label"><span>03</span>Field Failure Modes &amp; Mitigations</div>
         <div class="case-prose">
           <ul>
             <li><strong>Ambient lighting drift breaking static background subtraction:</strong> Venue daylight shifts triggered false foreground floods on static reference frames; solved by gating adaptive MOG2 contours with dense optical-flow magnitude thresholds.</li>
@@ -134,6 +145,16 @@
     </footer>
   </main>
 
-  <script type="module" src="/assets/js/cad-studio.js"></script>
+  <div class="modal-backdrop" id="cinemaModal" role="dialog" aria-modal="true" aria-label="High-resolution Vimeo reel player">
+    <div class="cinema-frame">
+      <div class="cinema-embed-box" id="cinemaEmbedBox"></div>
+      <div class="modal-bar">
+        <span id="cinemaTitle"></span>
+        <button type="button" class="modal-close" id="cinemaClose">Close [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/atelier-studio.js"></script>
 </body>
 </html>

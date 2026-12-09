@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,52 +15,49 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/bauhaus-rams.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css">
 </head>
 <body>
-  <aside class="drafting-rail-y" aria-hidden="true">
-    <div class="vernier-y" id="vernierY"></div>
-    <span class="rail-coord" id="railCoord">X 000 · Y 0000 MM</span>
-  </aside>
+  <canvas id="ambientField" aria-hidden="true"></canvas>
 
-  <header class="site-bar">
-    <div class="site-bar-inner">
+  <header class="site-header">
+    <div class="header-inner">
       <a class="brand-lockup" href="/">
         <span class="logo-slot" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.75" y="0.75" width="20.5" height="20.5" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="11" y1="1" x2="11" y2="21" stroke="currentColor" stroke-width="1"/>
-            <circle cx="15.5" cy="6.5" r="3.2" fill="#DC4B24"/>
+            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+            <circle cx="15.8" cy="6.4" r="2.8" fill="#E86A33"/>
           </svg>
         </span>
         <span>Amin Rasti Pour</span>
+        <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#exhibition">Exhibition</a>
+        <a href="/#work">Work</a>
         <a href="https://github.com/pxlphase/forgecad" rel="noopener">GitHub Repo</a>
         <a href="/projects/seeing-machines/">Next: Seeing Machines →</a>
-        <a class="legacy-link" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
-        <button type="button" class="rams-toggle" id="themeToggle"><span class="dot dot-green"></span>Paper Light</button>
+        <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
+        <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
       </nav>
     </div>
-    <div class="vernier-track-x" aria-hidden="true"><div class="vernier-x" id="vernierX"></div></div>
   </header>
 
-  <main class="workbench-shell">
-    <header class="case-header">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#works">Works</a> / 01.1 Prompt-to-CAD</div>
+  <main class="studio-main">
+    <header class="case-hero">
+      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Work</a> / 01 Prompt-to-CAD</div>
       <h1>Prompt-to-CAD Agent — Sphere Forge #1</h1>
       <p class="case-lede">
         Autonomous local-LLM CAD generation and verification system built at Sphere Energy's 44-hour Munich hackathon (Nov 2026), translating text prompts and 8-view orthographic images into single-solid <code>.STEP</code> boundary-representation (B-Rep) mechanical parts using <code>Qwen2.5-Coder</code>, <code>Qwen2-VL</code>, <code>OpenCV</code> metrology, self-healing <code>CadQuery</code>/<code>OpenCascade</code> checks, and 24-rotation rigid <code>SE(3)</code> ICP.
       </p>
 
-      <div class="cta-strip">
-        <a class="keycap keycap-primary" href="https://github.com/pxlphase/forgecad" rel="noopener">pxlphase/forgecad</a>
-        <a class="keycap" href="https://github.com/rumutaydin/sphere-forge-agent" rel="noopener">Hackathon Team Harness</a>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/pxlphase/forgecad" rel="noopener">pxlphase/forgecad ↗</a>
+        <a class="btn" href="https://github.com/rumutaydin/sphere-forge-agent" rel="noopener">Hackathon Team Harness ↗</a>
       </div>
 
-      <div class="case-kpi-bar">
+      <div class="case-kpi-grid">
         <div class="case-kpi"><span class="case-kpi-k">Sphere Forge Mean (9 Parts)</span><span class="case-kpi-v">0.877</span></div>
         <div class="case-kpi"><span class="case-kpi-k">Peak Part Score</span><span class="case-kpi-v">0.997 (9/9 Valid STEP)</span></div>
         <div class="case-kpi"><span class="case-kpi-k">10-Task ICP-24 Mean IoU</span><span class="case-kpi-v">95.5% (18 pytest tests)</span></div>
@@ -68,58 +65,70 @@
       </div>
     </header>
 
-    <!-- FULL-WIDTH THREE.JS WEBGL 3D B-REP STUDIO -->
-    <section class="band" aria-label="Interactive Three.js B-Rep specimen viewer">
-      <div class="studio-top-strip">
-        <span class="studio-title"><span class="dot dot-orange" aria-hidden="true"></span>Compiled OpenCascade B-Rep Specimens (WebGL)</span>
-        <div class="btn-bank">
-          <button type="button" class="detent is-active" data-cad-shade="clay">Clay</button>
-          <button type="button" class="detent" data-cad-shade="anodized">Aluminum</button>
-          <button type="button" class="detent detent-signal" data-cad-shade="wire">Wireframe</button>
+    <!-- INTERACTIVE THREE.JS B-REP STUDIO -->
+    <section class="case-section" aria-label="Interactive Three.js B-Rep specimen viewer">
+      <div class="glass-card cad-lab-shell">
+        <div class="cad-viewport-col" id="cadThreeStage" aria-label="Interactive Three.js 3D B-Rep CAD model viewer">
+          <span class="cad-corner tl" aria-hidden="true"></span>
+          <span class="cad-corner tr" aria-hidden="true"></span>
+          <span class="cad-corner bl" aria-hidden="true"></span>
+          <span class="cad-corner br" aria-hidden="true"></span>
+          <span class="cad-hint">Drag to orbit · Scroll to zoom</span>
+          <div class="cad-status-pill" id="cadStageCaption">Loading compiled OpenCascade solids...</div>
         </div>
-      </div>
 
-      <div class="cad-stage-wrap" id="cadThreeStage" style="min-height:470px;">
-        <span class="cad-corner tl"></span>
-        <span class="cad-corner tr"></span>
-        <span class="cad-corner bl"></span>
-        <span class="cad-corner br"></span>
-        <span class="cad-stage-hint">Drag to orbit · Scroll to zoom</span>
-        <div class="cad-stage-caption" id="cadStageCaption">Loading compiled OpenCascade solids...</div>
-      </div>
-
-      <div class="deck-controls">
-        <div class="btn-bank" id="cadPartBank"></div>
-        <div class="btn-bank">
-          <button type="button" class="detent" data-cad-view="iso">Iso</button>
-          <button type="button" class="detent" data-cad-view="top">Top</button>
-          <button type="button" class="detent" data-cad-view="front">Front</button>
-          <button type="button" class="detent" data-cad-view="right">Right</button>
+        <div class="cad-deck-col">
+          <div class="cad-deck-head">
+            <span class="section-eyebrow" style="margin-bottom:4px;">WebGL Inspection</span>
+            <h3>Compiled OpenCascade B-Rep Solids</h3>
+            <p>Inspect manifold solids exported from the ForgeCAD synthesis pipeline in Anodized Aluminum, Matte Clay, or Optical Wireframe.</p>
+          </div>
+          <div class="deck-group">
+            <span class="deck-label">Specimen</span>
+            <div class="detent-row" id="cadPartBank"></div>
+          </div>
+          <div class="deck-group">
+            <span class="deck-label">Surface Shading</span>
+            <div class="detent-row">
+              <button type="button" class="detent is-active" data-cad-shade="anodized">Anodized</button>
+              <button type="button" class="detent" data-cad-shade="clay">Matte Clay</button>
+              <button type="button" class="detent is-signal" data-cad-shade="wire">Wireframe</button>
+            </div>
+          </div>
+          <div class="deck-group">
+            <span class="deck-label">Projection</span>
+            <div class="detent-row">
+              <button type="button" class="detent" data-cad-view="iso">Iso</button>
+              <button type="button" class="detent" data-cad-view="top">Top</button>
+              <button type="button" class="detent" data-cad-view="front">Front</button>
+              <button type="button" class="detent" data-cad-view="right">Right</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- REAL SPHERE FORGE #1 TARGET ASSEMBLIES -->
-    <section class="case-band">
-      <div class="cad-plate-grid">
-        <figure class="arch-plate cad-invert" data-lightbox="/assets/media/sf_xray_crankshaft.png" data-caption="Sphere Forge #1 Part 4 — Three-Throw Crankshaft in V6 assembly context (Score: 0.913)">
+    <section class="case-section">
+      <div class="case-plate-grid">
+        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_xray_crankshaft.png" data-caption="Sphere Forge #1 Part 4 — Three-Throw Crankshaft in V6 assembly context (Score: 0.913)" data-cad-invert>
           <img src="/assets/media/sf_xray_crankshaft.png" alt="X-ray V6 engine assembly highlighting three-throw crankshaft" loading="lazy">
           <figcaption>Part 04 · Three-Throw Crankshaft Context (0.913)</figcaption>
         </figure>
-        <figure class="arch-plate cad-invert" data-lightbox="/assets/media/sf_part_pump.png" data-caption="Sphere Forge #1 Part 8 — Hydraulic Pump Body, 152 target faces (Score: 0.937)">
+        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_part_pump.png" data-caption="Sphere Forge #1 Part 8 — Hydraulic Pump Body, 152 target faces (Score: 0.937)" data-cad-invert>
           <img src="/assets/media/sf_part_pump.png" alt="Isometric CAD render of hydraulic pump body" loading="lazy">
           <figcaption>Part 08 · Hydraulic Pump Body (0.937)</figcaption>
         </figure>
-        <figure class="arch-plate cad-invert" data-lightbox="/assets/media/sf_part_v6block.png" data-caption="Sphere Forge #1 Part 9 — V6 Engine Block, 180 target faces (Score: 0.844)">
+        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_part_v6block.png" data-caption="Sphere Forge #1 Part 9 — V6 Engine Block, 180 target faces (Score: 0.844)" data-cad-invert>
           <img src="/assets/media/sf_part_v6block.png" alt="Isometric CAD render of V6 engine block" loading="lazy">
           <figcaption>Part 09 · V6 Engine Block (0.844)</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>01</span>Engineering Approach</div>
+        <div class="case-col-label"><span>01</span>Engineering Approach</div>
         <div class="case-prose">
           <p>
             Sphere Forge #1 scored submissions after rigid <code>SE(3)</code> alignment (rotation and translation only; no scaling or mirroring) under <code>0.30 · Volume + 0.30 · Surface + 0.20 · Dimensions + 0.20 · Holes</code>, disqualifying any non-manifold B-Rep or multi-solid file to <code>0.000</code>.
@@ -131,9 +140,9 @@
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>02</span>Competition Progression</div>
+        <div class="case-col-label"><span>02</span>Competition Progression</div>
         <div class="table-scroll">
           <table class="spec-table">
             <thead>
@@ -187,9 +196,9 @@
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>03</span>Failure Modes</div>
+        <div class="case-col-label"><span>03</span>Failure Modes</div>
         <div class="case-prose">
           <ul>
             <li><strong>Self-occluding radial cooling fins (<code>0.658</code>, Part 6):</strong> Adjacent fins occlude inter-fin voids in orthogonal side silhouettes, collapsing into a solid cone unless periodic top-annulus cues synthesize an explicit <code>polarArray</code> cut.</li>
@@ -206,13 +215,16 @@
     </footer>
   </main>
 
-  <div class="lightbox" id="pxlLightbox" role="dialog" aria-label="Full-screen CAD inspection">
-    <div class="lightbox-box">
+  <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Full-screen CAD inspection">
+    <div class="lightbox-frame">
       <img id="pxlLightboxImg" src="" alt="Expanded CAD plate">
-      <div class="lightbox-meta"><span id="pxlLightboxCap"></span><span>ESC or click to close</span></div>
+      <div class="modal-bar">
+        <span id="pxlLightboxCap"></span>
+        <button type="button" class="modal-close" id="pxlLightboxClose">Close [ESC]</button>
+      </div>
     </div>
   </div>
 
-  <script type="module" src="/assets/js/cad-studio.js"></script>
+  <script type="module" src="/assets/js/atelier-studio.js"></script>
 </body>
 </html>

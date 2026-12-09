@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,52 +15,49 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/bauhaus-rams.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css">
 </head>
 <body>
-  <aside class="drafting-rail-y" aria-hidden="true">
-    <div class="vernier-y" id="vernierY"></div>
-    <span class="rail-coord" id="railCoord">X 000 · Y 0000 MM</span>
-  </aside>
+  <canvas id="ambientField" aria-hidden="true"></canvas>
 
-  <header class="site-bar">
-    <div class="site-bar-inner">
+  <header class="site-header">
+    <div class="header-inner">
       <a class="brand-lockup" href="/">
         <span class="logo-slot" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.75" y="0.75" width="20.5" height="20.5" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="11" y1="1" x2="11" y2="21" stroke="currentColor" stroke-width="1"/>
-            <circle cx="15.5" cy="6.5" r="3.2" fill="#DC4B24"/>
+            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+            <circle cx="15.8" cy="6.4" r="2.8" fill="#E86A33"/>
           </svg>
         </span>
         <span>Amin Rasti Pour</span>
+        <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#exhibition">Exhibition</a>
-        <a href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Interactive Atlas</a>
+        <a href="/#work">Work</a>
+        <a href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Interactive Atlas ↗</a>
         <a href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">GitHub Repo</a>
-        <a class="legacy-link" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
-        <button type="button" class="rams-toggle" id="themeToggle"><span class="dot dot-green"></span>Paper Light</button>
+        <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
+        <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
       </nav>
     </div>
-    <div class="vernier-track-x" aria-hidden="true"><div class="vernier-x" id="vernierX"></div></div>
   </header>
 
-  <main class="workbench-shell">
-    <header class="case-header">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#works">Works</a> / 01.2 Seeing Machines</div>
+  <main class="studio-main">
+    <header class="case-hero">
+      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Work</a> / 03 Seeing Machines</div>
       <h1>Seeing Machines — Multimodal Retrieval &amp; Pareidolia</h1>
       <p class="case-lede">
         A multimodal RAG pipeline and evaluation study over 346 personal procedural renders (TouchDesigner, particle solvers, and GLSL shaders) designed to separate what a vision-language model literally observes from figurative meaning it projects onto abstract geometry—fusing <code>SigLIP 2</code> embeddings with 9-field JSON captions from 4-bit NF4 <code>Gemma 3 4B</code> and <code>all-MiniLM-L6-v2</code>.
       </p>
 
-      <div class="cta-strip">
-        <a class="keycap keycap-primary" href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Open Interactive 20-Query Atlas</a>
-        <a class="keycap" href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">pxlphase/Seeing-Machines</a>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Open Interactive 20-Query Atlas ↗</a>
+        <a class="btn" href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">pxlphase/Seeing-Machines ↗</a>
       </div>
 
-      <div class="case-kpi-bar">
+      <div class="case-kpi-grid">
         <div class="case-kpi"><span class="case-kpi-k">Hybrid Precision@5</span><span class="case-kpi-v">0.31 (76% of 0.41 Ceiling)</span></div>
         <div class="case-kpi"><span class="case-kpi-k">Relative Lift</span><span class="case-kpi-v">+15% Vis / +55% Cap</span></div>
         <div class="case-kpi"><span class="case-kpi-k">Archive &amp; Gold Labels</span><span class="case-kpi-v">346 Frames · 20 Queries</span></div>
@@ -69,40 +66,40 @@
     </header>
 
     <!-- CURATED 6-PLATE CORPUS GALLERY -->
-    <section class="band" aria-label="Corpus visual specimens">
-      <div class="gallery-mosaic">
-        <div class="mosaic-item mosaic-hero" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Plate 01 — Crystalline Particle Filament Solver">
+    <section class="case-section" aria-label="Corpus visual specimens">
+      <div class="corpus-mosaic">
+        <div class="glass-card cm-item cm-wide" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Plate 01 — Crystalline Particle Filament Solver (TouchDesigner / GLSL)">
           <img src="/assets/media/gen_02_filament.jpg" alt="Monochrome particle filament cluster">
-          <div class="mosaic-cap"><span>Plate 01 · Particle Filament</span><span>TouchDesigner</span></div>
+          <div class="cm-cap"><span>Plate 01 · Particle Filament</span><span>TouchDesigner</span></div>
         </div>
-        <div class="mosaic-item mosaic-hero" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="Plate 02 — Voronoi Reaction-Diffusion Surface Relief">
+        <div class="glass-card cm-item cm-wide" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="Plate 02 — Voronoi Reaction-Diffusion Surface Relief">
           <img src="/assets/media/gen_05_cellular.jpg" alt="Monochrome cellular reaction-diffusion surface">
-          <div class="mosaic-cap"><span>Plate 02 · Cellular Relief</span><span>Procedural Solver</span></div>
+          <div class="cm-cap"><span>Plate 02 · Cellular Relief</span><span>Procedural Solver</span></div>
         </div>
-        <div class="mosaic-item mosaic-quart" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="Plate 03 — Discrete Sub-Grid Pixel Matrix">
+        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="Plate 03 — Discrete Sub-Grid Pixel Matrix">
           <img src="/assets/media/gen_04_matrix.png" alt="Algorithmic pixel grid automaton" loading="lazy">
-          <div class="mosaic-cap"><span>Plate 03 · Grid Matrix</span><span>Automaton</span></div>
+          <div class="cm-cap"><span>Plate 03 · Grid Matrix</span><span>Automaton</span></div>
         </div>
-        <div class="mosaic-item mosaic-quart" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Plate 04 — Radial Feedback Interference">
+        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Plate 04 — Radial Feedback Interference">
           <img src="/assets/media/gen_06_interference.jpg" alt="Radial feedback interference shader" loading="lazy">
-          <div class="mosaic-cap"><span>Plate 04 · Radial</span><span>GLSL</span></div>
+          <div class="cm-cap"><span>Plate 04 · Radial</span><span>GLSL</span></div>
         </div>
-        <div class="mosaic-item mosaic-quart" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Plate 05 — 2D Fluid Chromatography">
+        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Plate 05 — 2D Fluid Chromatography">
           <img src="/assets/media/gen_01_fluid.jpg" alt="2D fluid simulation chromatography" loading="lazy">
-          <div class="mosaic-cap"><span>Plate 05 · Fluid 2D</span><span>Solver</span></div>
+          <div class="cm-cap"><span>Plate 05 · Fluid 2D</span><span>Solver</span></div>
         </div>
-        <div class="mosaic-item mosaic-quart" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Plate 06 — Parametric Concentric Rings">
+        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Plate 06 — Parametric Concentric Rings">
           <img src="/assets/media/gen_03_rings.jpg" alt="Concentric spectral cylinder rings" loading="lazy">
-          <div class="mosaic-cap"><span>Plate 06 · Rings</span><span>Parametric</span></div>
+          <div class="cm-cap"><span>Plate 06 · Rings</span><span>Parametric</span></div>
         </div>
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>01</span>Precision@5 Comparison</div>
+        <div class="case-col-label"><span>01</span>Precision@5 Comparison</div>
         <div>
-          <p style="margin:0 0 20px;color:var(--ink-2);max-width:68ch;">
+          <p class="case-lede" style="font-size:0.94rem;margin-bottom:20px;">
             Across 20 hand-labeled queries (41 total positive frames, 1–4 matches per query), the maximum achievable oracle <code>Precision@5</code> is <code>0.41</code> (41 / 100 slots). Min-max normalized hybrid fusion (<code>α = 0.5</code>) recovers <strong>76% of the oracle ceiling</strong>.
           </p>
           <div class="metric-bars">
@@ -127,9 +124,9 @@
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>02</span>Dual-Route Method &amp; Schema</div>
+        <div class="case-col-label"><span>02</span>Dual-Route Method &amp; Schema</div>
         <div class="case-prose">
           <p>
             Free-text captions conflate physical visual traits with hallucinated objects. Constraining 4-bit NF4 <code>Gemma 3 4B</code> to a 9-field JSON schema—forbidding real-world object nouns inside <code>literal_description</code> while isolating figurative commitment into <code>perceived_subject</code> and <code>resemblance_confidence</code> (<code>abstract | low | medium | high</code>)—turns pareidolia into a structured, searchable signal.
@@ -141,9 +138,9 @@
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>03</span>Failure Modes</div>
+        <div class="case-col-label"><span>03</span>Failure Modes</div>
         <div class="case-prose">
           <ul>
             <li><strong>Noise amplification under fixed <code>α = 0.5</code> (<em>"cool blue tones"</em>, <code>0.60 → 0.20</code>):</strong> When the caption route produces flat noise, corpus min-max stretches its top noise hit to <code>1.0</code>, diluting sharp visual hits; motivates pre-normalization z-score gating <code>α(q)</code> or Reciprocal Rank Fusion.</li>
@@ -160,13 +157,16 @@
     </footer>
   </main>
 
-  <div class="lightbox" id="pxlLightbox" role="dialog" aria-label="Full-screen artwork inspection">
-    <div class="lightbox-box">
-      <img id="pxlLightboxImg" src="" alt="Expanded generative frame">
-      <div class="lightbox-meta"><span id="pxlLightboxCap"></span><span>ESC or click to close</span></div>
+  <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Full-screen artwork inspection">
+    <div class="lightbox-frame">
+      <img id="pxlLightboxImg" src="" alt="Expanded artwork">
+      <div class="modal-bar">
+        <span id="pxlLightboxCap"></span>
+        <button type="button" class="modal-close" id="pxlLightboxClose">Close [ESC]</button>
+      </div>
     </div>
   </div>
 
-  <script type="module" src="/assets/js/cad-studio.js"></script>
+  <script type="module" src="/assets/js/atelier-studio.js"></script>
 </body>
 </html>

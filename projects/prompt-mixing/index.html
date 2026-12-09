@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,47 +14,44 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/bauhaus-rams.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css">
 </head>
 <body>
-  <aside class="drafting-rail-y" aria-hidden="true">
-    <div class="vernier-y" id="vernierY"></div>
-    <span class="rail-coord" id="railCoord">X 000 · Y 0000 MM</span>
-  </aside>
+  <canvas id="ambientField" aria-hidden="true"></canvas>
 
-  <header class="site-bar">
-    <div class="site-bar-inner">
+  <header class="site-header">
+    <div class="header-inner">
       <a class="brand-lockup" href="/">
         <span class="logo-slot" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.75" y="0.75" width="20.5" height="20.5" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="11" y1="1" x2="11" y2="21" stroke="currentColor" stroke-width="1"/>
-            <circle cx="15.5" cy="6.5" r="3.2" fill="#DC4B24"/>
+            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+            <circle cx="15.8" cy="6.4" r="2.8" fill="#E86A33"/>
           </svg>
         </span>
         <span>Amin Rasti Pour</span>
+        <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#exhibition">Exhibition</a>
+        <a href="/#work">Work</a>
         <a href="/projects/mcbw-hci/">Next: MCBW 2026 →</a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <a class="legacy-link" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
-        <button type="button" class="rams-toggle" id="themeToggle"><span class="dot dot-green"></span>Paper Light</button>
+        <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
+        <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
       </nav>
     </div>
-    <div class="vernier-track-x" aria-hidden="true"><div class="vernier-x" id="vernierX"></div></div>
   </header>
 
-  <main class="workbench-shell">
-    <header class="case-header">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#works">Works</a> / 01.3 Prompt Mixing</div>
+  <main class="studio-main">
+    <header class="case-hero">
+      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Work</a> / 02 Prompt Mixing</div>
       <h1>Prompt Mixing in Diffusion Models</h1>
       <p class="case-lede">
         Active research at Technische Hochschule Nürnberg (supervised by Prof. Moritz Schwind, hosted in a private research repository) investigating how strong and weak text prompts compete, suppress secondary concepts, and shift semantic transition boundaries in rectified-flow diffusion transformers (<code>FLUX</code> and <code>Stable Diffusion 3.5</code>).
       </p>
 
-      <div class="case-kpi-bar">
+      <div class="case-kpi-grid">
         <div class="case-kpi"><span class="case-kpi-k">Target Backbones</span><span class="case-kpi-v">FLUX &amp; SD 3.5</span></div>
         <div class="case-kpi"><span class="case-kpi-k">Judge Calibration</span><span class="case-kpi-v">Cohen's κ = 0.88</span></div>
         <div class="case-kpi"><span class="case-kpi-k">Verification Suite</span><span class="case-kpi-v">32 pytest Unit Tests</span></div>
@@ -62,9 +59,9 @@
       </div>
     </header>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>01</span>Research Formulation</div>
+        <div class="case-col-label"><span>01</span>Research Formulation</div>
         <div class="case-prose">
           <p>
             When blending two prompts across mixing weight <code>λ ∈ [0, 1]</code> in multi-encoder rectified-flow architectures (<code>CLIP-L</code>, <code>OpenCLIP-G</code>, and <code>T5-XXL</code>), semantic transitions rarely sit symmetrically at <code>λ = 0.50</code>. High-prior ("strong") concepts hold visual layout well past the midpoint, compressing low-prior ("weak") prompt emergence into steep transition ridges.
@@ -76,9 +73,9 @@
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>02</span>Evaluation Harness</div>
+        <div class="case-col-label"><span>02</span>Evaluation Harness</div>
         <div class="table-scroll">
           <table class="spec-table">
             <thead>
@@ -115,9 +112,9 @@
       </div>
     </section>
 
-    <section class="case-band">
+    <section class="case-section">
       <div class="case-split">
-        <div class="case-col-title"><span>03</span>Bottlenecks &amp; Mitigations</div>
+        <div class="case-col-label"><span>03</span>Bottlenecks &amp; Mitigations</div>
         <div class="case-prose">
           <ul>
             <li><strong>Heterogeneous CUDA PRNG divergence:</strong> Direct <code>torch.Generator("cuda")</code> calls diverge across distinct GPU architectures and batch sizes; resolved via canonical CPU-seeded noise bank serialization.</li>
@@ -134,6 +131,6 @@
     </footer>
   </main>
 
-  <script type="module" src="/assets/js/cad-studio.js"></script>
+  <script type="module" src="/assets/js/atelier-studio.js"></script>
 </body>
 </html>
