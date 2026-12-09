@@ -1,42 +1,43 @@
-/* Dieter Rams (Braun Kronberg) × Bauhaus Dessau Architectural Design System
-   12-Column Swiss Grid · Neo-Grotesk Hierarchy · Tactile Hardware Detailing
-   Zero sci-fi terminal cosplay · Zero blurred gradients · Zero gimmicks */
+/* Dieter Rams (Braun) × Bauhaus Dessau × Kuhlmann Drafting Workbench
+   Live Millimeter Vernier Rulers · Archival Paper Micro-Grain · Sticky Exhibition Catalog
+   Zero duplicate media · Zero generic card stacks · Zero AI-slop tropes */
 
 :root {
-  --paper: #ECEAE3;
-  --plate: #F7F6F2;
-  --recess: #E2DFD6;
-  --ink: #161719;
-  --ink-2: #44464C;
-  --ink-3: #73757B;
-  --hair: #CAC7BE;
-  --datum: #161719;
+  --paper: #EAE8E0;
+  --plate: #F6F5F0;
+  --recess: #E0DDD4;
+  --stage-bg: #DFDCD2;
+  --ink: #151618;
+  --ink-2: #42444A;
+  --ink-3: #717379;
+  --hair: #C8C5BC;
+  --datum: #151618;
 
-  /* Braun ET 66 Functional Keycap Accents */
+  /* Braun ET 66 Functional Keycap Palette */
   --braun-orange: #DC4B24;
   --braun-ochre: #C99622;
   --braun-green: #2B5B46;
-  --braun-blue: #234B7A;
   --accent-wash: rgba(220, 75, 36, 0.08);
-  --perf-dot: rgba(22, 23, 25, 0.22);
+  --perf-dot: rgba(21, 22, 24, 0.22);
+  --ruler-w: 34px;
 
   --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 html[data-theme="dark"] {
-  --paper: #141517;
-  --plate: #1B1D20;
-  --recess: #101113;
+  --paper: #111214;
+  --plate: #181A1D;
+  --recess: #0D0E10;
+  --stage-bg: #0B0C0E;
   --ink: #F0EFEA;
   --ink-2: #B0B2B8;
-  --ink-3: #787B82;
-  --hair: #2A2D33;
+  --ink-3: #767980;
+  --hair: #292C32;
   --datum: #F0EFEA;
   --braun-orange: #E85A33;
   --braun-ochre: #DDA831;
-  --braun-green: #3C8464;
-  --braun-blue: #3C72B0;
+  --braun-green: #3D8665;
   --accent-wash: rgba(232, 90, 51, 0.14);
   --perf-dot: rgba(240, 239, 234, 0.18);
 }
@@ -53,13 +54,25 @@ html {
 
 body {
   margin: 0;
+  padding-left: var(--ruler-w);
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  line-height: 1.55;
+  line-height: 1.56;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Tactile 300gsm Hahnemühle Archival Paper Micro-Grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 300;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 a {
@@ -81,35 +94,64 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.canvas-shell {
-  max-width: 1320px;
-  margin: 0 auto;
-  background-color: var(--plate);
-  border-left: 1px solid var(--hair);
+/* LEFT KUHLMANN ARCHITECTURAL MILLIMETER DRAFTING RULER */
+.drafting-rail-y {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--ruler-w);
+  z-index: 90;
+  background-color: var(--recess);
   border-right: 1px solid var(--hair);
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    repeating-linear-gradient(to bottom, var(--ink-3) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 50px);
+  background-size: 6px 100%, 12px 100%;
+  background-position: right top, right top;
+  background-repeat: no-repeat;
 }
 
-/* Signature Braun T3 / SK 4 Architectural Perforation Texture */
-.braun-grille {
-  background-image: radial-gradient(var(--perf-dot) 1.35px, transparent 1.35px);
-  background-size: 9px 9px;
+.vernier-y {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 120px;
+  height: 1.5px;
+  background-color: var(--braun-orange);
+  transform: translateY(0);
+  will-change: top;
 }
 
-/* Top Braun Receiver Navigation Bar */
+.rail-coord {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  transform-origin: center;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* TOP BRAUN RECEIVER BAR + X-AXIS VERNIER TRACK */
 .site-bar {
   position: sticky;
   top: 0;
-  z-index: 60;
+  z-index: 80;
   background-color: var(--plate);
   border-bottom: 1.5px solid var(--datum);
 }
 
 .site-bar-inner {
-  max-width: 1320px;
+  max-width: 1440px;
   margin: 0 auto;
-  border-left: 1px solid var(--hair);
-  border-right: 1px solid var(--hair);
-  padding: 0 28px;
+  padding: 0 32px;
   min-height: 58px;
   display: flex;
   align-items: center;
@@ -118,6 +160,33 @@ button:focus-visible {
   flex-wrap: wrap;
 }
 
+.vernier-track-x {
+  position: relative;
+  height: 7px;
+  width: 100%;
+  background-color: var(--recess);
+  border-top: 1px solid var(--hair);
+  background-image:
+    repeating-linear-gradient(to right, var(--ink-3) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 50px);
+  background-size: 100% 3px, 100% 6px;
+  background-position: left bottom, left bottom;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vernier-x {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 240px;
+  width: 2px;
+  background-color: var(--braun-orange);
+  will-change: left;
+}
+
+/* Modular Custom Logo Slot + Wordmark */
 .brand-lockup {
   display: inline-flex;
   align-items: center;
@@ -126,36 +195,28 @@ button:focus-visible {
   color: var(--ink);
   font-weight: 700;
   font-size: 0.92rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-.brand-dots {
+.logo-slot {
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  flex-shrink: 0;
 }
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.dot-orange { background-color: var(--braun-orange); }
-.dot-ochre  { background-color: var(--braun-ochre); }
-.dot-green  { background-color: var(--braun-green); }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
   flex-wrap: wrap;
 }
 
 .nav-links a {
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 500;
   color: var(--ink-2);
   letter-spacing: -0.01em;
@@ -165,17 +226,42 @@ button:focus-visible {
   color: var(--braun-orange);
 }
 
+.nav-links a.legacy-link {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  padding: 3px 8px;
+  border: 1px solid var(--hair);
+  background-color: var(--paper);
+}
+
+.nav-links a.legacy-link:hover {
+  border-color: var(--datum);
+  color: var(--ink);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dot-orange { background-color: var(--braun-orange); }
+.dot-ochre  { background-color: var(--braun-ochre); }
+.dot-green  { background-color: var(--braun-green); }
+
 .rams-toggle {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 7px;
+  padding: 5px 11px;
   background-color: var(--recess);
   border: 1px solid var(--hair);
   border-radius: 2px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 500;
   color: var(--ink);
   cursor: pointer;
@@ -186,65 +272,77 @@ button:focus-visible {
   border-color: var(--datum);
 }
 
-/* HERO: 12-COLUMN BAUHAUS POSTER + MACHINED THREE.JS B-REP CAD BENCH */
-.hero-grid {
+/* MAIN FULL-WIDTH ARCHITECTURAL CONTAINER */
+.workbench-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  background-color: var(--plate);
+  border-right: 1px solid var(--hair);
+}
+
+.braun-grille {
+  background-image: radial-gradient(var(--perf-dot) 1.35px, transparent 1.35px);
+  background-size: 9px 9px;
+}
+
+/* ACT I — FULL-VIEWPORT FLOATING 3D STUDIO HERO */
+.hero-studio {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: 1fr 1.04fr;
+  min-height: calc(100vh - 67px);
   border-bottom: 1.5px solid var(--datum);
 }
 
-.hero-editorial {
-  grid-column: span 6;
+.hero-left {
   border-right: 1px solid var(--hair);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.hero-main-pad {
-  padding: 44px 36px 32px 28px;
+.hero-copy-pad {
+  padding: 52px 44px 36px 36px;
 }
 
-.kicker-row {
+.hero-kicker {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
   font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--ink-3);
-  letter-spacing: 0.04em;
+  font-size: 0.71rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 28px;
 }
 
-.hero-editorial h1 {
-  font-size: clamp(2.85rem, 4.8vw, 4.35rem);
+.hero-left h1 {
+  font-size: clamp(3.1rem, 5.6vw, 5.2rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.96;
-  margin: 0 0 18px;
+  letter-spacing: -0.05em;
+  line-height: 0.93;
+  margin: 0 0 22px;
   color: var(--ink);
 }
 
-.hero-subtitle {
-  font-size: 1.08rem;
+.hero-role {
+  font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: var(--ink);
   margin: 0 0 16px;
-  padding-top: 16px;
-  border-top: 1.5px solid var(--datum);
+  padding-top: 18px;
+  border-top: 2px solid var(--datum);
+  color: var(--ink);
 }
 
 .hero-bio {
   font-size: 0.96rem;
   color: var(--ink-2);
-  margin: 0 0 24px;
-  max-width: 54ch;
+  margin: 0 0 26px;
+  max-width: 52ch;
 }
 
-.availability-pill {
+.avail-tag {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -253,8 +351,7 @@ button:focus-visible {
   border: 1px solid var(--hair);
   font-size: 0.82rem;
   font-weight: 500;
-  color: var(--ink);
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .cta-strip {
@@ -269,7 +366,7 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 16px;
+  padding: 10px 17px;
   border-radius: 2px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -301,79 +398,75 @@ button:focus-visible {
   color: var(--plate);
 }
 
-/* Bottom Hero Architectural KPI Ledger (eliminates bottom empty space cleanly) */
-.hero-kpi-strip {
+.hero-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--hair);
   background-color: var(--recess);
 }
 
-.kpi-cell {
-  padding: 16px 20px;
+.hm-cell {
+  padding: 18px 22px;
   border-right: 1px solid var(--hair);
 }
 
-.kpi-cell:last-child {
+.hm-cell:last-child {
   border-right: none;
 }
 
-.kpi-num {
+.hm-val {
   display: block;
-  font-size: 1.48rem;
+  font-size: 1.55rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--ink);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   font-variant-numeric: tabular-nums;
   margin-bottom: 4px;
 }
 
-.kpi-desc {
+.hm-label {
   display: block;
   font-family: var(--mono);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   color: var(--ink-2);
   line-height: 1.35;
 }
 
-/* Right Hero: Machined Three.js WebGL 3D CAD Bench */
-.hero-cad-deck {
-  grid-column: span 6;
+/* RIGHT HERO: BORDERLESS THREE.JS WEBGL STUDIO BAY */
+.hero-right-3d {
   display: flex;
   flex-direction: column;
-  background-color: var(--recess);
+  background-color: var(--paper);
+  position: relative;
 }
 
-.deck-header {
+.studio-top-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 20px;
+  padding: 14px 24px;
   border-bottom: 1px solid var(--hair);
   background-color: var(--plate);
   font-family: var(--mono);
   font-size: 0.72rem;
-  color: var(--ink-2);
   flex-wrap: wrap;
 }
 
-.deck-title {
+.studio-title {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  color: var(--ink);
 }
 
 .cad-stage-wrap {
   position: relative;
   flex: 1;
-  min-height: 410px;
-  background-color: var(--paper);
+  min-height: 440px;
   cursor: grab;
   overflow: hidden;
+  background-color: var(--paper);
 }
 
 .cad-stage-wrap:active {
@@ -386,7 +479,6 @@ button:focus-visible {
   height: 100% !important;
 }
 
-/* Precision Architectural Corner Marks on CAD Stage */
 .cad-corner {
   position: absolute;
   width: 14px;
@@ -394,21 +486,21 @@ button:focus-visible {
   pointer-events: none;
   border-color: var(--ink-3);
   border-style: solid;
-  opacity: 0.55;
+  opacity: 0.5;
 }
-.cad-corner.tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
-.cad-corner.tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
-.cad-corner.bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
-.cad-corner.br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+.cad-corner.tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+.cad-corner.tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+.cad-corner.bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+.cad-corner.br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
 
 .cad-stage-caption {
   position: absolute;
-  left: 16px;
-  bottom: 14px;
+  left: 20px;
+  bottom: 18px;
   pointer-events: none;
   background-color: var(--plate);
   border: 1px solid var(--hair);
-  padding: 5px 10px;
+  padding: 5px 11px;
   font-family: var(--mono);
   font-size: 0.7rem;
   color: var(--ink);
@@ -417,19 +509,18 @@ button:focus-visible {
 
 .cad-stage-hint {
   position: absolute;
-  right: 16px;
-  top: 14px;
+  right: 20px;
+  top: 16px;
   pointer-events: none;
   font-family: var(--mono);
-  font-size: 0.67rem;
+  font-size: 0.66rem;
   color: var(--ink-3);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-/* Braun ET 66 Tactile Hardware Console under CAD Stage */
 .deck-controls {
-  padding: 12px 18px;
+  padding: 13px 22px;
   border-top: 1px solid var(--hair);
   background-color: var(--plate);
   display: flex;
@@ -456,7 +547,6 @@ button:focus-visible {
   font-family: var(--mono);
   font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -478,19 +568,20 @@ button:focus-visible {
   color: #FFFFFF;
 }
 
-/* SECTION CHROME */
+/* SECTION HEADER BANDS */
 .band {
   border-bottom: 1.5px solid var(--datum);
 }
 
 .band-header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 16px;
-  padding: 18px 28px;
+  padding: 18px 36px;
   border-bottom: 1px solid var(--hair);
   background-color: var(--recess);
+  flex-wrap: wrap;
 }
 
 .band-heading {
@@ -500,7 +591,7 @@ button:focus-visible {
   margin: 0;
   font-size: 0.88rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -516,316 +607,281 @@ button:focus-visible {
   color: var(--ink-3);
 }
 
-/* SELECTED WORKS — 2×2 BAUHAUS ARCHITECTURAL SPECIMEN GRID */
-.works-grid {
+/* ACT II — STICKY MUSEUM EXHIBITION CATALOG (ZERO DUPLICATION!) */
+.exhibition-split {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1.18fr 0.82fr;
+  align-items: start;
 }
 
-.work-card {
+.exhibition-stage-col {
+  position: sticky;
+  top: 66px;
+  height: calc(100vh - 66px);
+  border-right: 1px solid var(--hair);
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--hair);
+  background-color: var(--stage-bg);
+}
+
+.stage-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 24px;
   border-bottom: 1px solid var(--hair);
   background-color: var(--plate);
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  color: var(--ink-2);
 }
 
-.work-card:nth-child(2n) {
-  border-right: none;
-}
-
-.work-card:nth-last-child(-n+2) {
-  border-bottom: none;
-}
-
-/* Uniform 16:9 Architectural Visual Plate Top */
-.plate-stage {
+.stage-frame {
   position: relative;
-  aspect-ratio: 16 / 9;
-  border-bottom: 1px solid var(--hair);
-  background-color: var(--paper);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
   overflow: hidden;
+  cursor: zoom-in;
 }
 
-.plate-stage img.plate-fit {
-  width: 100%;
-  height: 100%;
+.stage-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
-  padding: 14px;
   display: block;
+  transition: opacity 0.22s ease, transform 0.26s ease;
 }
 
-.plate-stage.cad-invert img.plate-fit {
+.stage-frame img.is-switching {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.stage-frame img.is-multiply {
   mix-blend-mode: multiply;
 }
 
-html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
+html[data-theme="dark"] .stage-frame img.is-multiply {
   mix-blend-mode: normal;
   filter: invert(0.91) hue-rotate(180deg) contrast(1.06);
 }
 
-.plate-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
+/* Bauhaus Typographic Print inside Museum Stage for Work 05 (Prompt Mixing) */
+.stage-monograph {
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 4 / 3;
   background-color: var(--plate);
-  border: 1px solid var(--datum);
-  padding: 3px 9px;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-/* 3-Panel Museum Triptych Plate for Seeing Machines */
-.triptych-plate {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: 100%;
-  height: 100%;
-  gap: 1px;
-  background-color: var(--hair);
-}
-
-.triptych-plate img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Pure Bauhaus Typographic Graphic Plate (Prompt Mixing — Zero Fake Simulators!) */
-.bauhaus-poster {
+  border: 1.5px solid var(--datum);
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  width: 100%;
-  height: 100%;
+  cursor: default;
 }
 
-.bp-left {
-  padding: 24px 24px 20px;
+.sm-left {
+  padding: 32px 28px;
+  border-right: 1px solid var(--hair);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-right: 1px solid var(--hair);
-  background-color: var(--plate);
 }
 
-.bp-giant {
-  font-size: clamp(2.6rem, 4.2vw, 3.6rem);
+.sm-giant {
+  font-size: clamp(3rem, 4.8vw, 4.4rem);
   font-weight: 800;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.055em;
   line-height: 0.92;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
-.bp-sub {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--ink-2);
-  margin-top: 8px;
-}
-
-.bp-right {
+.sm-right {
   display: grid;
-  grid-template-rows: 1fr 1fr 0.7fr;
+  grid-template-rows: 1fr 1fr 0.8fr;
   background-color: var(--recess);
 }
 
-.bp-bar-block {
-  padding: 14px 16px;
+.sm-cell {
+  padding: 18px 20px;
   border-bottom: 1px solid var(--hair);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.bp-bar-block:last-child {
+.sm-cell:last-child {
   border-bottom: none;
 }
 
-.bp-proportion {
+.sm-bar {
   display: flex;
-  height: 14px;
+  height: 16px;
   border: 1px solid var(--datum);
-  overflow: hidden;
 }
 
-.bp-seg-strong {
-  width: 72%;
-  background-color: var(--ink);
-}
-
-.bp-seg-weak {
-  width: 28%;
-  background-color: var(--braun-orange);
-}
-
-/* Pure Braun Industrial Spec Plate (MCBW 2026 — Perforated Grille + Spec Engraving) */
-.rams-spec-plate {
-  display: grid;
-  grid-template-columns: 0.42fr 0.58fr;
-  width: 100%;
-  height: 100%;
-}
-
-.rsp-grille-side {
-  border-right: 1px solid var(--hair);
-  background-color: var(--recess);
-  padding: 18px;
+.stage-bottom-bar {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.rsp-engraved {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: var(--plate);
-}
-
-.rsp-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  border-top: 1px solid var(--hair);
-  padding-top: 12px;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--ink-2);
-}
-
-.work-body {
-  padding: 24px 28px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
-}
-
-.work-meta-line {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
+  padding: 13px 24px;
+  border-top: 1px solid var(--hair);
+  background-color: var(--plate);
   font-family: var(--mono);
-  font-size: 0.71rem;
-  color: var(--ink-3);
+  font-size: 0.72rem;
+  flex-wrap: wrap;
+}
+
+.stage-caption-text {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* RIGHT SCROLLING EXHIBITION INDEX (5 EXCLUSIVE WORKS) */
+.exhibition-index-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.ex-entry {
+  padding: 34px 36px 32px 34px;
+  border-bottom: 1px solid var(--hair);
+  border-left: 3px solid transparent;
+  background-color: var(--plate);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-left-color 0.16s ease;
+}
+
+.ex-entry:last-child {
+  border-bottom: none;
+}
+
+.ex-entry:hover,
+.ex-entry.is-selected {
+  background-color: var(--paper);
+  border-left-color: var(--braun-orange);
+}
+
+.ex-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 10px;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
 }
 
-.work-card h3 {
-  font-size: 1.32rem;
+.ex-num {
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.18;
+  color: var(--braun-orange);
+}
+
+.ex-entry h3 {
+  font-size: 1.48rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
   margin: 0 0 10px;
+  color: var(--ink);
 }
 
-.work-card h3 a {
-  text-decoration: none;
-}
-
-.work-card p {
+.ex-entry p {
   font-size: 0.92rem;
   color: var(--ink-2);
-  margin: 0 0 16px;
+  margin: 0 0 14px;
+}
+
+.ex-metric {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink);
+  padding: 8px 12px;
+  background-color: var(--recess);
+  border-left: 2px solid var(--datum);
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
 .spec-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 18px;
+  gap: 5px;
+  margin-bottom: 16px;
 }
 
 .spec-tag {
   font-family: var(--mono);
-  font-size: 0.69rem;
-  padding: 3px 8px;
-  background-color: var(--recess);
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  background-color: var(--plate);
   border: 1px solid var(--hair);
   color: var(--ink-2);
 }
 
-.work-footer-links {
+.ex-links {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hair);
   font-size: 0.84rem;
   font-weight: 600;
 }
 
-.work-footer-links a.primary-link {
+.ex-links a.primary-link {
   color: var(--braun-orange);
   text-decoration: none;
 }
 
-.work-footer-links a.primary-link:hover {
+.ex-links a.primary-link:hover {
   text-decoration: underline;
 }
 
-/* ASYMMETRIC BAUHAUS GALLERY MOSAIC (6 REAL GENERATIVE WORKS — NO CRAMPED THUMBNAILS!) */
-.gallery-mosaic {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  background-color: var(--hair);
-  gap: 1px;
+/* Mobile inline plate (hidden on wide desktop where Sticky Stage displays it!) */
+.ex-mobile-plate {
+  display: none;
+  margin-bottom: 16px;
+  border: 1px solid var(--hair);
+  background-color: var(--stage-bg);
 }
 
-.mosaic-item {
-  background-color: var(--plate);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: zoom-in;
-}
-
-.mosaic-hero {
-  grid-column: span 6;
-}
-
-.mosaic-quart {
-  grid-column: span 3;
-}
-
-.mosaic-item img {
+.ex-mobile-plate img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  border: 1px solid var(--hair);
-  transition: opacity 0.16s ease;
 }
 
-.mosaic-quart img {
-  aspect-ratio: 1 / 1;
-}
-
-.mosaic-item:hover img {
-  border-color: var(--braun-orange);
-}
-
-.mosaic-cap {
+/* BRAUN T3 PERFORATED ACOUSTIC DIVIDER BAND */
+.acoustic-divider {
+  height: 44px;
+  border-bottom: 1.5px solid var(--datum);
+  background-color: var(--recess);
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
+  padding: 0 36px;
+}
+
+.acoustic-tag {
+  background-color: var(--plate);
+  border: 1px solid var(--hair);
+  padding: 3px 10px;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-2);
 }
 
-/* EXPERIENCE, EDUCATION & CAPABILITIES LEDGER */
+/* ACT III — EXPERIENCE, EDUCATION & CAPABILITIES LEDGER */
 .ledger-grid {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -833,7 +889,7 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
 
 .ledger-main {
   border-right: 1px solid var(--hair);
-  padding: 32px 28px;
+  padding: 36px;
 }
 
 .ledger-side {
@@ -844,7 +900,7 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
 }
 
 .ledger-side-pad {
-  padding: 32px 28px;
+  padding: 36px;
 }
 
 .ledger-entry {
@@ -930,10 +986,9 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
   color: var(--ink-2);
 }
 
-.grille-footer-block {
-  min-height: 76px;
+.grille-cta {
+  padding: 20px 36px;
   border-top: 1px solid var(--hair);
-  padding: 16px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -943,7 +998,7 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
 
 /* CASE STUDY SUBPAGES */
 .case-header {
-  padding: 40px 28px 34px;
+  padding: 44px 36px 36px;
   border-bottom: 1.5px solid var(--datum);
 }
 
@@ -962,10 +1017,10 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
 }
 
 .case-header h1 {
-  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.04;
+  line-height: 1.03;
   margin: 0 0 14px;
 }
 
@@ -1012,7 +1067,7 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
 }
 
 .case-band {
-  padding: 36px 28px;
+  padding: 36px;
   border-bottom: 1px solid var(--hair);
 }
 
@@ -1028,7 +1083,6 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink);
 }
 
 .case-col-title span {
@@ -1060,17 +1114,52 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
   color: var(--ink);
 }
 
-/* Proportional Swiss Metric Bars (Self-Explanatory, Zero Confusion!) */
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  background-color: var(--hair);
+  gap: 1px;
+}
+
+.mosaic-item {
+  background-color: var(--plate);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: zoom-in;
+}
+
+.mosaic-hero { grid-column: span 6; }
+.mosaic-quart { grid-column: span 3; }
+
+.mosaic-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--hair);
+}
+
+.mosaic-quart img { aspect-ratio: 1 / 1; }
+
+.mosaic-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-2);
+}
+
 .metric-bars {
   display: grid;
   gap: 16px;
   max-width: 720px;
 }
 
-.mbar-row {
-  display: grid;
-  gap: 6px;
-}
+.mbar-row { display: grid; gap: 6px; }
 
 .mbar-head {
   display: flex;
@@ -1078,7 +1167,6 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
   gap: 12px;
   font-family: var(--mono);
   font-size: 0.76rem;
-  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1086,22 +1174,11 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
   height: 18px;
   background-color: var(--recess);
   border: 1px solid var(--hair);
-  position: relative;
 }
 
-.mbar-fill {
-  height: 100%;
-  background-color: var(--ink-2);
-}
-
-.mbar-fill.is-accent {
-  background-color: var(--braun-orange);
-}
-
-.mbar-fill.is-ceiling {
-  background-color: transparent;
-  border-right: 2px solid var(--datum);
-}
+.mbar-fill { height: 100%; background-color: var(--ink-2); }
+.mbar-fill.is-accent { background-color: var(--braun-orange); }
+.mbar-fill.is-ceiling { background-color: transparent; border-right: 2px solid var(--datum); }
 
 .cad-plate-grid {
   display: grid;
@@ -1122,18 +1199,16 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background-color: #FFFFFF;
   border: 1px solid var(--hair);
 }
 
 .arch-plate.cad-invert img {
-  background-color: transparent;
   mix-blend-mode: multiply;
 }
 
 html[data-theme="dark"] .arch-plate.cad-invert img {
-  background-color: #FFFFFF;
   mix-blend-mode: normal;
+  background-color: #FFFFFF;
   filter: invert(0.91) hue-rotate(180deg) contrast(1.06);
 }
 
@@ -1144,9 +1219,7 @@ html[data-theme="dark"] .arch-plate.cad-invert img {
   color: var(--ink-2);
 }
 
-.table-scroll {
-  overflow-x: auto;
-}
+.table-scroll { overflow-x: auto; }
 
 .spec-table {
   width: 100%;
@@ -1174,15 +1247,8 @@ html[data-theme="dark"] .arch-plate.cad-invert img {
   letter-spacing: 0.05em;
 }
 
-.spec-table .num {
-  text-align: right;
-  font-family: var(--mono);
-}
-
-.spec-table tr.is-best td {
-  background-color: var(--accent-wash);
-  font-weight: 600;
-}
+.spec-table .num { text-align: right; font-family: var(--mono); }
+.spec-table tr.is-best td { background-color: var(--accent-wash); font-weight: 600; }
 
 code {
   font-family: var(--mono);
@@ -1192,9 +1258,8 @@ code {
   border: 1px solid var(--hair);
 }
 
-/* Site Footer (Subtle Secondary Archive Links incl. Behance) */
 .site-footer {
-  padding: 26px 28px 36px;
+  padding: 26px 36px 36px;
   background-color: var(--recess);
   display: flex;
   justify-content: space-between;
@@ -1221,16 +1286,12 @@ code {
   color: var(--braun-orange);
 }
 
-.footer-secondary {
-  color: var(--ink-3);
-}
-
-/* Lightbox Modal */
+/* FULL-SCREEN DARKROOM LIGHTBOX */
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background-color: rgba(16, 17, 19, 0.92);
+  z-index: 400;
+  background-color: rgba(14, 15, 17, 0.94);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1238,13 +1299,11 @@ code {
   cursor: zoom-out;
 }
 
-.lightbox.is-open {
-  display: flex;
-}
+.lightbox.is-open { display: flex; }
 
 .lightbox-box {
-  max-width: 960px;
-  background-color: #1B1D20;
+  max-width: 980px;
+  background-color: #181A1D;
   border: 1px solid #F0EFEA;
   padding: 12px;
 }
@@ -1266,48 +1325,43 @@ code {
   color: #F0EFEA;
 }
 
-@media (max-width: 1020px) {
-  .hero-grid,
-  .works-grid,
+@media (max-width: 1060px) {
+  body { padding-left: 0; }
+  .drafting-rail-y,
+  .vernier-track-x { display: none; }
+  .hero-studio,
+  .exhibition-split,
   .ledger-grid,
   .case-split,
   .cad-plate-grid {
     grid-template-columns: 1fr;
   }
-  .hero-editorial,
-  .work-card,
-  .ledger-main {
-    grid-column: span 1;
-    border-right: none;
-  }
-  .hero-cad-deck {
-    grid-column: span 1;
-    border-top: 1.5px solid var(--datum);
-  }
-  .work-card:nth-last-child(-n+2) {
-    border-bottom: 1px solid var(--hair);
-  }
-  .work-card:last-child {
-    border-bottom: none;
-  }
-  .mosaic-hero { grid-column: span 12; }
-  .mosaic-quart { grid-column: span 6; }
+  .hero-left,
+  .ledger-main { border-right: none; }
+  .hero-right-3d { border-top: 1.5px solid var(--datum); }
+  .exhibition-stage-col { display: none; }
+  .ex-mobile-plate { display: block; }
   .case-kpi-bar { grid-template-columns: repeat(2, 1fr); }
   .case-kpi { border-bottom: 1px solid var(--hair); }
+  .mosaic-hero { grid-column: span 12; }
+  .mosaic-quart { grid-column: span 6; }
 }
 
 @media (max-width: 640px) {
-  .hero-main-pad,
-  .work-body,
+  .site-bar-inner,
+  .hero-copy-pad,
+  .band-header,
+  .ex-entry,
   .ledger-main,
   .ledger-side-pad,
   .case-header,
-  .case-band {
+  .case-band,
+  .site-footer {
     padding-left: 18px;
     padding-right: 18px;
   }
-  .hero-kpi-strip { grid-template-columns: 1fr; }
-  .kpi-cell { border-right: none; border-bottom: 1px solid var(--hair); }
+  .hero-metrics { grid-template-columns: 1fr; }
+  .hm-cell { border-right: none; border-bottom: 1px solid var(--hair); }
   .ledger-entry { grid-template-columns: 1fr; gap: 6px; }
   .mosaic-quart { grid-column: span 12; }
 }

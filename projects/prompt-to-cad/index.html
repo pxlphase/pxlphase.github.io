@@ -19,26 +19,35 @@
   <link rel="stylesheet" href="/assets/css/bauhaus-rams.css">
 </head>
 <body>
+  <aside class="drafting-rail-y" aria-hidden="true">
+    <div class="vernier-y" id="vernierY"></div>
+    <span class="rail-coord" id="railCoord">X 000 · Y 0000 MM</span>
+  </aside>
+
   <header class="site-bar">
     <div class="site-bar-inner">
       <a class="brand-lockup" href="/">
-        <span class="brand-dots" aria-hidden="true">
-          <span class="dot dot-orange"></span>
-          <span class="dot dot-ochre"></span>
-          <span class="dot dot-green"></span>
+        <span class="logo-slot" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.75" y="0.75" width="20.5" height="20.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="11" y1="1" x2="11" y2="21" stroke="currentColor" stroke-width="1"/>
+            <circle cx="15.5" cy="6.5" r="3.2" fill="#DC4B24"/>
+          </svg>
         </span>
         <span>Amin Rasti Pour</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#works">All Works</a>
+        <a href="/#exhibition">Exhibition</a>
         <a href="https://github.com/pxlphase/forgecad" rel="noopener">GitHub Repo</a>
         <a href="/projects/seeing-machines/">Next: Seeing Machines →</a>
+        <a class="legacy-link" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
         <button type="button" class="rams-toggle" id="themeToggle"><span class="dot dot-green"></span>Paper Light</button>
       </nav>
     </div>
+    <div class="vernier-track-x" aria-hidden="true"><div class="vernier-x" id="vernierX"></div></div>
   </header>
 
-  <main class="canvas-shell">
+  <main class="workbench-shell">
     <header class="case-header">
       <div class="crumb"><a href="/">Portfolio</a> / <a href="/#works">Works</a> / 01.1 Prompt-to-CAD</div>
       <h1>Prompt-to-CAD Agent — Sphere Forge #1</h1>
@@ -61,8 +70,8 @@
 
     <!-- FULL-WIDTH THREE.JS WEBGL 3D B-REP STUDIO -->
     <section class="band" aria-label="Interactive Three.js B-Rep specimen viewer">
-      <div class="deck-header">
-        <span class="deck-title"><span class="dot dot-orange" aria-hidden="true"></span>Compiled OpenCascade B-Rep Specimens (WebGL)</span>
+      <div class="studio-top-strip">
+        <span class="studio-title"><span class="dot dot-orange" aria-hidden="true"></span>Compiled OpenCascade B-Rep Specimens (WebGL)</span>
         <div class="btn-bank">
           <button type="button" class="detent is-active" data-cad-shade="clay">Clay</button>
           <button type="button" class="detent" data-cad-shade="anodized">Aluminum</button>
