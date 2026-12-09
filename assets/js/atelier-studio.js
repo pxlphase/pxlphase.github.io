@@ -589,6 +589,11 @@ function initReveal() {
     { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
   );
   els.forEach((el) => obs.observe(el));
+  window.addEventListener("hashchange", () => {
+    const id = location.hash.slice(1);
+    const target = id && document.getElementById(id);
+    if (target && target.classList.contains("reveal")) target.classList.add("is-visible");
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
