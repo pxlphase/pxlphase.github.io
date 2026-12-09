@@ -1,158 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prompt Mixing in Diffusion Models — Case Study | Amin Rasti Pour (pxlphase)</title>
-  <meta name="description" content="Public methodology and evaluation software overview for multi-prompt conditioning research in FLUX and Stable Diffusion 3.5 at TH Nürnberg (Cohen's kappa = 0.88, 32 pytest unit tests).">
+  <title>Prompt Mixing in Diffusion Models — Interactive Study | Amin Rasti Pour</title>
+  <meta name="description" content="Methodology and interactive phase-ridge instrument for multi-prompt conditioning research in FLUX and Stable Diffusion 3.5 at TH Nürnberg (Cohen's kappa = 0.88, 32 pytest tests).">
   <link rel="canonical" href="https://pxlphase.github.io/projects/prompt-mixing/">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Prompt Mixing in Diffusion Models — Methodology &amp; Evaluation Architecture">
-  <meta property="og:description" content="Multi-GPU evaluation harness studying strong vs. weak prompt conditioning in FLUX and SD 3.5 at TH Nürnberg (κ = 0.88 human calibration, 32 pytest tests).">
+  <meta property="og:title" content="Prompt Mixing in Diffusion Models — TH Nürnberg Research Overview">
+  <meta property="og:description" content="Interactive latent transition-ridge explorer and multi-GPU evaluation architecture (FLUX, SD 3.5, DINOv2, OWLv2, κ = 0.88).">
   <meta property="og:url" content="https://pxlphase.github.io/projects/prompt-mixing/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/rams.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">Amin Rasti Pour <span>//</span> pxlphase</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="/#projects">All Projects</a>
+  <header class="topbar">
+    <div class="shell frame-rail topbar-inner">
+      <a class="brand-mark" href="/">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span>Amin Rasti Pour // pxlphase</span>
+      </a>
+      <nav class="nav-cluster" aria-label="Primary">
+        <a href="/#works">All Works</a>
         <a href="/projects/prompt-to-cad/">Next: Prompt-to-CAD →</a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV PDF</a>
+        <button type="button" class="theme-switch" id="themeToggle">MODE // PAPER</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / Prompt Mixing in Diffusion Models</div>
+  <main class="shell frame-rail">
+    <header class="case-hero">
+      <div class="crumb"><a href="/">INDEX</a> / <a href="/#works">WORKS</a> / 03.1 PROMPT MIXING</div>
+      <h1>Prompt Mixing in Diffusion Models</h1>
+      <p class="case-lede">
+        Investigating how high-prior ("strong") and low-prior ("weak") prompts interact, suppress secondary concepts, and shift semantic transition ridges in rectified-flow transformers (<code>FLUX</code> and <code>Stable Diffusion 3.5</code>). Conducted at TH Nürnberg under Prof. Moritz Schwind (active private research repository).
+      </p>
 
-    <article>
-      <header class="case-header">
-        <p class="eyebrow">Case Study 01 · Active Academic Research · TH Nürnberg (Oct 2026 – Present)</p>
-        <h1>Prompt Mixing in Diffusion Models</h1>
-        <p class="case-summary">
-          Multi-GPU Python evaluation package investigating how strong and weak text prompts compete, suppress secondary concepts, and shift semantic transition boundaries in rectified-flow diffusion transformers (<code>FLUX</code> and <code>Stable Diffusion 3.5</code>).
-        </p>
+      <div class="telemetry-strip">
+        <div class="tel-cell"><span class="tel-k">Backbones</span><span class="tel-v">FLUX &amp; SD 3.5</span></div>
+        <div class="tel-cell"><span class="tel-k">Human Calibration</span><span class="tel-v">Cohen's κ = 0.88</span></div>
+        <div class="tel-cell"><span class="tel-k">Test Suite</span><span class="tel-v">32 pytest Unit Tests</span></div>
+        <div class="tel-cell"><span class="tel-k">Execution</span><span class="tel-v">Multi-GPU Linux CUDA</span></div>
+      </div>
+    </header>
 
-        <div class="notice-box">
-          <strong>Repository Access Note:</strong> Conducted at Technische Hochschule Nürnberg under the supervision of Prof. Moritz Schwind. Because empirical experiments are ongoing toward publication, the research codebase is hosted in a <strong>private repository</strong>. This page documents the non-confidential problem formulation, software architecture, calibration protocol, and engineering failure modes.
+    <!-- INTERACTIVE CONDITIONING PHASE-RIDGE INSTRUMENT -->
+    <section class="case-section" aria-labelledby="sim-title">
+      <div class="datum-line">
+        <span id="sim-title" class="datum-accent">INTERACTIVE INSTRUMENT // ASYMMETRIC CONDITIONING &amp; FIXED-LATENT RIDGE EXPLORER</span>
+        <span id="ridgeReadout">SEED z_T #42 · λ = 0.50</span>
+      </div>
+
+      <div class="instrument-box">
+        <div class="sim-split">
+          <div class="sim-pane">
+            <canvas id="ridgeFieldCanvas" aria-label="2D spatial dominance lattice under fixed latent seed"></canvas>
+          </div>
+          <div class="sim-pane">
+            <canvas id="ridgeCurveCanvas" aria-label="Concept transition curve showing shifted lambda ridge"></canvas>
+          </div>
         </div>
-
-        <div class="spec-grid">
-          <div class="spec-cell">
-            <span class="spec-label">Target Backbones</span>
-            <span class="spec-val">FLUX &amp; SD 3.5</span>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-label">Human Calibration</span>
-            <span class="spec-val">Cohen's κ = 0.88</span>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-label">Verification Suite</span>
-            <span class="spec-val">32 pytest Unit Tests</span>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-label">Compute Environment</span>
-            <span class="spec-val">Multi-GPU Linux CUDA</span>
-          </div>
+        <div class="fader-row">
+          <span class="fader-label">MIXING λ</span>
+          <input type="range" class="braun-range" id="lambdaFader" min="0" max="1" step="0.01" value="0.50">
+          <span class="fader-label">PRIOR ASYMMETRY</span>
+          <input type="range" class="braun-range" id="asymFader" min="1.0" max="3.6" step="0.1" value="2.4">
+          <button type="button" class="hw-chip is-active" id="reseedBtn">New Seed z_T</button>
         </div>
-      </header>
+      </div>
+    </section>
 
-      <section class="case-block" aria-labelledby="pm-problem">
-        <h2 id="pm-problem"><span class="section-num">01</span>Problem Statement</h2>
-        <p>
-          When conditioning modern multi-encoder diffusion transformers (<code>CLIP-L</code>, <code>OpenCLIP-G</code>, and <code>T5-XXL</code> joint embeddings) on blended or competing text prompts across a mixing weight <code>λ ∈ [0, 1]</code>, transitions rarely occur symmetrically at <code>λ = 0.50</code>. High-prior ("strong") concepts dominate attention maps well past the midpoint, abruptly suppressing low-prior ("weak") prompts into narrow transition ridges.
-        </p>
-        <p>
-          Measuring this boundary shift rigorously requires decoupling true conditioning asymmetry from initial latent noise variance (<code>z_T</code>) and replacing noisy single-metric CLIP similarity curves with localized object-presence judges calibrated against human ground truth.
-        </p>
-      </section>
+    <section class="case-section">
+      <div class="case-two-col">
+        <div class="case-side-label"><span>01</span>Research Question &amp; Experimental Control</div>
+        <div class="case-prose">
+          <p>
+            Interpolating joint conditioning tensors (<code>CLIP-L</code>, <code>OpenCLIP-G</code>, <code>T5-XXL</code>) between two prompts across <code>λ ∈ [0, 1]</code> rarely produces a 50/50 semantic blend at <code>λ = 0.50</code>. Strong training priors hold spatial layout well past the midpoint until the trajectory snaps across a steep, narrow phase ridge <code>λ*</code>.
+          </p>
+          <p>
+            To measure that ridge without confounding seed jitter across heterogeneous CUDA servers (<code>RTX 4090</code> and <code>RTX 4070 Ti</code>), the evaluation package pre-allocates deterministic CPU-seeded <code>bfloat16</code>/<code>float16</code> noise banks before device transfer, guaranteeing bitwise-identical initial latents <code>z_T</code> at every <code>λ</code> step.
+          </p>
+        </div>
+      </div>
+    </section>
 
-      <section class="case-block" aria-labelledby="pm-visual">
-        <h2 id="pm-visual"><span class="section-num">02</span>Methodology &amp; Transition Boundary Formulation</h2>
-        <figure class="figure-frame">
-          <img src="/assets/img/prompt_mixing_methodology.svg" alt="Conceptual plot showing asymmetric concept dominance shifting the transition ridge past lambda 0.50 under fixed initial latent noise" width="1080" height="340">
-          <figcaption class="figure-caption">
-            FIG 1.1 — Conceptual illustration of asymmetric prompt dominance along a fixed-seed conditioning trajectory λ ∈ [0, 1], holding initial latent tensor z_T constant across interpolation steps.
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-block" aria-labelledby="pm-arch">
-        <h2 id="pm-arch"><span class="section-num">03</span>System Architecture</h2>
-        <figure class="figure-frame">
-          <img src="/assets/img/prompt_mixing_arch.svg" alt="Four-stage multi-GPU evaluation architecture from CPU-seeded noise bank to FLUX/SD3.5 sampling, DINOv2/OpenCLIP/OWLv2/VLM scoring, and human kappa 0.88 calibration" width="1080" height="390">
-          <figcaption class="figure-caption">
-            FIG 1.2 — End-to-end software pipeline: host-seeded deterministic noise banks, multi-GPU Diffusers trajectory workers, multi-metric perceptual/object evaluators, and human-calibrated threshold gates.
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-block" aria-labelledby="pm-results">
-        <h2 id="pm-results"><span class="section-num">04</span>Quantitative Engineering &amp; Calibration Specifications</h2>
-        <div class="table-wrap">
-          <table class="data-table">
+    <section class="case-section">
+      <div class="case-two-col">
+        <div class="case-side-label"><span>02</span>Evaluation &amp; Calibration Stack</div>
+        <div class="table-scroll">
+          <table class="lab-table">
             <thead>
               <tr>
-                <th>Subsystem</th>
-                <th>Implementation</th>
-                <th class="num">Verified Metric / Invariant</th>
+                <th>Module</th>
+                <th>Role in Pipeline</th>
+                <th class="num">Verified Invariant</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="highlight-row">
-                <td>Automated Object &amp; VLM Judge Calibration</td>
-                <td><code>OWLv2</code> open-vocabulary detection + structured VLM presence scoring against stratified human labels</td>
-                <td class="num">κ = 0.88 (Cohen's kappa)</td>
+              <tr class="active-row">
+                <td>Calibrated Object &amp; VLM Judge</td>
+                <td><code>OWLv2</code> open-vocabulary spatial boxes paired with structured VLM presence scoring</td>
+                <td class="num">κ = 0.88 vs. human labels</td>
               </tr>
               <tr>
-                <td>Perceptual &amp; Semantic Trajectory Tracking</td>
-                <td><code>DINOv2</code> cosine distance to trajectory endpoints paired with <code>OpenCLIP</code> directional text-image deltas</td>
-                <td class="num">Dual structural + semantic curves</td>
+                <td>Structural &amp; Semantic Drift</td>
+                <td><code>DINOv2</code> endpoint cosine trajectories + <code>OpenCLIP</code> directional deltas</td>
+                <td class="num">Decouples layout from style</td>
               </tr>
               <tr>
-                <td>Cross-GPU Latent Reproducibility</td>
-                <td>Host-CPU PRNG pre-allocated <code>bfloat16</code>/<code>float16</code> noise banks distributed to <code>RTX 4090</code> &amp; <code>RTX 4070 Ti</code> nodes</td>
-                <td class="num">Bitwise-identical z_T tensors</td>
+                <td>Cross-Node Noise Bank</td>
+                <td>Host-seeded latent tensors + SHA-256 run manifests across Linux CUDA workers</td>
+                <td class="num">Bitwise z_T parity</td>
               </tr>
               <tr>
-                <td>Automated Software Verification</td>
-                <td>Deterministic unit test suite covering schedule interpolation, tensor shapes, metric bounds, and manifest hashing</td>
-                <td class="num">32 / 32 pytest tests passing</td>
+                <td>Automated QA</td>
+                <td>Unit tests on schedule math, tensor shapes, metric bounds, and config schemas</td>
+                <td class="num">32 / 32 pytest passing</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="case-block" aria-labelledby="pm-failures">
-        <h2 id="pm-failures"><span class="section-num">05</span>Engineering Bottlenecks &amp; Failure Modes</h2>
-        <ul class="failure-list">
-          <li>
-            <strong>CUDA device PRNG divergence across heterogeneous GPUs:</strong> Seeding <code>torch.Generator(device="cuda")</code> directly yields different latent noise tensors across distinct GPU architectures and batch chunk sizes, confounding cross-node sweeps. Resolved by generating and checksumming canonical CPU-seeded latent banks before transferring slices to GPU workers.
-          </li>
-          <li>
-            <strong>Global CLIP bag-of-words blindness on co-occurring concepts:</strong> When two prompts partially co-exist or swap attributes (color/material leakage without object emergence), global <code>OpenCLIP</code> cosine similarity reports a false 50/50 blend. Pairing spatially grounded <code>OWLv2</code> bounding boxes with a calibrated VLM verification rubric raised agreement with human annotators to <code>κ = 0.88</code>.
-          </li>
-          <li>
-            <strong>Discontinuous phase transitions on uniform λ grids:</strong> Rectified-flow models frequently jump from Concept A to Concept B across a narrow <code>Δλ &lt; 0.05</code> window, causing coarse uniform grids to overestimate transition width. Next engineering step: coarse-to-fine bisection sampling concentrated around maximum <code>DINOv2</code> derivative intervals.
-          </li>
-        </ul>
-      </section>
-    </article>
+    <section class="case-section">
+      <div class="case-two-col">
+        <div class="case-side-label"><span>03</span>Bottlenecks &amp; Failure Modes</div>
+        <div class="case-prose">
+          <ul>
+            <li><strong>CUDA PRNG divergence across GPU architectures:</strong> Direct <code>torch.Generator("cuda")</code> seeding produces different random streams across SM counts and batch sizes; solved by canonical CPU noise-bank serialization.</li>
+            <li><strong>CLIP attribute-leakage blindness:</strong> Global <code>OpenCLIP</code> cosine similarity mistakes color/texture bleed for actual object emergence. Grounding evaluation in localized <code>OWLv2</code> detections + VLM verification lifted human agreement to <code>κ = 0.88</code>.</li>
+            <li><strong>Step-function jumps on coarse grids:</strong> Rectified-flow trajectories often switch concepts inside <code>Δλ &lt; 0.05</code>; uniform grids miss the true slope without adaptive bisection around peak <code>DINOv2</code> derivative intervals.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <a href="/">← Portfolio Index</a>
+      <a href="/projects/prompt-to-cad/">Next: Prompt-to-CAD Agent (Sphere Forge #1) →</a>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="/">← Back to Portfolio Overview</a>
-      <a href="/projects/prompt-to-cad/">Next Case Study: Prompt-to-CAD Agent →</a>
-    </div>
-  </footer>
+  <script src="/assets/js/instruments.js" defer></script>
 </body>
 </html>

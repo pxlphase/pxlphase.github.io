@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Amin Rasti Pour (pxlphase) — Applied AI, Computer Vision &amp; Computational Systems</title>
-  <meta name="description" content="Amin Rasti Pour (pxlphase) — M.A. Student at TH Nürnberg building Python and PyTorch systems across diffusion model evaluation, local-LLM 3D B-Rep CAD synthesis, multimodal RAG, and 60 FPS vision-hardware HCI.">
+  <meta name="description" content="Portfolio and interactive computational instruments of Amin Rasti Pour (pxlphase) — M.A. Student at TH Nürnberg working across applied AI, computer vision, 3D B-Rep CAD, GLSL shaders, and real-time HCI.">
   <meta name="author" content="Amin Rasti Pour">
   <link rel="canonical" href="https://pxlphase.github.io/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Amin Rasti Pour (pxlphase) — Applied AI, Computer Vision &amp; Computational Systems">
-  <meta property="og:description" content="Engineering portfolio and R&amp;D case studies: Prompt Mixing in Diffusion Models, Sphere Forge #1 Prompt-to-CAD Agent, Seeing Machines Multimodal RAG, and MCBW 2026 Vision-Hardware HCI.">
+  <meta property="og:title" content="Amin Rasti Pour (pxlphase) — Computational Systems, Applied AI &amp; Vision">
+  <meta property="og:description" content="Interactive B-Rep CAD kernel, 346-frame multimodal latent scope, generative shader works, and R&amp;D case studies.">
   <meta property="og:url" content="https://pxlphase.github.io/">
-  <meta property="og:image" content="https://pxlphase.github.io/assets/img/forgecad_overview.png">
+  <meta property="og:image" content="https://pxlphase.github.io/assets/media/sf_xray_crankshaft.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/rams.css">
 
   <script type="application/ld+json">
@@ -28,7 +28,7 @@
     "alternateName": "pxlphase",
     "url": "https://pxlphase.github.io/",
     "email": "mailto:rastipouramin@gmail.com",
-    "jobTitle": "Applied AI, Computer Vision & Computational Systems — M.A. Student",
+    "jobTitle": "Applied AI, Computer Vision & Computational Systems",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Technische Hochschule Nürnberg Georg Simon Ohm"
@@ -47,297 +47,377 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">Amin Rasti Pour <span>//</span> pxlphase</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
+  <header class="topbar">
+    <div class="shell frame-rail topbar-inner">
+      <a class="brand-mark" href="/">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span>Amin Rasti Pour // pxlphase</span>
+      </a>
+      <nav class="nav-cluster" aria-label="Primary">
+        <a href="#bench">Instruments</a>
+        <a href="#archive">Specimens</a>
+        <a href="#works">Works</a>
+        <a href="#dossier">Dossier</a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV PDF</a>
         <a href="https://github.com/pxlphase" rel="noopener">GitHub</a>
+        <button type="button" class="theme-switch" id="themeToggle">MODE // PAPER</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero" aria-labelledby="hero-name">
-      <p class="eyebrow">Nuremberg, Bavaria, Germany · R&amp;D Engineering Portfolio</p>
-      <h1 id="hero-name">Amin Rasti Pour</h1>
-      <p class="hero-role">Applied AI, Computer Vision &amp; Computational Systems — M.A. Student, TH Nürnberg</p>
-      <p class="hero-bio">
-        Building reproducible Python and PyTorch systems across diffusion model evaluation, open-weight 3D B-Rep CAD synthesis, multimodal retrieval, and real-time computer-vision hardware interfaces. Master's student at Technische Hochschule Nürnberg (German Grade: 1.7) combining applied machine learning with parametric 3D CAD/DFM and physical prototyping.
-      </p>
-      <div class="availability-bar" role="status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Available for Werkstudent (20h/wk) &amp; Summer 2027 Master's Thesis (Nuremberg / Munich / Remote)</span>
+  <main class="shell frame-rail">
+    <!-- SPLIT HERO: MANIFESTO + LIVE WEBGL GLSL SCALAR FIELD -->
+    <section class="hero-grid" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div>
+          <div class="datum-line">
+            <span>N 49.4521° E 11.0767° // NUREMBERG</span>
+            <span class="datum-accent">SYS.2026 // COMPUTATIONAL LAB</span>
+          </div>
+          <h1 id="hero-title">Amin Rasti Pour</h1>
+          <p class="hero-headline">Applied AI, Computer Vision &amp; Computational Systems — M.A. Student, TH Nürnberg</p>
+          <p class="hero-lead">
+            I build systems where machine perception, generative models, and procedural geometry meet physical constraints—spanning diffusion conditioning research, autonomous OpenCascade B-Rep CAD synthesis, multimodal retrieval, and 60 FPS GLSL/hardware interfaces. M.A. candidate at TH Nürnberg (Grade 1.7) with an industrial design and DFM foundation.
+          </p>
+        </div>
+
+        <div>
+          <div class="status-module" role="status">
+            <span>Available for Werkstudent (20h/wk) &amp; Summer 2027 Master's Thesis (Nuremberg / Munich / Remote)</span>
+          </div>
+          <div class="btn-row">
+            <a class="hw-btn hw-btn-solid" href="/cv/Amin_Rasti_Pour_CV.pdf">Download CV (PDF)</a>
+            <a class="hw-btn" href="https://github.com/pxlphase" rel="noopener">GitHub</a>
+            <a class="hw-btn" href="https://www.linkedin.com/in/amin-rasti-pour" rel="noopener">LinkedIn</a>
+            <a class="hw-btn" href="mailto:rastipouramin@gmail.com">Email</a>
+          </div>
+        </div>
       </div>
-      <div class="action-row">
-        <a class="btn btn-primary" href="/cv/Amin_Rasti_Pour_CV.pdf">Download CV (PDF)</a>
-        <a class="btn" href="https://github.com/pxlphase" rel="noopener">GitHub (pxlphase)</a>
-        <a class="btn" href="https://www.linkedin.com/in/amin-rasti-pour" rel="noopener">LinkedIn</a>
-        <a class="btn" href="mailto:rastipouramin@gmail.com">rastipouramin@gmail.com</a>
+
+      <div class="hero-instrument">
+        <div class="inst-bar">
+          <span>00 // LIVE GLSL SCALAR FIELD (DRAG / CLICK)</span>
+          <div class="chip-group">
+            <button type="button" class="hw-chip is-active" data-shader-mode="0">Isolines</button>
+            <button type="button" class="hw-chip" data-shader-mode="1">Halftone</button>
+            <button type="button" class="hw-chip" data-shader-mode="2">Moiré</button>
+          </div>
+        </div>
+        <div class="shader-stage">
+          <canvas id="heroShaderCanvas" aria-label="Interactive WebGL scalar field contour shader"></canvas>
+        </div>
+        <div class="inst-bar inst-bar-bottom">
+          <span id="shaderReadout">UV (0.52, 0.48) · |∇ψ| 0.000 · ψ=0 RIDGE ACTIVE</span>
+          <span>60 HZ FRAGMENT</span>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="sec-projects">
-      <div class="section-header">
-        <h2 class="section-title" id="sec-projects"><span class="section-num">01</span>Flagship Case Studies</h2>
-        <span class="section-meta">4 Systems · Empirical Benchmarks &amp; Failure Analysis</span>
+    <!-- BAND 01: INTERACTIVE DUAL LAB BENCH (REAL 3D B-REP CAD + REAL 346-FRAME LATENT SCOPE) -->
+    <section class="band" id="bench" aria-labelledby="bench-heading">
+      <div class="band-head">
+        <h2 class="band-title" id="bench-heading"><span class="band-idx">01</span>Interactive Systems Bench</h2>
+        <span class="band-sub">Live Telemetry from Compiled OpenCascade Solids &amp; 346 Cached Multimodal Embeddings</span>
       </div>
 
-      <div class="project-grid">
-        <article class="project-card">
-          <div>
-            <div class="card-top-meta">
-              <span class="card-index">CASE 01 // RESEARCH</span>
-              <span>OCT 2026 – PRESENT</span>
+      <div class="dual-lab">
+        <!-- Left Instrument: Real 3D CAD B-Rep Solids -->
+        <div class="lab-pane">
+          <div class="inst-bar">
+            <span>01.A // FORGECAD B-REP VIEWPORT (DRAG TO ORBIT)</span>
+            <div class="chip-group">
+              <button type="button" class="hw-chip is-active" data-cad-style="clay">Clay + Creases</button>
+              <button type="button" class="hw-chip" data-cad-style="xray">X-Ray</button>
+              <button type="button" class="hw-chip" data-cad-style="normal">Normals</button>
             </div>
+          </div>
+          <div class="viewport-canvas-wrap">
+            <canvas id="cadViewportCanvas" aria-label="Interactive 3D B-Rep CAD model viewer"></canvas>
+            <div class="viewport-hud" id="cadViewportHud">LOADING B-REP SPECIMENS...</div>
+          </div>
+          <div class="fader-row">
+            <span class="fader-label">SPECIMEN:</span>
+            <div class="chip-group" id="cadPartButtons"></div>
+            <a class="hw-chip" href="/projects/prompt-to-cad/" style="margin-left:auto;text-decoration:none;">Full Case →</a>
+          </div>
+        </div>
+
+        <!-- Right Instrument: Real 346-Frame SigLIP 2 <-> Gemma 3 Latent Scope -->
+        <div class="lab-pane">
+          <div class="inst-bar">
+            <span>01.B // SEEING MACHINES 346-FRAME LATENT SCOPE</span>
+            <span id="alphaFaderVal">α = 0.50 (HYBRID)</span>
+          </div>
+          <div class="viewport-canvas-wrap">
+            <canvas id="latentScopeCanvas" aria-label="Interactive 346-point SigLIP 2 and Gemma 3 latent projection"></canvas>
+          </div>
+          <div class="fader-row">
+            <span class="fader-label">CAPTION 0.0</span>
+            <input type="range" class="braun-range" id="alphaFader" min="0" max="1" step="0.01" value="0.50" aria-label="Hybrid fusion alpha slider">
+            <span class="fader-label">1.0 SIGLIP-2</span>
+          </div>
+          <div class="latent-readout" id="latentReadout">
+            Hover or click any of the 346 procedural frames above to inspect Gemma 3 4B literal vs. perceived subject readings.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 02: REAL GENERATIVE / PROCEDURAL SPECIMEN CONTACT SHEET -->
+    <section class="band" id="archive" aria-labelledby="archive-heading">
+      <div class="band-head">
+        <h2 class="band-title" id="archive-heading"><span class="band-idx">02</span>Procedural &amp; Generative Archive Specimens</h2>
+        <span class="band-sub">TouchDesigner · GLSL Reaction-Diffusion · Particle &amp; Cellular Solvers (Click to Inspect)</span>
+      </div>
+
+      <div class="contact-strip">
+        <div class="specimen-tile" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="SPECIMEN 01 // Crystalline Filament Solver (TouchDesigner / GLSL Particle Advection)">
+          <img src="/assets/media/gen_02_filament.jpg" alt="Monochrome crystalline particle filament network" loading="lazy">
+          <div class="specimen-code"><span>SP.01</span><span>FILAMENT</span></div>
+        </div>
+        <div class="specimen-tile" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="SPECIMEN 02 // Organic Voronoi &amp; Reaction-Diffusion Relief">
+          <img src="/assets/media/gen_05_cellular.jpg" alt="Monochrome cellular reaction-diffusion surface relief" loading="lazy">
+          <div class="specimen-code"><span>SP.02</span><span>CELLULAR</span></div>
+        </div>
+        <div class="specimen-tile" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="SPECIMEN 03 // Discrete Algorithmic Pixel &amp; Sub-Grid Automaton">
+          <img src="/assets/media/gen_04_matrix.png" alt="Algorithmic geometric pixel grid automaton" loading="lazy">
+          <div class="specimen-code"><span>SP.03</span><span>AUTOMATON</span></div>
+        </div>
+        <div class="specimen-tile" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="SPECIMEN 04 // Radial Feedback Interference Displacement">
+          <img src="/assets/media/gen_06_interference.jpg" alt="Symmetrical radial feedback interference shader" loading="lazy">
+          <div class="specimen-code"><span>SP.04</span><span>FEEDBACK</span></div>
+        </div>
+        <div class="specimen-tile" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="SPECIMEN 05 // Multi-Phase 2D Fluid Chromatography Solver">
+          <img src="/assets/media/gen_01_fluid.jpg" alt="2D fluid simulation chromatography" loading="lazy">
+          <div class="specimen-code"><span>SP.05</span><span>FLUID 2D</span></div>
+        </div>
+        <div class="specimen-tile" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="SPECIMEN 06 // Parametric Concentric Spectral Cylinders">
+          <img src="/assets/media/gen_03_rings.jpg" alt="Concentric spectral cylinder rings" loading="lazy">
+          <div class="specimen-code"><span>SP.06</span><span>SPECTRAL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 03: 4 FLAGSHIP CASE STUDIES -->
+    <section class="band" id="works" aria-labelledby="works-heading">
+      <div class="band-head">
+        <h2 class="band-title" id="works-heading"><span class="band-idx">03</span>Flagship Research &amp; Systems</h2>
+        <span class="band-sub">4 Interactive Case Studies</span>
+      </div>
+
+      <div class="works-index">
+        <article class="work-row">
+          <div class="work-num">03.1<span>OCT 2026 – NOW</span></div>
+          <div class="work-main">
             <h3><a href="/projects/prompt-mixing/">Prompt Mixing in Diffusion Models</a></h3>
             <p>
-              Multi-GPU evaluation framework at TH Nürnberg investigating how strong and weak text prompts compete, suppress concepts, and shift transition ridges in FLUX and Stable Diffusion 3.5.
+              Multi-GPU evaluation framework at TH Nürnberg (Prof. Moritz Schwind) measuring how strong and weak prompts compete, suppress secondary concepts, and shift transition ridges in FLUX and Stable Diffusion 3.5.
             </p>
-            <div class="metric-strip">
-              OWLv2 + VLM judge calibrated to human labels (κ = 0.88) · 32 pytest tests · Cross-GPU deterministic noise banks
-            </div>
-            <div class="tag-list">
-              <span class="tag">Python</span>
-              <span class="tag">PyTorch</span>
-              <span class="tag">Diffusers</span>
-              <span class="tag">FLUX / SD 3.5</span>
-              <span class="tag">DINOv2</span>
-              <span class="tag">OWLv2</span>
-              <span class="tag">pytest</span>
+            <div class="tag-cluster">
+              <span class="mono-tag">PyTorch</span>
+              <span class="mono-tag">Diffusers</span>
+              <span class="mono-tag">FLUX / SD 3.5</span>
+              <span class="mono-tag">DINOv2</span>
+              <span class="mono-tag">OWLv2</span>
+              <span class="mono-tag">pytest</span>
             </div>
           </div>
-          <div class="card-links">
-            <a href="/projects/prompt-mixing/">Read Case Study →</a>
-            <span>Private Research Repo (TH Nürnberg)</span>
+          <div class="work-metrics">
+            OWLv2 + VLM judge calibrated to human labels (κ = 0.88)<br>
+            32 pytest unit tests<br>
+            Cross-GPU deterministic latent noise banks
+          </div>
+          <div class="work-actions">
+            <a class="hw-btn hw-btn-solid" href="/projects/prompt-mixing/">Interactive Study →</a>
           </div>
         </article>
 
-        <article class="project-card">
-          <div>
-            <div class="card-top-meta">
-              <span class="card-index">CASE 02 // AGENTIC 3D CAD</span>
-              <span>NOV 2026</span>
-            </div>
+        <article class="work-row">
+          <div class="work-num">03.2<span>NOV 2026</span></div>
+          <div class="work-main">
             <h3><a href="/projects/prompt-to-cad/">Prompt-to-CAD Agent — Sphere Forge #1</a></h3>
             <p>
-              Autonomous local-LLM CAD agent built at Sphere Energy's 44-hour Munich hackathon generating single-solid 3D STEP parts from prompts and multi-view projections via OpenCascade verification.
+              Autonomous local-LLM CAD agent built during Sphere Energy's 44-hour Munich hackathon generating single-solid 3D STEP parts from prompts and 8-view images via OpenCV metrology and self-healing OpenCascade B-Rep checks.
             </p>
-            <div class="metric-strip">
-              0.877 mean / 0.997 peak Sphere Forge score (9/9 valid solids) · 95.5% ICP-24 Volumetric IoU (10-task suite)
-            </div>
-            <div class="tag-list">
-              <span class="tag">Python</span>
-              <span class="tag">Qwen2.5-Coder</span>
-              <span class="tag">Qwen2-VL</span>
-              <span class="tag">CadQuery / OpenCascade</span>
-              <span class="tag">OpenCV</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">Docker</span>
+            <div class="tag-cluster">
+              <span class="mono-tag">Qwen2.5-Coder</span>
+              <span class="mono-tag">Qwen2-VL</span>
+              <span class="mono-tag">CadQuery / OpenCascade</span>
+              <span class="mono-tag">OpenCV</span>
+              <span class="mono-tag">24-Rot ICP</span>
+              <span class="mono-tag">Docker</span>
             </div>
           </div>
-          <div class="card-links">
-            <a href="/projects/prompt-to-cad/">Read Case Study →</a>
-            <a href="https://github.com/pxlphase/forgecad" rel="noopener">GitHub Code</a>
+          <div class="work-metrics">
+            0.877 mean / 0.997 peak Sphere Forge score<br>
+            9 / 9 valid STEP solids &amp; exact holes<br>
+            95.5% ICP-24 Volumetric IoU (10-task suite)
+          </div>
+          <div class="work-actions">
+            <a class="hw-btn hw-btn-solid" href="/projects/prompt-to-cad/">3D Case Study →</a>
+            <a class="hw-btn" href="https://github.com/pxlphase/forgecad" rel="noopener">GitHub Code</a>
           </div>
         </article>
 
-        <article class="project-card">
-          <div>
-            <div class="card-top-meta">
-              <span class="card-index">CASE 03 // MULTIMODAL RAG</span>
-              <span>APR 2026 – AUG 2026</span>
-            </div>
-            <h3><a href="/projects/seeing-machines/">Seeing Machines — Multimodal RAG &amp; Pareidolia Audit</a></h3>
+        <article class="work-row">
+          <div class="work-num">03.3<span>APR – AUG 2026</span></div>
+          <div class="work-main">
+            <h3><a href="/projects/seeing-machines/">Seeing Machines — Multimodal RAG &amp; Pareidolia</a></h3>
             <p>
-              Dual-route visual retrieval and VLM pareidolia benchmark over 346 synthetic frames, fusing SigLIP 2 embeddings with 9-field JSON captions from 4-bit NF4 Gemma 3 4B and MiniLM-L6-v2.
+              Dual-route visual retrieval over 346 synthetic generative frames, combining SigLIP 2 embeddings with structured 9-field JSON captions from 4-bit NF4 Gemma 3 4B and MiniLM-L6-v2 inside a 15 GB VRAM budget.
             </p>
-            <div class="metric-strip">
-              Precision@5: +15% over visual-only (0.27 → 0.31) · +55% over caption-only (0.20 → 0.31) · 76% of 0.41 ceiling
-            </div>
-            <div class="tag-list">
-              <span class="tag">PyTorch</span>
-              <span class="tag">SigLIP 2</span>
-              <span class="tag">Gemma 3 4B (NF4)</span>
-              <span class="tag">bitsandbytes</span>
-              <span class="tag">sentence-transformers</span>
-              <span class="tag">Gradio</span>
+            <div class="tag-cluster">
+              <span class="mono-tag">PyTorch</span>
+              <span class="mono-tag">SigLIP 2</span>
+              <span class="mono-tag">Gemma 3 4B (NF4)</span>
+              <span class="mono-tag">bitsandbytes</span>
+              <span class="mono-tag">sentence-transformers</span>
+              <span class="mono-tag">Gradio</span>
             </div>
           </div>
-          <div class="card-links">
-            <a href="/projects/seeing-machines/">Read Case Study →</a>
-            <a href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">GitHub Code</a>
-            <a href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Interactive Atlas</a>
+          <div class="work-metrics">
+            +15% Precision@5 over visual-only (0.27 → 0.31)<br>
+            +55% over caption-only (0.20 → 0.31)<br>
+            76% of 0.41 theoretical gold ceiling
+          </div>
+          <div class="work-actions">
+            <a class="hw-btn hw-btn-solid" href="/projects/seeing-machines/">Latent Study →</a>
+            <a class="hw-btn" href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Live Atlas</a>
+            <a class="hw-btn" href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">Code</a>
           </div>
         </article>
 
-        <article class="project-card">
-          <div>
-            <div class="card-top-meta">
-              <span class="card-index">CASE 04 // REAL-TIME VISION &amp; HCI</span>
-              <span>FEB 2026 – MAY 2026</span>
-            </div>
+        <article class="work-row">
+          <div class="work-num">03.4<span>FEB – MAY 2026</span></div>
+          <div class="work-main">
             <h3><a href="/projects/mcbw-hci/">Multimodal HCI &amp; Vision System — MCBW 2026</a></h3>
             <p>
-              Low-latency human-computer interaction prototype exhibited at Munich Creative Business Week 2026, coupling 60 FPS OpenCV tracking with ESP32/Arduino sensor arrays and GLSL shaders.
+              Real-time interaction system exhibited at Munich Creative Business Week 2026 (Propyläen am Königsplatz), coupling 60 FPS OpenCV optical-flow tracking with ESP32/Arduino ultrasonic and IR arrays over asynchronous Serial/UDP.
             </p>
-            <div class="metric-strip">
-              60 FPS (&lt;16.7 ms loop) OpenCV optical flow · 115200 baud UART + non-blocking UDP · Multi-zone ToF/IR fusion
-            </div>
-            <div class="tag-list">
-              <span class="tag">Python</span>
-              <span class="tag">OpenCV</span>
-              <span class="tag">C/C++</span>
-              <span class="tag">ESP32 / Arduino</span>
-              <span class="tag">GLSL</span>
-              <span class="tag">TouchDesigner</span>
-              <span class="tag">Serial / UDP</span>
+            <div class="tag-cluster">
+              <span class="mono-tag">Python</span>
+              <span class="mono-tag">OpenCV (60 FPS)</span>
+              <span class="mono-tag">C/C++</span>
+              <span class="mono-tag">ESP32 / Arduino</span>
+              <span class="mono-tag">TouchDesigner</span>
+              <span class="mono-tag">GLSL</span>
             </div>
           </div>
-          <div class="card-links">
-            <a href="/projects/mcbw-hci/">Read Case Study →</a>
+          <div class="work-metrics">
+            60 FPS (&lt;16.7 ms) Farnebäck optical flow<br>
+            115200 baud UART + non-blocking UDP<br>
+            Exhibited live at Königsplatz Munich
+          </div>
+          <div class="work-actions">
+            <a class="hw-btn hw-btn-solid" href="/projects/mcbw-hci/">Telemetry Study →</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="experience" aria-labelledby="sec-exp">
-      <div class="section-header">
-        <h2 class="section-title" id="sec-exp"><span class="section-num">02</span>Experience</h2>
-        <a class="section-meta" href="/cv/Amin_Rasti_Pour_CV.pdf">Full 1-Page CV (PDF) →</a>
+    <!-- BAND 04: EXPERIENCE, EDUCATION & STACK DOSSIER -->
+    <section class="band" id="dossier" aria-labelledby="dossier-heading">
+      <div class="band-head">
+        <h2 class="band-title" id="dossier-heading"><span class="band-idx">04</span>Experience, Education &amp; Technical Stack</h2>
+        <a class="band-sub" href="/cv/Amin_Rasti_Pour_CV.pdf">Download Canonical 1-Page CV (PDF) →</a>
       </div>
 
-      <div class="timeline-grid">
-        <div class="timeline-item">
-          <div class="timeline-date">
-            Feb 2024 – Sep 2025
-            <span class="timeline-loc">Tabriz, Iran · Part-Time / Project-Based</span>
-          </div>
-          <div class="timeline-body">
-            <h3>Computational Design &amp; HCI Developer (Freelance)</h3>
-            <p class="timeline-org">Independent Computational Systems &amp; Prototyping Practice</p>
-            <ul>
-              <li>Developed generative design workflows and parametric asset tools in Python, ComfyUI (LoRA pipelines), 3D Gaussian Splatting, Blender, and Rhino 3D to accelerate 3D prototyping and concept iteration.</li>
-              <li>Prototyped interactive HCI applications and real-time computer-vision interfaces connecting live camera and sensor telemetry with responsive 2D/3D procedural tools (Python, OpenCV, GLSL, TouchDesigner).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">
-            Nov 2023 – Oct 2024
-            <span class="timeline-loc">Tabriz, Iran</span>
-          </div>
-          <div class="timeline-body">
-            <h3>Industrial Design &amp; Prototyping Intern</h3>
-            <p class="timeline-org">Parto Medical Engineering Company</p>
-            <ul>
-              <li>Redesigned sheet-metal and polymer enclosures for two clinical physiotherapy units (infrared therapy lamp and hydrocollator) in Fusion 360 and Rhino 3D to improve airflow, heat dissipation, and clinical ergonomics.</li>
-              <li>Modeled parametric 3D CAD assemblies for CNC milling and sheet-metal fabrication (DFM), built physical workshop prototypes, and assisted engineering teams with mechanical assembly and safety verification.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">
-            Apr 2018 – Mar 2023
-            <span class="timeline-loc">Iran · Part-Time 2019–2023</span>
-          </div>
-          <div class="timeline-body">
-            <h3>IT &amp; Network Systems Technician</h3>
-            <p class="timeline-org">Imen Show Group</p>
-            <ul>
-              <li>Installed, configured, and maintained commercial network infrastructure (routers, switches), IP camera endpoints, and automated access-control hardware, diagnosing on-site hardware and cabling faults to maintain uptime.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="education" aria-labelledby="sec-edu">
-      <div class="section-header">
-        <h2 class="section-title" id="sec-edu"><span class="section-num">03</span>Education</h2>
-        <span class="section-meta">Academic Record</span>
-      </div>
-
-      <div class="timeline-grid">
-        <div class="timeline-item">
-          <div class="timeline-date">
-            Oct 2025 – Sep 2027
-            <span class="timeline-loc">Nuremberg, Germany</span>
-          </div>
-          <div class="timeline-body">
+      <div class="dossier-split">
+        <div class="dossier-col">
+          <div class="entry-item">
+            <div class="entry-meta"><span>OCT 2025 – SEP 2027</span><span>NUREMBERG, GERMANY</span></div>
             <h3>Master of Arts in Design for Digital Futures (German Grade: 1.7)</h3>
-            <p class="timeline-org">Technische Hochschule Nürnberg Georg Simon Ohm</p>
+            <p class="entry-org">Technische Hochschule Nürnberg Georg Simon Ohm</p>
             <ul>
               <li>Focus on Applied Computer Science, Practical AI &amp; Computational Systems — Seeking R&amp;D Werkstudent &amp; Master's Thesis (Nuremberg / Munich / Remote).</li>
             </ul>
           </div>
-        </div>
 
-        <div class="timeline-item">
-          <div class="timeline-date">
-            Sep 2019 – Aug 2024
-            <span class="timeline-loc">Tabriz, Iran</span>
-          </div>
-          <div class="timeline-body">
-            <h3>Bachelor of Science in Industrial Design (Grade: 15.85 / 20)</h3>
-            <p class="timeline-org">Tabriz Art University</p>
+          <div class="entry-item">
+            <div class="entry-meta"><span>FEB 2024 – SEP 2025</span><span>TABRIZ, IRAN · PART-TIME / PROJECT-BASED</span></div>
+            <h3>Computational Design &amp; HCI Developer (Freelance)</h3>
+            <p class="entry-org">Independent Computational Systems &amp; Prototyping Practice</p>
             <ul>
-              <li>Focus on Parametric 3D CAD/CAM, Design Systems &amp; Physical Prototyping — Thesis: Clinical Physiotherapy Hardware Redesign with Parto Medical Co.</li>
+              <li>Built generative design workflows and parametric asset pipelines in Python, ComfyUI (LoRA), 3D Gaussian Splatting, Blender, and Rhino 3D.</li>
+              <li>Prototyped real-time computer-vision and sensor-driven procedural tools in Python, OpenCV, GLSL, and TouchDesigner.</li>
+            </ul>
+          </div>
+
+          <div class="entry-item">
+            <div class="entry-meta"><span>NOV 2023 – OCT 2024</span><span>TABRIZ, IRAN</span></div>
+            <h3>Industrial Design &amp; Prototyping Intern</h3>
+            <p class="entry-org">Parto Medical Engineering Company</p>
+            <ul>
+              <li>Redesigned sheet-metal and polymer enclosures for two clinical physiotherapy units (infrared therapy lamp and hydrocollator) in Fusion 360 and Rhino 3D for airflow, thermal dissipation, and ergonomics.</li>
+              <li>Modeled parametric CAD assemblies for CNC milling and sheet-metal DFM, fabricated workshop prototypes, and supported mechanical verification.</li>
+            </ul>
+          </div>
+
+          <div class="entry-item">
+            <div class="entry-meta"><span>SEP 2019 – AUG 2024</span><span>TABRIZ, IRAN</span></div>
+            <h3>Bachelor of Science in Industrial Design (Grade: 15.85 / 20)</h3>
+            <p class="entry-org">Tabriz Art University</p>
+            <ul>
+              <li>Parametric 3D CAD/CAM, Design Systems &amp; Physical Prototyping — Thesis with Parto Medical Co.</li>
+            </ul>
+          </div>
+
+          <div class="entry-item">
+            <div class="entry-meta"><span>APR 2018 – MAR 2023</span><span>IRAN · PART-TIME 2019–2023</span></div>
+            <h3>IT &amp; Network Systems Technician</h3>
+            <p class="entry-org">Imen Show Group</p>
+            <ul>
+              <li>Configured and maintained commercial routers, switches, IP camera endpoints, and automated access-control hardware.</li>
             </ul>
           </div>
         </div>
+
+        <div class="dossier-col">
+          <div class="stack-group">
+            <span class="stack-label">AI, Agents &amp; Multimodal ML</span>
+            <p class="stack-val">PyTorch, Hugging Face (Transformers, Diffusers), Agentic Workflows, VLMs (Qwen-VL, Gemma 3, SigLIP 2, OpenCLIP, DINOv2, OWLv2), Multimodal RAG, Model Evaluation, LoRA, bitsandbytes, Ollama, ComfyUI</p>
+          </div>
+          <div class="stack-group">
+            <span class="stack-label">Programming &amp; MLOps</span>
+            <p class="stack-val">Python (NumPy, SciPy, Pydantic, pytest), C/C++ (Embedded), GLSL, Bash, FastAPI, REST APIs, Docker, Git, Linux/CUDA, Gradio</p>
+          </div>
+          <div class="stack-group">
+            <span class="stack-label">Computer Vision &amp; 3D Systems</span>
+            <p class="stack-val">OpenCV (Real-Time Tracking, 2D Metrology), CadQuery (OpenCascade / B-Rep / STEP), 3D ICP Registration, 3D Gaussian Splatting, Fusion 360, Rhino 3D, Blender, TouchDesigner</p>
+          </div>
+          <div class="stack-group">
+            <span class="stack-label">Design, HCI &amp; R&amp;D Methodology</span>
+            <p class="stack-val">Human-Computer Interaction (HCI), Computational &amp; Generative Design, Design Systems, Rapid Prototyping, Design for Manufacturability (DFM), Analytical &amp; Critical Problem-Solving</p>
+          </div>
+          <div class="stack-group">
+            <span class="stack-label">Spoken Languages</span>
+            <p class="stack-val">English (C1), German (A2.2), Persian (Native), Azerbaijani (Native)</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="sec-skills">
-      <div class="section-header">
-        <h2 class="section-title" id="sec-skills"><span class="section-num">04</span>Technical Stack &amp; Languages</h2>
-        <span class="section-meta">Backed by Production &amp; Research Projects</span>
-      </div>
-
-      <table class="skills-table">
-        <tbody>
-          <tr>
-            <th scope="row">AI, Agents &amp; Multimodal ML</th>
-            <td>PyTorch, Hugging Face (Transformers, Diffusers), Agentic Workflows, VLMs (Qwen-VL, Gemma 3, SigLIP 2, OpenCLIP, DINOv2, OWLv2), Multimodal RAG, Model Evaluation, LoRA, bitsandbytes, Ollama, ComfyUI</td>
-          </tr>
-          <tr>
-            <th scope="row">Programming &amp; MLOps</th>
-            <td>Python (NumPy, SciPy, Pydantic, pytest), C/C++ (Embedded), GLSL, Bash, FastAPI, REST APIs, Docker, Git, Linux/CUDA, Gradio</td>
-          </tr>
-          <tr>
-            <th scope="row">Computer Vision &amp; 3D Systems</th>
-            <td>OpenCV (Real-Time Tracking, 2D Metrology), CadQuery (OpenCascade / B-Rep / STEP), 3D ICP Registration, 3D Gaussian Splatting, Fusion 360, Rhino 3D, Blender, TouchDesigner</td>
-          </tr>
-          <tr>
-            <th scope="row">Design, HCI &amp; R&amp;D Methodology</th>
-            <td>Human-Computer Interaction (HCI), Computational &amp; Generative Design, Design Systems, Rapid Prototyping, Design for Manufacturability (DFM), Analytical &amp; Critical Problem-Solving</td>
-          </tr>
-          <tr>
-            <th scope="row">Spoken Languages</th>
-            <td>English (C1), German (A2.2), Persian (Native), Azerbaijani (Native)</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Amin Rasti Pour (pxlphase) · Nuremberg, Germany</span>
+    <footer class="footer-bar">
+      <span>AMIN RASTI POUR // PXLPHASE · NUREMBERG, GERMANY</span>
       <span>
         <a href="https://github.com/pxlphase" rel="noopener">GitHub</a> ·
         <a href="https://www.linkedin.com/in/amin-rasti-pour" rel="noopener">LinkedIn</a> ·
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV PDF</a> ·
-        <a href="mailto:rastipouramin@gmail.com">Email</a>
+        <a href="mailto:rastipouramin@gmail.com">rastipouramin@gmail.com</a>
       </span>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="pxlLightbox" role="dialog" aria-label="Specimen full-screen view">
+    <div class="lightbox-inner">
+      <img id="pxlLightboxImg" src="" alt="Expanded generative specimen">
+      <div class="lightbox-cap">
+        <span id="pxlLightboxCap"></span>
+        <span>[ESC / CLICK TO CLOSE]</span>
+      </div>
     </div>
-  </footer>
+  </div>
+
+  <script src="/assets/js/instruments.js" defer></script>
 </body>
 </html>

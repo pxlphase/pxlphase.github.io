@@ -1,127 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prompt-to-CAD Agent (Sphere Forge #1 &amp; ForgeCAD) — Case Study | Amin Rasti Pour</title>
-  <meta name="description" content="Autonomous local-LLM text and multi-view-to-STEP CAD agent built at Sphere Energy's 44-hour Munich hackathon (0.877 mean / 0.997 peak across 9 hidden parts; 95.5% ICP-24 Volumetric IoU).">
+  <title>Prompt-to-CAD Agent (Sphere Forge #1) — 3D Case Study | Amin Rasti Pour</title>
+  <meta name="description" content="Interactive 3D B-Rep CAD case study for Sphere Forge #1 and ForgeCAD: local Qwen2.5-Coder/Qwen2-VL, OpenCV metrology, self-healing OpenCascade kernel, and 0.877 mean / 0.997 peak competition score.">
   <link rel="canonical" href="https://pxlphase.github.io/projects/prompt-to-cad/">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Prompt-to-CAD Agent — Sphere Forge #1 &amp; ForgeCAD">
-  <meta property="og:description" content="OpenCV 2D metrology + local Qwen2.5-Coder/Qwen2-VL + self-healing OpenCascade B-Rep loop + 24-rotation SE(3) ICP (0.877 mean, 0.997 peak).">
+  <meta property="og:description" content="0.877 mean / 0.997 peak across 9 hidden mechanical parts using local open-weight VLMs, OpenCV metrology, and self-healing OpenCascade B-Rep verification.">
   <meta property="og:url" content="https://pxlphase.github.io/projects/prompt-to-cad/">
-  <meta property="og:image" content="https://pxlphase.github.io/assets/img/forgecad_overview.png">
+  <meta property="og:image" content="https://pxlphase.github.io/assets/media/sf_xray_crankshaft.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/rams.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">Amin Rasti Pour <span>//</span> pxlphase</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="/#projects">All Projects</a>
+  <header class="topbar">
+    <div class="shell frame-rail topbar-inner">
+      <a class="brand-mark" href="/">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span>Amin Rasti Pour // pxlphase</span>
+      </a>
+      <nav class="nav-cluster" aria-label="Primary">
+        <a href="/#works">All Works</a>
         <a href="https://github.com/pxlphase/forgecad" rel="noopener">GitHub Repo</a>
         <a href="/projects/seeing-machines/">Next: Seeing Machines →</a>
+        <button type="button" class="theme-switch" id="themeToggle">MODE // PAPER</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / Prompt-to-CAD Agent</div>
+  <main class="shell frame-rail">
+    <header class="case-hero">
+      <div class="crumb"><a href="/">INDEX</a> / <a href="/#works">WORKS</a> / 03.2 PROMPT-TO-CAD</div>
+      <h1>Prompt-to-CAD Agent — Sphere Forge #1</h1>
+      <p class="case-lede">
+        Autonomous local-LLM CAD agent built at Sphere Energy's 44-hour Munich hackathon (Nov 2026), generating single-solid <code>.STEP</code> B-Rep mechanical parts from text briefs and 8-view projections using open-weight models (<code>Qwen2.5-Coder</code>, <code>Qwen2-VL</code>), <code>OpenCV</code> metrology, self-healing <code>CadQuery</code>/<code>OpenCascade</code> checks, and 24-rotation rigid <code>SE(3)</code> ICP.
+      </p>
 
-    <article>
-      <header class="case-header">
-        <p class="eyebrow">Case Study 02 · Autonomous 3D CAD Synthesis · Sphere Forge #1 Hackathon (Munich, Nov 2026)</p>
-        <h1>Prompt-to-CAD Agent — Sphere Forge #1 &amp; ForgeCAD</h1>
-        <p class="case-summary">
-          Autonomous local-LLM CAD generation and verification system converting engineering prompts and multi-view orthographic images into single-solid <code>.STEP</code> boundary-representation (B-Rep) parts using open-weight models (<code>Qwen2.5-Coder</code>, <code>Qwen2-VL</code>), <code>OpenCV</code> metrology, self-healing <code>CadQuery</code> (<code>OpenCascade</code>) checks, and 24-rotation rigid <code>SE(3)</code> ICP.
-        </p>
+      <div class="btn-row">
+        <a class="hw-btn hw-btn-solid" href="https://github.com/pxlphase/forgecad" rel="noopener">pxlphase/forgecad</a>
+        <a class="hw-btn" href="https://github.com/rumutaydin/sphere-forge-agent" rel="noopener">Hackathon Sprint Harness</a>
+      </div>
 
-        <div class="action-row">
-          <a class="btn btn-primary" href="https://github.com/pxlphase/forgecad" rel="noopener">View Source (pxlphase/forgecad)</a>
-          <a class="btn" href="https://github.com/rumutaydin/sphere-forge-agent" rel="noopener">Hackathon Team Harness</a>
+      <div class="telemetry-strip">
+        <div class="tel-cell"><span class="tel-k">Sphere Forge Mean</span><span class="tel-v">0.877 (9 Hidden Parts)</span></div>
+        <div class="tel-cell"><span class="tel-k">Peak Part Score</span><span class="tel-v">0.997 (9/9 Valid STEP)</span></div>
+        <div class="tel-cell"><span class="tel-k">10-Task ICP-24 IoU</span><span class="tel-v">95.5% Mean (18 Tests)</span></div>
+        <div class="tel-cell"><span class="tel-k">Runtime</span><span class="tel-v">Local Ollama + Docker</span></div>
+      </div>
+    </header>
+
+    <!-- LIVE 3D B-REP SPECIMEN VIEWPORT -->
+    <section class="case-section" aria-labelledby="cad-inst-title">
+      <div class="datum-line">
+        <span id="cad-inst-title" class="datum-accent">INTERACTIVE 3D B-REP VIEWPORT // COMPILED OPENCASCADE SOLIDS &amp; DIHEDRAL CREASES</span>
+        <span>DRAG TO ORBIT · ORTHOGRAPHIC PRESETS</span>
+      </div>
+
+      <div class="instrument-box">
+        <div class="inst-bar">
+          <div class="chip-group" id="cadPartButtons"></div>
+          <div class="chip-group">
+            <button type="button" class="hw-chip" data-cad-cam="iso">ISO</button>
+            <button type="button" class="hw-chip" data-cad-cam="top">TOP</button>
+            <button type="button" class="hw-chip" data-cad-cam="front">FRONT</button>
+            <button type="button" class="hw-chip" data-cad-cam="right">RIGHT</button>
+            <button type="button" class="hw-chip is-active" data-cad-style="clay">Clay</button>
+            <button type="button" class="hw-chip" data-cad-style="xray">X-Ray</button>
+            <button type="button" class="hw-chip" data-cad-style="normal">Normals</button>
+          </div>
         </div>
-
-        <div class="spec-grid">
-          <div class="spec-cell">
-            <span class="spec-label">Sphere Forge Mean (9 Parts)</span>
-            <span class="spec-val">0.877 (Peak: 0.997)</span>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-label">STEP Topological Validity</span>
-            <span class="spec-val">9 / 9 Valid + 9 / 9 Holes</span>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-label">10-Task ICP-24 Mean IoU</span>
-            <span class="spec-val">95.5% (18 pytest tests)</span>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-label">Inference Stack</span>
-            <span class="spec-val">Local Open-Weight / Docker</span>
-          </div>
+        <div class="viewport-canvas-wrap" style="height:400px;">
+          <canvas id="cadViewportCanvas" aria-label="Interactive 3D CAD solid viewer"></canvas>
+          <div class="viewport-hud" id="cadViewportHud">LOADING B-REP SPECIMENS...</div>
         </div>
-      </header>
+      </div>
+    </section>
 
-      <section class="case-block" aria-labelledby="cad-problem">
-        <h2 id="cad-problem"><span class="section-num">01</span>Problem Statement</h2>
-        <p>
-          At Sphere Energy's 44-hour Munich hackathon (Sphere Forge #1), agents had to synthesize single-solid <code>.STEP</code> files for 9 hidden mechanical parts across simple, medium, and complex face-count tiers, scored strictly after rigid <code>SE(3)</code> alignment (rotation and translation only; no scaling or mirroring) under <code>0.30 · Volume + 0.30 · Surface + 0.20 · Dimensions + 0.20 · Holes</code>. Any non-manifold B-Rep or multi-solid compound received an automatic <code>0.000</code>.
-        </p>
-        <p>
-          Rather than routing prompts to paid frontier APIs, we engineered a local open-weight system (<code>Qwen2.5-Coder</code>, <code>Qwen2-VL</code>, <code>MiniCPM-V</code> via <code>Ollama</code> and Hugging Face) anchored by a deterministic multi-view visual-hull floor and a self-healing OpenCascade execution kernel.
-        </p>
-      </section>
-
-      <section class="case-block" aria-labelledby="cad-visual">
-        <h2 id="cad-visual"><span class="section-num">02</span>Multi-View Diagnostic &amp; B-Rep Telemetry Output</h2>
-        <figure class="figure-frame">
-          <img src="/assets/img/forgecad_overview.png" alt="2x2 diagnostic grid showing multi-view B-Rep orthographic projections, hole counts, Euler characteristics, and 2D IoU diffs for flanged coupling, spur gear, clevis bracket, and cross pipe manifold" width="1580" height="978">
-          <figcaption class="figure-caption">
-            FIG 2.1 — Automated B-Rep verification diagnostic sheets generated by ForgeCAD across parametric prompt-only and Image2CAD tasks (orthographic projections, isometric solids, Euler χ audit, and silhouette diff overlays).
-          </figcaption>
+    <!-- REAL SPHERE FORGE #1 COMPETITION TARGETS -->
+    <section class="case-section">
+      <div class="datum-line">
+        <span class="datum-accent">SPHERE FORGE #1 // HIDDEN-TARGET ENGINE ASSEMBLY CONTEXT &amp; PART GEOMETRY</span>
+        <span>CLICK ANY PLATE TO EXPAND</span>
+      </div>
+      <div class="media-grid-3">
+        <figure class="media-plate" data-lightbox="/assets/media/sf_xray_crankshaft.png" data-caption="Sphere Forge #1 Part 4 — Three-Throw Crankshaft in V6 assembly context (Score: 0.913)">
+          <img src="/assets/media/sf_xray_crankshaft.png" alt="X-ray V6 engine assembly highlighting three-throw crankshaft" loading="lazy">
+          <figcaption>PART 04 // CRANKSHAFT CONTEXT (0.913)</figcaption>
         </figure>
-      </section>
-
-      <section class="case-block" aria-labelledby="cad-arch">
-        <h2 id="cad-arch"><span class="section-num">03</span>System Architecture</h2>
-        <figure class="figure-frame">
-          <img src="/assets/img/forgecad_arch.svg" alt="Five-stage ForgeCAD architecture from prompt and 8-view inputs to OpenCV metrology floor, local Qwen VLM + SafeCAD DSL, OpenCascade BRepCheck_Analyzer + CADFit, and 24-rotation SE(3) ICP STEP output" width="1080" height="390">
-          <figcaption class="figure-caption">
-            FIG 2.2 — Five-stage hybrid pipeline coupling deterministic visual-hull/bore metrology with local VLM synthesis, radius-bisecting fillet guards, UV-midpoint normal hole classification, and 24-rotation octahedral ICP.
-          </figcaption>
+        <figure class="media-plate" data-lightbox="/assets/media/sf_part_pump.png" data-caption="Sphere Forge #1 Part 8 — Hydraulic Pump Main Body, 152 target faces (Score: 0.937)">
+          <img src="/assets/media/sf_part_pump.png" alt="Isometric CAD render of hydraulic pump body" loading="lazy">
+          <figcaption>PART 08 // HYDRAULIC PUMP BODY (0.937)</figcaption>
         </figure>
-      </section>
+        <figure class="media-plate" data-lightbox="/assets/media/sf_part_v6block.png" data-caption="Sphere Forge #1 Part 9 — V6 Engine Block, 180 target faces (Score: 0.844)">
+          <img src="/assets/media/sf_part_v6block.png" alt="Isometric CAD render of V6 engine block" loading="lazy">
+          <figcaption>PART 09 // V6 ENGINE BLOCK (0.844)</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <section class="case-block" aria-labelledby="cad-results">
-        <h2 id="cad-results"><span class="section-num">04</span>Quantitative Benchmarks</h2>
-        <p>
-          <strong>Table 2A — Official Sphere Forge #1 Competition Progression (9 Hidden Mechanical Parts):</strong> Anchoring local VLM feature synthesis on top of a deterministic 6-view visual-hull and bore-drilling floor eliminated invalid solids and raised mean score from <code>0.658</code> (unconstrained LLM code) to <code>0.877</code>.
-        </p>
-        <div class="table-wrap">
-          <table class="data-table">
+    <section class="case-section">
+      <div class="case-two-col">
+        <div class="case-side-label"><span>01</span>Why Pure LLM Code Fails B-Rep Scoring</div>
+        <div class="case-prose">
+          <p>
+            Sphere Forge #1 evaluated submissions after rigid <code>SE(3)</code> registration (no scaling, no mirroring) under <code>0.30 · Volume + 0.30 · Surface + 0.20 · Dimensions + 0.20 · Holes</code>, with an immediate <code>0.000</code> disqualification for invalid topology or multi-solid compounds.
+          </p>
+          <p>
+            Unconstrained LLM CadQuery generation averaged only <code>0.658</code> because models invert local 2D sketch axes, miss envelope dimensions by 10%, or trigger OpenCascade <code>StdFail_NotDone</code> exceptions on oversized fillets. Anchoring local open-weight models on a deterministic 6-view visual-hull + bore-drilling floor (<code>0.856</code>) and gating every boolean edit through <code>BRepCheck_Analyzer</code>, 7-step fillet radius bisection, and UV-midpoint normal hole classification lifted the 9-part mean to <code>0.877</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-two-col">
+        <div class="case-side-label"><span>02</span>Sphere Forge #1 Results (9 Parts)</div>
+        <div class="table-scroll">
+          <table class="lab-table">
             <thead>
               <tr>
-                <th>Configuration</th>
+                <th>Pipeline Configuration</th>
                 <th class="num">Valid Solids</th>
                 <th class="num">Exact Holes</th>
-                <th class="num">Mean Score</th>
-                <th class="num">Peak Score</th>
+                <th class="num">Mean</th>
+                <th class="num">Peak</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Envelope bounding-box baseline</td>
+                <td>Bounding-box envelope baseline</td>
                 <td class="num">9 / 9</td>
                 <td class="num">3 / 9</td>
                 <td class="num">0.320</td>
                 <td class="num">0.485</td>
               </tr>
               <tr>
-                <td>Unconstrained open-weight LLM CadQuery (no geometric floor)</td>
+                <td>Unconstrained open-weight LLM CadQuery (no floor)</td>
                 <td class="num">9 / 9</td>
                 <td class="num">6 / 9</td>
                 <td class="num">0.658</td>
@@ -141,8 +161,8 @@
                 <td class="num">0.870</td>
                 <td class="num">0.997</td>
               </tr>
-              <tr class="highlight-row">
-                <td>Hybrid 27B VLM + pocket/chamfer synthesis (best leaderboard run)</td>
+              <tr class="active-row">
+                <td>Hybrid VLM + pocket/chamfer synthesis (best leaderboard run)</td>
                 <td class="num">9 / 9</td>
                 <td class="num">9 / 9</td>
                 <td class="num">0.877</td>
@@ -151,115 +171,35 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
 
-        <p>
-          <strong>Table 2B — Per-Part Breakdown Across Simple, Medium, and Complex Tiers (Hybrid Run, Mean 0.870):</strong>
-        </p>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Part</th>
-                <th>Target Component</th>
-                <th>Complexity Tier</th>
-                <th class="num">Score</th>
-                <th>Geometric Analysis</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>part_1</code></td>
-                <td>Camshaft Retainer Bracket</td>
-                <td>Simple (9 faces)</td>
-                <td class="num">0.993</td>
-                <td>Exact planar envelope and through-bore registration</td>
-              </tr>
-              <tr>
-                <td><code>part_2</code></td>
-                <td>Poppet Valve</td>
-                <td>Simple (9 faces)</td>
-                <td class="num">0.939</td>
-                <td>Stem-to-head fillet transition discretization</td>
-              </tr>
-              <tr class="highlight-row">
-                <td><code>part_3</code></td>
-                <td>Crankshaft Bushing</td>
-                <td>Simple (14 faces)</td>
-                <td class="num">0.997</td>
-                <td>Coaxial bore and outer sleeve cylindrical match</td>
-              </tr>
-              <tr>
-                <td><code>part_4</code></td>
-                <td>Three-Throw Crankshaft</td>
-                <td>Medium (53 faces)</td>
-                <td class="num">0.913</td>
-                <td>Multi-axis crank web carving + journal cuts</td>
-              </tr>
-              <tr>
-                <td><code>part_5</code></td>
-                <td>Cylinder Head</td>
-                <td>Medium (66 faces)</td>
-                <td class="num">0.840</td>
-                <td>Occluded internal valve-pocket depth ambiguity</td>
-              </tr>
-              <tr>
-                <td><code>part_6</code></td>
-                <td>Conical Finned Air Filter</td>
-                <td>Medium (88 faces)</td>
-                <td class="num">0.658</td>
-                <td>Self-occluding radial fin array collapsed by 6-axis masks</td>
-              </tr>
-              <tr>
-                <td><code>part_7</code></td>
-                <td>Angled-Bore Bracket</td>
-                <td>Complex (142 faces)</td>
-                <td class="num">0.708</td>
-                <td>Oblique non-orthogonal bore invisible in axis views</td>
-              </tr>
-              <tr>
-                <td><code>part_8</code></td>
-                <td>Hydraulic Pump Body</td>
-                <td>Complex (152 faces)</td>
-                <td class="num">0.937</td>
-                <td>High volumetric compactness + exact orthogonal ports</td>
-              </tr>
-              <tr>
-                <td><code>part_9</code></td>
-                <td>V6 Engine Block</td>
-                <td>Complex (180 faces)</td>
-                <td class="num">0.844</td>
-                <td>V-bank valley cavities approximated via stepped cuts</td>
-              </tr>
-            </tbody>
-          </table>
+    <section class="case-section">
+      <div class="case-two-col">
+        <div class="case-side-label"><span>03</span>Failure Modes</div>
+        <div class="case-prose">
+          <ul>
+            <li><strong>Self-occluding radial fin arrays (<code>0.658</code> on Conical Finned Air Filter):</strong> Adjacent cooling fins occlude inter-fin gaps in orthogonal side silhouettes, collapsing into a solid cone unless top-annulus periodicity triggers an explicit <code>polarArray</code> cut.</li>
+            <li><strong>Off-axis oblique bores (<code>0.708</code> on Angled-Bore Bracket):</strong> Non-orthogonal through-holes leave no clear aperture in <code>X/Y/Z</code> views and require isometric ellipse fitting + depth/normal prediction.</li>
+            <li><strong>Blind-cavity depth nullspace (<code>0.840</code> on Cylinder Head):</strong> External silhouettes saturate 2D IoU regardless of internal pocket depth when wireframe or depth supervision is absent.</li>
+          </ul>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="case-block" aria-labelledby="cad-failures">
-        <h2 id="cad-failures"><span class="section-num">05</span>Limitations &amp; Failure Modes</h2>
-        <ul class="failure-list">
-          <li>
-            <strong>Radial cooling fin self-occlusion (<code>part_6</code>, <code>0.658</code>):</strong> Periodic radial fins occlude adjacent gaps across orthogonal side projections, causing visual-hull intersection to fill inter-fin voids into a solid cone. Next step: detect periodic crown frequencies in top/bottom annuli via polar FFT to parameterize an explicit <code>polarArray</code> fin cut.
-          </li>
-          <li>
-            <strong>Off-axis oblique bores (<code>part_7</code>, <code>0.708</code>):</strong> Bores drilled at oblique angles leave no clear aperture in <code>X/Y/Z</code> orthographic silhouettes. Recovering their 3D axis <code>(θ, φ)</code> requires fitting elliptical contours across isometric views paired with multi-view normal/depth maps.
-          </li>
-          <li>
-            <strong>2D surrogate blind spots on internal cavities (<code>part_5</code>, <code>0.840</code>):</strong> External RGB silhouettes saturate near <code>1.0</code> 2D IoU regardless of blind-pocket depth, creating a nullspace in silhouette-driven parameter tuning unless internal wireframe or depth supervision is provided.
-          </li>
-          <li>
-            <strong>OpenCascade tangent boolean fragility:</strong> Nearly tangent cylinder-cylinder cuts frequently raise <code>StdFail_NotDone</code>; mitigated via automatic <code>EPS = 0.02 mm</code> subtractive overcuts and 7-step fillet radius bisection gated by <code>BRepCheck_Analyzer</code>.
-          </li>
-        </ul>
-      </section>
-    </article>
+    <footer class="footer-bar">
+      <a href="/projects/prompt-mixing/">← Previous: Prompt Mixing</a>
+      <a href="/projects/seeing-machines/">Next: Seeing Machines →</a>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="/projects/prompt-mixing/">← Previous: Prompt Mixing</a>
-      <a href="/projects/seeing-machines/">Next Case Study: Seeing Machines →</a>
+  <div class="lightbox" id="pxlLightbox" role="dialog" aria-label="Image full-screen view">
+    <div class="lightbox-inner">
+      <img id="pxlLightboxImg" src="" alt="Expanded CAD plate">
+      <div class="lightbox-cap"><span id="pxlLightboxCap"></span><span>[ESC / CLICK TO CLOSE]</span></div>
     </div>
-  </footer>
+  </div>
+
+  <script src="/assets/js/instruments.js" defer></script>
 </body>
 </html>
