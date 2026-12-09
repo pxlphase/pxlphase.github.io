@@ -296,48 +296,59 @@ html[data-theme="light"] .site-header {
 }
 
 /* ==========================================================================
-   FLOATING LIVE COMPUTATIONAL SOLVER DECK (BOTTOM-RIGHT HUD)
+   INLINE COMPUTATIONAL SOLVER INSTRUMENT BAR (ZERO CARD OVERLAP)
    ========================================================================== */
 .solver-hud {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 60;
-  display: inline-flex;
+  margin-top: 22px;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px 6px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(11, 14, 21, 0.78);
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  border: 1px solid var(--border-hair);
+  box-shadow: var(--inner-glint);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.69rem;
   color: var(--ink-secondary);
 }
 
-html[data-theme="light"] .solver-hud {
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 8px 24px rgba(18, 20, 26, 0.10);
+.solver-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.solver-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .solver-telemetry {
   color: var(--accent-optical);
-  padding-right: 6px;
-  border-right: 1px solid var(--border-hair);
   font-variant-numeric: tabular-nums;
+}
+
+.solver-hint {
+  color: var(--ink-muted);
+  border-left: 1px solid var(--border-hair);
+  padding-left: 10px;
 }
 
 .solver-btn {
   appearance: none;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-muted);
+  border: 1px solid var(--border-hair);
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  padding: 3px 8px;
+  font-size: 0.67rem;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
@@ -345,6 +356,7 @@ html[data-theme="light"] .solver-hud {
 
 .solver-btn:hover {
   color: var(--ink-primary);
+  border-color: var(--border-strong);
 }
 
 .solver-btn.is-active {
@@ -2192,7 +2204,7 @@ html[data-theme="light"] .case-plate.is-cad img {
   .header-inner { flex-wrap: wrap; }
   .nav-links { gap: 12px; }
   .cmd-trigger { display: none; }
-  .solver-hud { display: none; }
+  .solver-hint { display: none; }
 
   .hero-proof-bar,
   .capture-grid,

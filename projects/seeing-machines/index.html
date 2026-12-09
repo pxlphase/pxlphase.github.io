@@ -151,18 +151,16 @@
       </div>
     </section>
 
+    <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
+      <div class="solver-left"><span class="status-dot optical" aria-hidden="true"></span><span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span></div>
+      <div class="solver-right"><button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button><button type="button" class="solver-btn" data-solver="vector">Vector</button><button type="button" class="solver-btn" data-solver="contour">Contour</button></div>
+    </div>
+
     <footer class="site-footer">
       <a href="/projects/prompt-to-cad/">← Previous: Prompt-to-CAD Agent</a>
       <a href="/projects/prompt-mixing/">Next: Prompt Mixing in Diffusion Models →</a>
     </footer>
   </main>
-
-  <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
-    <span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span>
-    <button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button>
-    <button type="button" class="solver-btn" data-solver="vector">Vector</button>
-    <button type="button" class="solver-btn" data-solver="contour">Contour</button>
-  </div>
 
   <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Full-screen visual inspection">
     <div class="lightbox-frame">

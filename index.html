@@ -161,6 +161,20 @@
           </a>
         </div>
       </div>
+
+      <!-- INLINE COMPUTATIONAL FIELD SOLVER BAR (ZERO CARD OVERLAP) -->
+      <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
+        <div class="solver-left">
+          <span class="status-dot optical" aria-hidden="true"></span>
+          <span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span>
+          <span class="solver-hint">Interactive canvas · Move cursor or click background to deform topology</span>
+        </div>
+        <div class="solver-right">
+          <button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button>
+          <button type="button" class="solver-btn" data-solver="vector">Vector</button>
+          <button type="button" class="solver-btn" data-solver="contour">Contour</button>
+        </div>
+      </div>
     </section>
 
     <!-- ACT II : COMPUTATIONAL & AI SYSTEMS BENTO GRID -->
@@ -818,14 +832,6 @@
       </div>
     </footer>
   </main>
-
-  <!-- LIVE COMPUTATIONAL FIELD SOLVER HUD -->
-  <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
-    <span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span>
-    <button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button>
-    <button type="button" class="solver-btn" data-solver="vector">Vector</button>
-    <button type="button" class="solver-btn" data-solver="contour">Contour</button>
-  </div>
 
   <!-- DARKROOM IMAGE LIGHTBOX -->
   <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Full-screen visual inspection">
