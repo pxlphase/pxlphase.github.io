@@ -555,7 +555,12 @@ button:focus-visible {
   display: block;
 }
 
+.plate-stage.cad-invert img.plate-fit {
+  mix-blend-mode: multiply;
+}
+
 html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
+  mix-blend-mode: normal;
   filter: invert(0.91) hue-rotate(180deg) contrast(1.06);
 }
 
@@ -1121,7 +1126,14 @@ html[data-theme="dark"] .plate-stage.cad-invert img.plate-fit {
   border: 1px solid var(--hair);
 }
 
+.arch-plate.cad-invert img {
+  background-color: transparent;
+  mix-blend-mode: multiply;
+}
+
 html[data-theme="dark"] .arch-plate.cad-invert img {
+  background-color: #FFFFFF;
+  mix-blend-mode: normal;
   filter: invert(0.91) hue-rotate(180deg) contrast(1.06);
 }
 
