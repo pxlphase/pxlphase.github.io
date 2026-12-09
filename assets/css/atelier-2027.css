@@ -164,7 +164,8 @@ img {
   position: sticky;
   top: 0;
   z-index: 80;
-  height: var(--nav-h);
+  min-height: var(--nav-h);
+  padding: 10px 0;
   background: rgba(9, 11, 15, 0.74);
   backdrop-filter: blur(18px) saturate(135%);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
@@ -302,6 +303,7 @@ html[data-theme="light"] .site-header {
 
 .studio-section {
   padding-top: 76px;
+  scroll-margin-top: 74px;
 }
 
 .section-header {
@@ -398,13 +400,13 @@ html[data-theme="light"] .site-header {
 .avail-pill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 6px 13px;
+  gap: 8px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   background: var(--accent-optical-soft);
   border: 1px solid var(--accent-optical-border);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   color: var(--ink-primary);
   margin-bottom: 20px;
 }
@@ -554,7 +556,11 @@ html[data-theme="light"] .site-header {
 
 .triad-tile.is-lead {
   grid-column: span 2;
-  aspect-ratio: 16 / 9.2;
+  aspect-ratio: 16 / 10.2;
+}
+
+.triad-tile.is-lead img {
+  object-position: center 44%;
 }
 
 .triad-tile.is-sub {
@@ -575,8 +581,8 @@ html[data-theme="light"] .site-header {
 .triad-tile img.cad-blueprint {
   object-fit: contain;
   background: #ffffff;
-  padding: 10px;
-  filter: invert(0.925) hue-rotate(180deg) contrast(1.08);
+  padding: 8px;
+  filter: invert(0.925) hue-rotate(180deg) contrast(1.16) brightness(1.08);
 }
 
 html[data-theme="light"] .triad-tile img.cad-blueprint {
@@ -1955,6 +1961,14 @@ html[data-theme="light"] .case-plate.is-cad img {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1040px) {
+  .brand-handle {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
   .hero-grid,
   .hardware-split,
   .cad-lab-shell,
