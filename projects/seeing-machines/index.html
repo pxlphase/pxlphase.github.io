@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seeing Machines — Multimodal RAG Case Study | Amin Rasti Pour</title>
+  <title>Seeing Machines: Multimodal RAG Case Study | Amin Rasti Pour</title>
   <meta name="description" content="Multimodal RAG and VLM pareidolia benchmark over 346 synthetic generative frames combining SigLIP 2 with 4-bit NF4 Gemma 3 4B structured captions (+15% visual, +55% caption Precision@5 lift).">
   <link rel="canonical" href="https://pxlphase.github.io/projects/seeing-machines/">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Seeing Machines — Multimodal RAG &amp; VLM Pareidolia Benchmark">
-  <meta property="og:description" content="Dual-route SigLIP 2 + 4-bit Gemma 3 4B retrieval over 346 procedural artworks achieving +15% lift over visual-only and +55% over caption-only Precision@5.">
+  <meta property="og:title" content="Seeing Machines: Multimodal RAG &amp; VLM Pareidolia Benchmark">
+  <meta property="og:description" content="Dual-route SigLIP 2 + 4-bit Gemma 3 4B retrieval over 346 procedural frames achieving +15% lift over visual-only and +55% over caption-only Precision@5.">
   <meta property="og:url" content="https://pxlphase.github.io/projects/seeing-machines/">
   <meta property="og:image" content="https://pxlphase.github.io/assets/media/gen_02_filament.jpg">
 
@@ -35,10 +35,11 @@
         <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#work">Work</a>
+        <a href="/#work">Systems</a>
         <a href="https://pxlphase.github.io/Seeing-Machines/" rel="noopener">Interactive Atlas ↗</a>
         <a href="https://github.com/pxlphase/Seeing-Machines" rel="noopener">GitHub Repo</a>
         <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command index"><span>Index</span><kbd>⌘K</kbd></button>
         <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
       </nav>
     </div>
@@ -46,10 +47,10 @@
 
   <main class="studio-main">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Work</a> / 03 Seeing Machines</div>
-      <h1>Seeing Machines — Multimodal Retrieval &amp; Pareidolia</h1>
+      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Systems</a> / 03 Seeing Machines</div>
+      <h1>Seeing Machines: Multimodal Retrieval &amp; Pareidolia</h1>
       <p class="case-lede">
-        A multimodal RAG pipeline and evaluation study over 346 personal procedural renders (TouchDesigner, particle solvers, and GLSL shaders) designed to separate what a vision-language model literally observes from figurative meaning it projects onto abstract geometry—fusing <code>SigLIP 2</code> embeddings with 9-field JSON captions from 4-bit NF4 <code>Gemma 3 4B</code> and <code>all-MiniLM-L6-v2</code>.
+        A multimodal RAG pipeline and evaluation study over 346 personal procedural renders (TouchDesigner, particle solvers, and GLSL shaders) designed to separate what a vision-language model literally observes from figurative meaning projected onto abstract geometry, fusing <code>SigLIP 2</code> embeddings with 9-field JSON captions from 4-bit NF4 <code>Gemma 3 4B</code> and <code>all-MiniLM-L6-v2</code>.
       </p>
 
       <div class="cta-row">
@@ -65,30 +66,29 @@
       </div>
     </header>
 
-    <!-- CURATED 6-PLATE CORPUS GALLERY -->
     <section class="case-section" aria-label="Corpus visual specimens">
       <div class="corpus-mosaic">
-        <div class="glass-card cm-item cm-wide" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Plate 01 — Crystalline Particle Filament Solver (TouchDesigner / GLSL)">
+        <div class="glass-card cm-item cm-wide" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Plate 01: Crystalline Particle Filament Solver (TouchDesigner / GLSL)">
           <img src="/assets/media/gen_02_filament.jpg" alt="Monochrome particle filament cluster">
           <div class="cm-cap"><span>Plate 01 · Particle Filament</span><span>TouchDesigner</span></div>
         </div>
-        <div class="glass-card cm-item cm-wide" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="Plate 02 — Voronoi Reaction-Diffusion Surface Relief">
+        <div class="glass-card cm-item cm-wide" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="Plate 02: Voronoi Reaction-Diffusion Surface Relief">
           <img src="/assets/media/gen_05_cellular.jpg" alt="Monochrome cellular reaction-diffusion surface">
           <div class="cm-cap"><span>Plate 02 · Cellular Relief</span><span>Procedural Solver</span></div>
         </div>
-        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="Plate 03 — Discrete Sub-Grid Pixel Matrix">
+        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="Plate 03: Discrete Sub-Grid Pixel Matrix">
           <img src="/assets/media/gen_04_matrix.png" alt="Algorithmic pixel grid automaton" loading="lazy">
           <div class="cm-cap"><span>Plate 03 · Grid Matrix</span><span>Automaton</span></div>
         </div>
-        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Plate 04 — Radial Feedback Interference">
+        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Plate 04: Radial Feedback Interference">
           <img src="/assets/media/gen_06_interference.jpg" alt="Radial feedback interference shader" loading="lazy">
           <div class="cm-cap"><span>Plate 04 · Radial</span><span>GLSL</span></div>
         </div>
-        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Plate 05 — 2D Fluid Chromatography">
+        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Plate 05: 2D Fluid Chromatography">
           <img src="/assets/media/gen_01_fluid.jpg" alt="2D fluid simulation chromatography" loading="lazy">
           <div class="cm-cap"><span>Plate 05 · Fluid 2D</span><span>Solver</span></div>
         </div>
-        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Plate 06 — Parametric Concentric Rings">
+        <div class="glass-card cm-item cm-quart" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Plate 06: Parametric Concentric Rings">
           <img src="/assets/media/gen_03_rings.jpg" alt="Concentric spectral cylinder rings" loading="lazy">
           <div class="cm-cap"><span>Plate 06 · Rings</span><span>Parametric</span></div>
         </div>
@@ -100,7 +100,7 @@
         <div class="case-col-label"><span>01</span>Precision@5 Comparison</div>
         <div>
           <p class="case-lede" style="font-size:0.94rem;margin-bottom:20px;">
-            Across 20 hand-labeled queries (41 total positive frames, 1–4 matches per query), the maximum achievable oracle <code>Precision@5</code> is <code>0.41</code> (41 / 100 slots). Min-max normalized hybrid fusion (<code>α = 0.5</code>) recovers <strong>76% of the oracle ceiling</strong>.
+            Across 20 hand-labeled queries (41 total positive frames, 1 to 4 matches per query), the maximum achievable oracle <code>Precision@5</code> is <code>0.41</code> (41 / 100 slots). Min-max normalized hybrid fusion (<code>α = 0.5</code>) recovers <strong>76% of the oracle ceiling</strong>.
           </p>
           <div class="metric-bars">
             <div class="mbar-row">
@@ -129,7 +129,7 @@
         <div class="case-col-label"><span>02</span>Dual-Route Method &amp; Schema</div>
         <div class="case-prose">
           <p>
-            Free-text captions conflate physical visual traits with hallucinated objects. Constraining 4-bit NF4 <code>Gemma 3 4B</code> to a 9-field JSON schema—forbidding real-world object nouns inside <code>literal_description</code> while isolating figurative commitment into <code>perceived_subject</code> and <code>resemblance_confidence</code> (<code>abstract | low | medium | high</code>)—turns pareidolia into a structured, searchable signal.
+            Free-text captions conflate physical visual traits with hallucinated objects. Constraining 4-bit NF4 <code>Gemma 3 4B</code> to a 9-field JSON schema forbids real-world object nouns inside <code>literal_description</code> while isolating figurative commitment into <code>perceived_subject</code> and <code>resemblance_confidence</code> (<code>abstract | low | medium | high</code>), turning pareidolia into a structured, searchable signal.
           </p>
           <p>
             Because pairwise-sigmoid <code>SigLIP 2</code> similarities (768-d) and <code>MiniLM-L6-v2</code> caption cosines (384-d) occupy different numeric ranges, each route is min-max normalized per query across all 346 frames before linear blending in an interactive <code>Gradio</code> interface.
@@ -157,13 +157,27 @@
     </footer>
   </main>
 
-  <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Full-screen artwork inspection">
+  <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
+    <span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span>
+    <button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button>
+    <button type="button" class="solver-btn" data-solver="vector">Vector</button>
+    <button type="button" class="solver-btn" data-solver="contour">Contour</button>
+  </div>
+
+  <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Full-screen visual inspection">
     <div class="lightbox-frame">
-      <img id="pxlLightboxImg" src="" alt="Expanded artwork">
+      <img id="pxlLightboxImg" src="" alt="Expanded visual specimen">
       <div class="modal-bar">
         <span id="pxlLightboxCap"></span>
         <button type="button" class="modal-close" id="pxlLightboxClose">Close [ESC]</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation command index">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap"><span>INDEX &gt;</span><input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to system, case study, solver mode, or CV PDF..." autocomplete="off"></div>
+      <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 

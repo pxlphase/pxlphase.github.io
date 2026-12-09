@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Multimodal HCI &amp; Vision System (MCBW 2026) — System Spec | Amin Rasti Pour</title>
+  <title>Multimodal HCI &amp; Vision System (MCBW 2026) | Amin Rasti Pour</title>
   <meta name="description" content="Real-time multimodal human-computer interaction system exhibited at Munich Creative Business Week 2026, coupling 60 FPS OpenCV tracking with ESP32/Arduino ultrasonic and IR arrays over Serial/UDP.">
   <link rel="canonical" href="https://pxlphase.github.io/projects/mcbw-hci/">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Multimodal HCI &amp; Vision System — MCBW 2026">
+  <meta property="og:title" content="Multimodal HCI &amp; Vision System: MCBW 2026">
   <meta property="og:description" content="60 FPS OpenCV optical-flow tracking fused with ESP32/Arduino ultrasonic and infrared sensor arrays over asynchronous Serial/UDP for TouchDesigner &amp; GLSL.">
   <meta property="og:url" content="https://pxlphase.github.io/projects/mcbw-hci/">
 
@@ -34,10 +34,11 @@
         <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#work">Work</a>
+        <a href="/#work">Systems</a>
         <a href="/projects/prompt-mixing/">← Prompt Mixing</a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
         <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command index"><span>Index</span><kbd>⌘K</kbd></button>
         <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
       </nav>
     </div>
@@ -45,8 +46,8 @@
 
   <main class="studio-main">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Work</a> / 04 MCBW 2026 HCI</div>
-      <h1>Multimodal HCI &amp; Vision System — MCBW 2026</h1>
+      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Systems</a> / 04 MCBW 2026 HCI</div>
+      <h1>Multimodal HCI &amp; Vision System: MCBW 2026</h1>
       <p class="case-lede">
         Real-time multimodal human-computer interaction prototype showcased at Munich Creative Business Week 2026, linking 60 FPS <code>OpenCV</code> perception and real-time procedural pipelines (<code>TouchDesigner</code>, <code>GLSL</code>) with calibrated <code>ESP32</code> and <code>Arduino</code> ultrasonic/infrared sensor arrays over a low-latency Python Serial/UDP interface.
       </p>
@@ -58,11 +59,11 @@
           data-vimeo-id="1075174075"
           data-vimeo-hash="7b1b4ac5b7"
           data-vimeo-ratio="portrait"
-          data-vimeo-title="Interactive Canvas — Related Real-Time Vision-to-GLSL Tracking Demo (0:51)"
+          data-vimeo-title="Fluid Canvas: Related Real-Time Vision-to-GLSL Tracking Capture (0:51)"
         >
-          ▶ Watch Related Vision-to-GLSL Demo (0:51)
+          ▶ Live Vision-to-GLSL Capture (0:51)
         </button>
-        <a class="btn" href="/#motion">All Real-Time Reels</a>
+        <a class="btn" href="/#realtime">Real-Time Graphics Lab</a>
       </div>
 
       <div class="case-kpi-grid">
@@ -78,7 +79,7 @@
         <div class="case-col-label"><span>01</span>System Problem</div>
         <div class="case-prose">
           <p>
-            Public exhibition venues break single-sensor interaction setups: camera tracking alone degrades under shifting daylight, cast shadows, and multi-visitor occlusion, while ultrasonic or infrared proximity sensors give reliable radial range without lateral motion vectors or crowd velocity.
+            Public exhibition venues break single-sensor interaction setups: camera tracking alone degrades under shifting daylight, cast shadows, and multi-visitor occlusion, while ultrasonic or infrared proximity sensors give reliable radial range without lateral velocity vectors or crowd flow.
           </p>
           <p>
             To keep visual actuation locked at 60 FPS across continuous exhibition hours, the system fuses wide-field <code>OpenCV</code> optical flow and adaptive foreground presence with staggered hardware time-of-flight arrays, isolating real-time GPU rendering from microcontroller serial stalls through an asynchronous Python UDP bridge.
@@ -133,7 +134,7 @@
           <ul>
             <li><strong>Ambient lighting drift breaking static background subtraction:</strong> Venue daylight shifts triggered false foreground floods on static reference frames; solved by gating adaptive MOG2 contours with dense optical-flow magnitude thresholds.</li>
             <li><strong>Ultrasonic crosstalk and soft-fabric dropouts:</strong> Adjacent transducers firing simultaneously caused phantom close-range spikes while heavy coats dropped echoes to timeout. Mitigated with staggered C++ round-robin trigger timing, median-of-5 rejection, and active IR fallback below <code>50 cm</code>.</li>
-            <li><strong>Render-loop stutters from blocking UART reads:</strong> Reading serial synchronously inside the graphics host caused <code>20–50 ms</code> frame drops on buffer fragmentation; decoupling serial ingestion into an independent Python producer with watchdog auto-reconnect and fire-and-forget <code>UDP</code> packets kept shaders locked at 60 FPS.</li>
+            <li><strong>Render-loop stutters from blocking UART reads:</strong> Reading serial synchronously inside the graphics host caused <code>20-50 ms</code> frame drops on buffer fragmentation; decoupling serial ingestion into an independent Python producer with watchdog auto-reconnect and fire-and-forget <code>UDP</code> packets kept shaders locked at 60 FPS.</li>
           </ul>
         </div>
       </div>
@@ -145,13 +146,27 @@
     </footer>
   </main>
 
-  <div class="modal-backdrop" id="cinemaModal" role="dialog" aria-modal="true" aria-label="High-resolution Vimeo reel player">
-    <div class="cinema-frame">
-      <div class="cinema-embed-box" id="cinemaEmbedBox"></div>
+  <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
+    <span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span>
+    <button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button>
+    <button type="button" class="solver-btn" data-solver="vector">Vector</button>
+    <button type="button" class="solver-btn" data-solver="contour">Contour</button>
+  </div>
+
+  <div class="modal-backdrop" id="captureModal" role="dialog" aria-modal="true" aria-label="High-resolution simulation capture">
+    <div class="capture-modal-frame">
+      <div class="capture-embed-box" id="captureEmbedBox"></div>
       <div class="modal-bar">
-        <span id="cinemaTitle"></span>
-        <button type="button" class="modal-close" id="cinemaClose">Close [ESC]</button>
+        <span id="captureTitle"></span>
+        <button type="button" class="modal-close" id="captureClose">Close [ESC]</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation command index">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap"><span>INDEX &gt;</span><input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to system, case study, solver mode, or CV PDF..." autocomplete="off"></div>
+      <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 

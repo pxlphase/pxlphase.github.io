@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prompt Mixing in Diffusion Models — Methodology | Amin Rasti Pour</title>
+  <title>Prompt Mixing in Diffusion Models | Amin Rasti Pour</title>
   <meta name="description" content="Methodology and multi-GPU evaluation framework for strong vs. weak prompt conditioning in FLUX and Stable Diffusion 3.5 at TH Nürnberg (Cohen's kappa = 0.88, 32 pytest tests).">
   <link rel="canonical" href="https://pxlphase.github.io/projects/prompt-mixing/">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Prompt Mixing in Diffusion Models — TH Nürnberg Research Overview">
+  <meta property="og:title" content="Prompt Mixing in Diffusion Models: TH Nürnberg Research">
   <meta property="og:description" content="Multi-GPU evaluation harness studying strong vs. weak prompt conditioning in FLUX and SD 3.5 (κ = 0.88 human calibration, 32 pytest unit tests).">
   <meta property="og:url" content="https://pxlphase.github.io/projects/prompt-mixing/">
 
@@ -34,10 +34,11 @@
         <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#work">Work</a>
+        <a href="/#work">Systems</a>
         <a href="/projects/mcbw-hci/">Next: MCBW 2026 →</a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
         <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command index"><span>Index</span><kbd>⌘K</kbd></button>
         <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
       </nav>
     </div>
@@ -45,7 +46,7 @@
 
   <main class="studio-main">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Work</a> / 02 Prompt Mixing</div>
+      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Systems</a> / 02 Prompt Mixing</div>
       <h1>Prompt Mixing in Diffusion Models</h1>
       <p class="case-lede">
         Active research at Technische Hochschule Nürnberg (supervised by Prof. Moritz Schwind, hosted in a private research repository) investigating how strong and weak text prompts compete, suppress secondary concepts, and shift semantic transition boundaries in rectified-flow diffusion transformers (<code>FLUX</code> and <code>Stable Diffusion 3.5</code>).
@@ -67,7 +68,7 @@
             When blending two prompts across mixing weight <code>λ ∈ [0, 1]</code> in multi-encoder rectified-flow architectures (<code>CLIP-L</code>, <code>OpenCLIP-G</code>, and <code>T5-XXL</code>), semantic transitions rarely sit symmetrically at <code>λ = 0.50</code>. High-prior ("strong") concepts hold visual layout well past the midpoint, compressing low-prior ("weak") prompt emergence into steep transition ridges.
           </p>
           <p>
-            To isolate true conditioning asymmetry from initial latent noise variance across heterogeneous servers (<code>RTX 4090</code> and <code>RTX 4070 Ti</code>), the package pre-generates host-CPU seeded <code>bfloat16</code>/<code>float16</code> noise banks prior to device transfer—guaranteeing bitwise-identical initial latents <code>z_T</code> across every sweep point.
+            To isolate true conditioning asymmetry from initial latent noise variance across heterogeneous servers (<code>RTX 4090</code> and <code>RTX 4070 Ti</code>), the package pre-generates host-CPU seeded <code>bfloat16</code>/<code>float16</code> noise banks prior to device transfer, guaranteeing bitwise-identical initial latents <code>z_T</code> across every sweep point.
           </p>
         </div>
       </div>
@@ -130,6 +131,20 @@
       <a href="/projects/mcbw-hci/">Next: MCBW 2026 Vision &amp; HCI →</a>
     </footer>
   </main>
+
+  <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
+    <span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span>
+    <button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button>
+    <button type="button" class="solver-btn" data-solver="vector">Vector</button>
+    <button type="button" class="solver-btn" data-solver="contour">Contour</button>
+  </div>
+
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation command index">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap"><span>INDEX &gt;</span><input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to system, case study, solver mode, or CV PDF..." autocomplete="off"></div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
 
   <script type="module" src="/assets/js/atelier-studio.js"></script>
 </body>

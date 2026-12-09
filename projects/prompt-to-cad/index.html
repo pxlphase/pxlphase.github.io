@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prompt-to-CAD Agent (Sphere Forge #1) — Case Study | Amin Rasti Pour</title>
+  <title>Prompt-to-CAD Agent (Sphere Forge #1) | Amin Rasti Pour</title>
   <meta name="description" content="Autonomous local-LLM text and multi-view-to-STEP B-Rep CAD agent built at Sphere Energy's 44-hour Munich hackathon (0.877 mean / 0.997 peak across 9 hidden mechanical parts).">
   <link rel="canonical" href="https://pxlphase.github.io/projects/prompt-to-cad/">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Prompt-to-CAD Agent — Sphere Forge #1 &amp; ForgeCAD">
+  <meta property="og:title" content="Prompt-to-CAD Agent: Sphere Forge #1 &amp; ForgeCAD">
   <meta property="og:description" content="Three.js interactive B-Rep studio, official Sphere Forge #1 benchmarks (0.877 mean, 0.997 peak), and OpenCascade verification details.">
   <meta property="og:url" content="https://pxlphase.github.io/projects/prompt-to-cad/">
-  <meta property="og:image" content="https://pxlphase.github.io/assets/media/sf_xray_crankshaft.png">
+  <meta property="og:image" content="https://pxlphase.github.io/assets/media/forgecad_hero_diagnostic.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,10 +35,11 @@
         <span class="brand-handle">pxlphase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#work">Work</a>
+        <a href="/#work">Systems</a>
         <a href="https://github.com/pxlphase/forgecad" rel="noopener">GitHub Repo</a>
         <a href="/projects/seeing-machines/">Next: Seeing Machines →</a>
         <a class="legacy-chip" href="https://www.behance.net/aminrastipour" rel="noopener">Legacy Archive ↗</a>
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command index"><span>Index</span><kbd>⌘K</kbd></button>
         <button type="button" class="theme-pill" id="themeToggle"><span class="status-dot optical" aria-hidden="true"></span>Obsidian</button>
       </nav>
     </div>
@@ -46,8 +47,8 @@
 
   <main class="studio-main">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Work</a> / 01 Prompt-to-CAD</div>
-      <h1>Prompt-to-CAD Agent — Sphere Forge #1</h1>
+      <div class="crumb"><a href="/">Portfolio</a> / <a href="/#work">Systems</a> / 01 Prompt-to-CAD</div>
+      <h1>Prompt-to-CAD Agent: Sphere Forge #1</h1>
       <p class="case-lede">
         Autonomous local-LLM CAD generation and verification system built at Sphere Energy's 44-hour Munich hackathon (Nov 2026), translating text prompts and 8-view orthographic images into single-solid <code>.STEP</code> boundary-representation (B-Rep) mechanical parts using <code>Qwen2.5-Coder</code>, <code>Qwen2-VL</code>, <code>OpenCV</code> metrology, self-healing <code>CadQuery</code>/<code>OpenCascade</code> checks, and 24-rotation rigid <code>SE(3)</code> ICP.
       </p>
@@ -65,7 +66,6 @@
       </div>
     </header>
 
-    <!-- INTERACTIVE THREE.JS B-REP STUDIO -->
     <section class="case-section" aria-label="Interactive Three.js B-Rep specimen viewer">
       <div class="glass-card cad-lab-shell">
         <div class="cad-viewport-col" id="cadThreeStage" aria-label="Interactive Three.js 3D B-Rep CAD model viewer">
@@ -108,18 +108,17 @@
       </div>
     </section>
 
-    <!-- REAL SPHERE FORGE #1 TARGET ASSEMBLIES -->
     <section class="case-section">
       <div class="case-plate-grid">
-        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_xray_crankshaft.png" data-caption="Sphere Forge #1 Part 4 — Three-Throw Crankshaft in V6 assembly context (Score: 0.913)" data-cad-invert>
+        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_xray_crankshaft.png" data-caption="Sphere Forge #1 Part 4: Three-Throw Crankshaft in V6 assembly context (Score: 0.913)" data-cad-invert>
           <img src="/assets/media/sf_xray_crankshaft.png" alt="X-ray V6 engine assembly highlighting three-throw crankshaft" loading="lazy">
           <figcaption>Part 04 · Three-Throw Crankshaft Context (0.913)</figcaption>
         </figure>
-        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_part_pump.png" data-caption="Sphere Forge #1 Part 8 — Hydraulic Pump Body, 152 target faces (Score: 0.937)" data-cad-invert>
+        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_part_pump.png" data-caption="Sphere Forge #1 Part 8: Hydraulic Pump Body, 152 target faces (Score: 0.937)" data-cad-invert>
           <img src="/assets/media/sf_part_pump.png" alt="Isometric CAD render of hydraulic pump body" loading="lazy">
           <figcaption>Part 08 · Hydraulic Pump Body (0.937)</figcaption>
         </figure>
-        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_part_v6block.png" data-caption="Sphere Forge #1 Part 9 — V6 Engine Block, 180 target faces (Score: 0.844)" data-cad-invert>
+        <figure class="glass-card case-plate is-cad" data-lightbox="/assets/media/sf_part_v6block.png" data-caption="Sphere Forge #1 Part 9: V6 Engine Block, 180 target faces (Score: 0.844)" data-cad-invert>
           <img src="/assets/media/sf_part_v6block.png" alt="Isometric CAD render of V6 engine block" loading="lazy">
           <figcaption>Part 09 · V6 Engine Block (0.844)</figcaption>
         </figure>
@@ -215,6 +214,13 @@
     </footer>
   </main>
 
+  <div class="solver-hud" role="group" aria-label="Background computational geometry solver">
+    <span class="solver-telemetry" id="solverTelemetry">DELAUNAY · LIVE</span>
+    <button type="button" class="solver-btn is-active" data-solver="delaunay">Delaunay</button>
+    <button type="button" class="solver-btn" data-solver="vector">Vector</button>
+    <button type="button" class="solver-btn" data-solver="contour">Contour</button>
+  </div>
+
   <div class="modal-backdrop" id="pxlLightbox" role="dialog" aria-modal="true" aria-label="Full-screen CAD inspection">
     <div class="lightbox-frame">
       <img id="pxlLightboxImg" src="" alt="Expanded CAD plate">
@@ -222,6 +228,13 @@
         <span id="pxlLightboxCap"></span>
         <button type="button" class="modal-close" id="pxlLightboxClose">Close [ESC]</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation command index">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap"><span>INDEX &gt;</span><input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to system, case study, solver mode, or CV PDF..." autocomplete="off"></div>
+      <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 
