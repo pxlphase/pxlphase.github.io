@@ -1,8 +1,6 @@
 /* ==========================================================================
-   pxlphase.github.io : Minimalist Ambient Canvas, CAD Lab & Media Viewers
-   - Restored subtle Seeing Machines-style ambient field (crisper visibility)
-   - Vendored local Three.js OpenCascade CAD Lab (orbit-only, zero jitter)
-   - Clean click-only Lightbox & on-demand HD simulation capture modal
+   pxlphase.github.io : Minimalist Ambient Field, Hero 3D CAD & Media Engine
+   100% original code authored for Amin Rasti Pour (pxlphase)
    ========================================================================== */
 import * as THREE from "/assets/vendor/three.module.min.js";
 import { OrbitControls } from "/assets/vendor/OrbitControls.js";
@@ -40,7 +38,30 @@ function initTheme() {
   }
 }
 
-/* ---------- 2. SUBTLE AMBIENT SPATIAL FIELD (RESTORED & REFINED VISIBILITY) ---------- */
+/* ---------- 2. LIVE NUREMBERG LOCAL TIMECODE (EUROPE/BERLIN) ---------- */
+function initNurembergClock() {
+  const el = document.getElementById("nurembergClock");
+  if (!el) return;
+
+  function update() {
+    try {
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Berlin",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+        timeZoneName: "short",
+      });
+      el.textContent = fmt.format(new Date());
+    } catch (_) {
+      el.textContent = "CET";
+    }
+  }
+  update();
+  setInterval(update, 30000);
+}
+
+/* ---------- 3. SUBTLE AMBIENT SPATIAL FIELD ---------- */
 function initAmbientField() {
   const canvas = document.getElementById("ambientField");
   if (!canvas) return;
@@ -130,7 +151,7 @@ function initAmbientField() {
   });
 
   window.addEventListener("click", (e) => {
-    if (e.target.closest("a, button, .cad-stage, .work-media, .archive-feature, .modal-backdrop, .site-header")) return;
+    if (e.target.closest("a, button, .is-3d-stage, .cad-stage, .work-media, .archive-banner, .modal-backdrop, .site-header")) return;
     pulses.push({ x: e.clientX, y: e.clientY, r: 4, life: 48, maxLife: 48 });
   });
 
@@ -158,7 +179,6 @@ function initAmbientField() {
     const optical = light ? "24, 122, 114" : "82, 209, 196";
     const warm = light ? "201, 82, 30" : "232, 122, 66";
 
-    // 1. Clean 40px dot lattice with gentle optical spotlight around cursor
     const pitch = 40;
     const cols = Math.ceil(w / pitch);
     const rows = Math.ceil(h / pitch);
@@ -185,7 +205,6 @@ function initAmbientField() {
       }
     }
 
-    // 2. Gently drifting spatial particles + fine proximity filaments
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
       n.x += n.vx + Math.sin(frame * 0.004 + n.phase) * 0.09;
@@ -217,7 +236,6 @@ function initAmbientField() {
       ctx.fill();
     }
 
-    // 3. Quiet peripheral crosshairs (Seeing Machines signature, outer margins only)
     if (Math.random() < 0.008) spawnReticle();
     for (let i = reticles.length - 1; i >= 0; i--) {
       const b = reticles[i];
@@ -248,7 +266,6 @@ function initAmbientField() {
       if (b.life >= b.maxLife) reticles.splice(i, 1);
     }
 
-    // 4. Subtle empty-canvas click ring
     for (let i = pulses.length - 1; i >= 0; i--) {
       const p = pulses[i];
       p.r += 4.2;
@@ -268,7 +285,7 @@ function initAmbientField() {
   requestAnimationFrame(tick);
 }
 
-/* ---------- 3. LIGHTBOX & ON-DEMAND HD SIMULATION CAPTURE MODAL ---------- */
+/* ---------- 4. LIGHTBOX & ON-DEMAND HD SIMULATION CAPTURE MODAL ---------- */
 function initModals() {
   const lb = document.getElementById("pxlLightbox");
   const lbImg = document.getElementById("pxlLightboxImg");
@@ -359,43 +376,52 @@ function initModals() {
   });
 }
 
-/* ---------- 4. CAD LAB (VENDORED LOCAL THREE.JS OPENCASCADE STUDIO) ---------- */
+/* ---------- 5. THREE.JS OPENCASCADE B-REP VIEWER (HERO LEAD & CASE STUDY) ---------- */
 function initCadLab() {
   const container = document.getElementById("cadThreeStage");
   if (!container) return;
 
+  const isHeroCompact = container.classList.contains("is-3d-stage");
   const captionEl = document.getElementById("cadStageCaption");
   const partBank = document.getElementById("cadPartBank");
+  const wireToggle = document.getElementById("heroWireToggle");
+
+  // Prevent HUD button clicks from initiating OrbitControls drag
+  container.querySelectorAll(".hero-cad-bar").forEach((bar) => {
+    bar.addEventListener("pointerdown", (e) => e.stopPropagation());
+    bar.addEventListener("click", (e) => e.stopPropagation());
+  });
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  camera.position.set(2.5, 1.95, 2.6);
+  const camera = new THREE.PerspectiveCamera(isHeroCompact ? 30 : 32, 1, 0.1, 100);
+  camera.position.set(2.45, 1.92, 2.55);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.14;
   container.appendChild(renderer.domElement);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.065;
   controls.enablePan = false;
-  controls.minDistance = 2.0;
-  controls.maxDistance = 6.0;
+  controls.enableZoom = !isHeroCompact;
+  controls.minDistance = 1.9;
+  controls.maxDistance = 5.8;
   controls.autoRotate = true;
-  controls.autoRotateSpeed = 0.72;
+  controls.autoRotateSpeed = 0.85;
 
-  scene.add(new THREE.HemisphereLight(0xf2f4f8, 0x1e2433, 1.05));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+  scene.add(new THREE.HemisphereLight(0xf2f4f8, 0x1e2433, 1.08));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.58);
   keyLight.position.set(4.5, 6.2, 4.8);
   scene.add(keyLight);
 
-  const tealFill = new THREE.DirectionalLight(0x52d1c4, 0.58);
+  const tealFill = new THREE.DirectionalLight(0x52d1c4, 0.62);
   tealFill.position.set(-5.0, 2.2, -3.0);
   scene.add(tealFill);
 
-  const warmRim = new THREE.DirectionalLight(0xe87a42, 0.42);
+  const warmRim = new THREE.DirectionalLight(0xe87a42, 0.45);
   warmRim.position.set(-2.4, -3.5, 4.2);
   scene.add(warmRim);
 
@@ -404,7 +430,7 @@ function initCadLab() {
     if (gridHelper) scene.remove(gridHelper);
     gridHelper = isLightMode()
       ? new THREE.GridHelper(3.8, 16, 0x9ea2ac, 0xd4d2c9)
-      : new THREE.GridHelper(3.8, 16, 0x333c4f, 0x1a1f2b);
+      : new THREE.GridHelper(3.8, 16, 0x333c4f, 0x181d29);
     gridHelper.position.y = -1.04;
     scene.add(gridHelper);
   }
@@ -417,7 +443,7 @@ function initCadLab() {
   let activeIdx = 0;
   let shadeMode = "anodized";
   let targetCamPos = null;
-  const shortLabels = ["Spur Gear", "Coupling", "Manifold", "Heatsink", "Clevis"];
+  const shortLabels = ["Gear", "Coupling", "Manifold", "Heatsink", "Clevis"];
 
   function buildSpecimenMesh(idx) {
     while (modelRoot.children.length > 0) {
@@ -482,11 +508,15 @@ function initCadLab() {
     const edgeMat = new THREE.LineBasicMaterial({
       color: shadeMode === "wire" ? 0x52d1c4 : light ? 0x17191f : 0xdbe2ef,
       transparent: true,
-      opacity: shadeMode === "wire" ? 0.92 : light ? 0.72 : 0.45,
+      opacity: shadeMode === "wire" ? 0.92 : light ? 0.72 : 0.46,
     });
     modelRoot.add(new THREE.LineSegments(edgeGeom, edgeMat));
 
-    if (captionEl) captionEl.textContent = `${spec.label}  ·  ${spec.meta}`;
+    if (captionEl) {
+      captionEl.textContent = isHeroCompact
+        ? `ForgeCAD · ${spec.label.split("//")[0].trim()}`
+        : `${spec.label}  ·  ${spec.meta}`;
+    }
   }
 
   fetch("/assets/data/cad_specimens.json")
@@ -495,14 +525,15 @@ function initCadLab() {
       specimens = data;
       if (partBank) {
         partBank.innerHTML = "";
+        const btnClass = isHeroCompact ? "hero-pill" : "detent";
         specimens.forEach((sp, i) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "detent" + (i === 0 ? " is-active" : "");
+          btn.className = btnClass + (i === 0 ? " is-active" : "");
           btn.textContent = shortLabels[i] || sp.label.split("//")[0].trim();
           btn.addEventListener("click", () => {
             activeIdx = i;
-            partBank.querySelectorAll(".detent").forEach((b) => b.classList.remove("is-active"));
+            partBank.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
             btn.classList.add("is-active");
             buildSpecimenMesh(activeIdx);
           });
@@ -512,6 +543,15 @@ function initCadLab() {
       buildSpecimenMesh(0);
     })
     .catch(() => {});
+
+  if (wireToggle) {
+    wireToggle.addEventListener("click", () => {
+      shadeMode = shadeMode === "wire" ? "anodized" : "wire";
+      wireToggle.classList.toggle("is-active", shadeMode === "wire");
+      wireToggle.textContent = shadeMode === "wire" ? "Shaded" : "Wire";
+      if (specimens.length) buildSpecimenMesh(activeIdx);
+    });
+  }
 
   document.querySelectorAll("[data-cad-shade]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -526,7 +566,7 @@ function initCadLab() {
     btn.addEventListener("click", () => {
       controls.autoRotate = false;
       const v = btn.getAttribute("data-cad-view");
-      if (v === "iso") targetCamPos = new THREE.Vector3(2.5, 1.95, 2.6);
+      if (v === "iso") targetCamPos = new THREE.Vector3(2.45, 1.92, 2.55);
       if (v === "top") targetCamPos = new THREE.Vector3(0.01, 3.85, 0.01);
       if (v === "front") targetCamPos = new THREE.Vector3(0.0, 0.22, 3.7);
       if (v === "right") targetCamPos = new THREE.Vector3(3.7, 0.22, 0.0);
@@ -545,8 +585,8 @@ function initCadLab() {
 
   function resize() {
     const r = container.getBoundingClientRect();
-    const w = Math.max(240, Math.floor(r.width));
-    const h = Math.max(260, Math.floor(r.height));
+    const w = Math.max(220, Math.floor(r.width));
+    const h = Math.max(200, Math.floor(r.height));
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
@@ -569,7 +609,7 @@ function initCadLab() {
   animate();
 }
 
-/* ---------- 5. QUIET REVEAL ---------- */
+/* ---------- 6. INSTANT & SCROLL REVEAL ---------- */
 function initReveal() {
   const els = document.querySelectorAll(".reveal");
   if (!els.length) return;
@@ -586,9 +626,10 @@ function initReveal() {
         }
       });
     },
-    { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
   );
   els.forEach((el) => obs.observe(el));
+
   window.addEventListener("hashchange", () => {
     const id = location.hash.slice(1);
     const target = id && document.getElementById(id);
@@ -598,6 +639,7 @@ function initReveal() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initNurembergClock();
   initAmbientField();
   initModals();
   initCadLab();

@@ -6,11 +6,12 @@
   <title>Prompt-to-CAD Agent (Sphere Forge #1) | Amin Rasti Pour</title>
   <meta name="description" content="Autonomous local-LLM text and multi-view-to-STEP B-Rep CAD agent built at Sphere Energy's 44-hour Munich hackathon (0.877 mean / 0.997 peak across 9 hidden mechanical parts).">
   <link rel="canonical" href="https://pxlphase.github.io/projects/prompt-to-cad/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202702">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202703">
 </head>
 <body>
   <canvas id="ambientField" aria-hidden="true"></canvas>
@@ -28,11 +29,12 @@
         <span>Amin Rasti Pour</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#work">Work</a>
-        <a href="/#industrial">Industrial</a>
-        <a href="/#realtime">Real-Time</a>
+        <a href="/#about">About</a>
+        <a href="/#work">Work<sup>4</sup></a>
+        <a href="/#realtime">Real-Time<sup>4</sup></a>
+        <a href="/#industrial">Industrial<sup>6</sup></a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <button type="button" class="theme-btn" id="themeToggle"><span class="dot" aria-hidden="true"></span>Dark</button>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme"><span class="dot" aria-hidden="true"></span>Dark</button>
       </nav>
     </div>
   </header>
@@ -92,13 +94,21 @@
     </section>
 
     <section class="case-section">
+      <figure
+        class="diag-wide-plate"
+        data-lightbox="/assets/media/forgecad_hero_diagnostic.png"
+        data-caption="ForgeCAD orthographic and isometric OpenCascade B-Rep diagnostic sheet"
+      >
+        <img src="/assets/media/forgecad_hero_diagnostic.png" alt="ForgeCAD orthographic and isometric OpenCascade B-Rep diagnostic sheet" loading="lazy">
+      </figure>
+
       <div class="plate-row-3">
         <figure class="case-plate is-cad" data-lightbox="/assets/media/sf_xray_crankshaft.png" data-caption="Part 04: Three-Throw Crankshaft in V6 assembly context (0.913)" data-cad-invert>
           <img src="/assets/media/sf_xray_crankshaft.png" alt="X-ray V6 crankshaft assembly" loading="lazy">
           <figcaption>Part 04 · Crankshaft (0.913)</figcaption>
         </figure>
-        <figure class="case-plate is-cad" data-lightbox="/assets/media/sf_part_pump.png" data-caption="Part 08: Hydraulic Pump Body, 152 faces (0.937)" data-cad-invert>
-          <img src="/assets/media/sf_part_pump.png" alt="Hydraulic pump CAD solid" loading="lazy">
+        <figure class="case-plate" data-lightbox="/assets/media/sf_part_pump_alpha.png" data-caption="Part 08: Hydraulic Pump Body, 152 faces (0.937)">
+          <img src="/assets/media/sf_part_pump_alpha.png" alt="Hydraulic pump CAD solid" loading="lazy">
           <figcaption>Part 08 · Hydraulic Pump (0.937)</figcaption>
         </figure>
         <figure class="case-plate is-cad" data-lightbox="/assets/media/sf_part_v6block.png" data-caption="Part 09: V6 Engine Block, 180 faces (0.844)" data-cad-invert>
@@ -177,6 +187,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/js/atelier-studio.js?v=202702"></script>
+  <script type="module" src="/assets/js/atelier-studio.js?v=202703"></script>
 </body>
 </html>

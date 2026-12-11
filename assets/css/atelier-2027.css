@@ -1,24 +1,24 @@
 /* ==========================================================================
-   pxlphase.github.io : Minimalist Computational Atelier
-   Grounded in real-world restraint (p5aholic, rauno, paco, maximeheckel,
-   teenage.engineering) + unified with Seeing Machines (#10131A)
+   pxlphase.github.io : Minimalist Computational Monograph (Final Round)
+   Original domain-native craft: OpenCascade B-Rep Hero · Swiss Schedules
+   Staggered Monograph Rhythm · Uncropped Industrial Panorama · Zero Bloat
    ========================================================================== */
 
 :root {
   --bg: #0a0c11;
   --bg-elev: rgba(16, 19, 27, 0.68);
-  --bg-subtle: rgba(255, 255, 255, 0.03);
+  --bg-subtle: rgba(255, 255, 255, 0.032);
   --bg-stage: #07090d;
 
   --line: rgba(236, 233, 225, 0.09);
-  --line-strong: rgba(236, 233, 225, 0.20);
+  --line-strong: rgba(236, 233, 225, 0.21);
 
   --ink: #ece9e1;
   --ink-2: #979fb0;
   --ink-3: #646c7e;
 
-  --accent: #52d1c4;       /* Seeing Machines optical teal */
-  --accent-warm: #e87a42;  /* Parto Medical infrared amber */
+  --accent: #52d1c4;
+  --accent-warm: #e87a42;
 
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -31,8 +31,8 @@
 
 html[data-theme="light"] {
   --bg: #f5f4f0;
-  --bg-elev: rgba(255, 255, 255, 0.78);
-  --bg-subtle: rgba(18, 20, 26, 0.035);
+  --bg-elev: rgba(255, 255, 255, 0.80);
+  --bg-subtle: rgba(18, 20, 26, 0.036);
   --bg-stage: #ebe9e2;
 
   --line: rgba(18, 20, 26, 0.10);
@@ -74,7 +74,6 @@ body {
   transition: background-color 0.24s ease, color 0.24s ease;
 }
 
-/* Subtle dark studio depth */
 body::before {
   content: "";
   position: fixed;
@@ -88,7 +87,6 @@ html[data-theme="light"] body::before {
   background: radial-gradient(ellipse 70% 45% at 50% -10%, rgba(24, 122, 114, 0.04), transparent 72%);
 }
 
-/* Subtle Living Ambient Canvas (evolved from Seeing Machines #hero-canvas) */
 #ambientField {
   position: fixed;
   inset: 0;
@@ -125,7 +123,7 @@ img {
 }
 
 /* ==========================================================================
-   MINIMAL NAVIGATION (5 ITEMS + THEME TOGGLE)
+   MINIMAL NAVIGATION WITH MICRO-COUNT SUPERSCRIPTS
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -191,6 +189,13 @@ html[data-theme="light"] .site-header {
   color: var(--ink);
 }
 
+.nav-links a sup {
+  font-size: 0.65em;
+  color: var(--ink-3);
+  margin-left: 2px;
+  font-weight: 400;
+}
+
 .theme-btn {
   appearance: none;
   background: transparent;
@@ -225,7 +230,7 @@ html[data-theme="light"] .site-header {
 }
 
 /* ==========================================================================
-   MAIN CONTAINER & BREATHING ROOM
+   MAIN CONTAINER & SECTION HEADERS
    ========================================================================== */
 .studio-main {
   position: relative;
@@ -236,7 +241,7 @@ html[data-theme="light"] .site-header {
 }
 
 .section {
-  padding-top: 92px;
+  padding-top: 88px;
   scroll-margin-top: 72px;
 }
 
@@ -245,7 +250,7 @@ html[data-theme="light"] .site-header {
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
@@ -254,10 +259,21 @@ html[data-theme="light"] .site-header {
 .section-head h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-size: clamp(1.28rem, 1.95vw, 1.56rem);
   font-weight: 500;
   letter-spacing: -0.025em;
   color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sec-idx {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
 }
 
 .section-note {
@@ -289,31 +305,37 @@ html[data-theme="light"] .site-header {
 }
 
 /* ==========================================================================
-   ACT I : CALM MINIMALIST HERO (NO KPI BOXES, NO CHUNKY SAAS CHROME)
+   HERO + LIVE MOVING THREE.JS OPENCASCADE LEAD STAGE
    ========================================================================== */
 .hero {
-  padding: 68px 0 16px;
+  padding: 58px 0 12px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  gap: 46px;
   align-items: center;
 }
 
 .hero-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   color: var(--ink-3);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   margin: 0 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-clock-sep {
+  margin: 0 6px;
+  opacity: 0.5;
 }
 
 .hero-title {
   margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.6vw, 3.6rem);
+  font-size: clamp(2.5rem, 4.5vw, 3.55rem);
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1.02;
@@ -323,7 +345,7 @@ html[data-theme="light"] .site-header {
 .hero-sub {
   margin: 0 0 18px;
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 400;
   color: var(--accent);
   letter-spacing: -0.01em;
@@ -332,8 +354,8 @@ html[data-theme="light"] .site-header {
 .hero-bio {
   margin: 0 0 28px;
   color: var(--ink-2);
-  max-width: 48ch;
-  font-size: 0.98rem;
+  max-width: 47ch;
+  font-size: 0.97rem;
 }
 
 .hero-links {
@@ -342,7 +364,7 @@ html[data-theme="light"] .site-header {
   flex-wrap: wrap;
   gap: 20px;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.81rem;
 }
 
 .hero-links a {
@@ -365,7 +387,7 @@ html[data-theme="light"] .site-header {
   color: var(--accent-warm);
 }
 
-/* Right Visual Triad: 1. ForgeCAD (Lead) · 2. Interactive Blume · 3. Parto Medical */
+/* Right Visual Triad: 1. Live Moving Three.js ForgeCAD · 2. Interactive Blume · 3. Parto Medical */
 .hero-triad {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -388,16 +410,127 @@ html[data-theme="light"] .site-header {
 
 .triad-item:hover {
   border-color: var(--line-strong);
+}
+
+.triad-item.is-sub:hover {
   transform: translateY(-2px);
 }
 
 .triad-item.is-lead {
   grid-column: span 2;
-  aspect-ratio: 16 / 9.2;
+  aspect-ratio: 16 / 9.8;
+}
+
+.triad-item.is-3d-stage {
+  cursor: grab;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(82, 209, 196, 0.075), transparent 64%),
+    var(--bg-stage);
+}
+
+.triad-item.is-3d-stage:active {
+  cursor: grabbing;
+}
+
+.triad-item.is-3d-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Subtle optical corner ticks inside Hero 3D stage */
+.stage-tick {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink-3);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 3;
+}
+.stage-tick.tl { top: 8px; left: 10px; }
+.stage-tick.tr { top: 8px; right: 10px; }
+
+.hero-cad-top {
+  position: absolute;
+  top: 10px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink-2);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-cad-hint {
+  color: var(--ink-3);
+}
+
+.hero-cad-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.hero-part-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.hero-pill {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(10, 12, 17, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+html[data-theme="light"] .hero-pill {
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.hero-pill:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.hero-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.hero-pill.is-wire.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #07090d;
 }
 
 .triad-item.is-sub {
-  aspect-ratio: 16 / 10.6;
+  aspect-ratio: 16 / 10.5;
 }
 
 .triad-item img {
@@ -407,12 +540,8 @@ html[data-theme="light"] .site-header {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.triad-item.is-lead img {
-  object-position: center top;
-}
-
-.triad-item:hover img {
-  transform: scale(1.025);
+.triad-item.is-sub:hover img {
+  transform: scale(1.028);
 }
 
 .triad-fade {
@@ -437,21 +566,118 @@ html[data-theme="light"] .site-header {
   pointer-events: none;
 }
 
-.triad-meta {
+.triad-meta { color: var(--accent); }
+.triad-meta.is-play { color: var(--accent-warm); }
+
+/* ==========================================================================
+   (01) BACKGROUND & STACK : BALANCED SWISS SCHEDULE (AHEAD OF WORK)
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.26fr 0.74fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.cv-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-row:first-child {
+  padding-top: 0;
+}
+
+.cv-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cv-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.cv-loc {
+  display: block;
+  font-size: 0.67rem;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.cv-body h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 0.97rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cv-org {
+  margin: 0 0 5px;
+  font-size: 0.84rem;
   color: var(--accent);
 }
 
-.triad-meta.is-play {
-  color: var(--accent-warm);
+.cv-body p:last-child {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-2);
+}
+
+.stack-col {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stack-block {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stack-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.stack-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.stack-text {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  line-height: 1.56;
 }
 
 /* ==========================================================================
-   ACT II : SELECTED WORK (CLEAN 2×2 EDITORIAL GRID, ZERO BLOAT)
+   (02) SELECTED WORK : STAGGERED ARCHITECTURAL MONOGRAPH RHYTHM
    ========================================================================== */
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 26px;
+  gap: 36px 28px;
+  align-items: start;
+}
+
+@media (min-width: 681px) {
+  .work-grid > .work-card:nth-child(even) {
+    margin-top: 38px;
+  }
 }
 
 .work-card {
@@ -486,27 +712,24 @@ html[data-theme="light"] .site-header {
   transform: scale(1.025);
 }
 
-.work-media.is-cad {
-  padding: 18px;
+/* Alpha-transparent CAD render floats seamlessly on Dark and Light without an inner box seam */
+.work-media.is-alpha-cad {
+  padding: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(232, 122, 66, 0.065), transparent 64%),
+    var(--bg-stage);
 }
 
-.work-media.is-cad img {
+.work-media.is-alpha-cad img {
   object-fit: contain;
-  filter: invert(0.93) hue-rotate(180deg) contrast(1.08);
 }
 
-html[data-theme="light"] .work-media.is-cad img {
-  filter: none;
-  mix-blend-mode: multiply;
-}
-
-/* Minimal typographic visual plate for private diffusion research */
 .work-media.is-plate {
   cursor: default;
-  padding: 26px;
+  padding: 24px 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -534,8 +757,11 @@ html[data-theme="light"] .work-media.is-cad img {
 
 .plate-foot {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .work-head {
@@ -549,10 +775,18 @@ html[data-theme="light"] .work-media.is-cad img {
 .work-head h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.16rem;
+  font-size: 1.14rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--ink);
+}
+
+.work-idx {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--ink-3);
+  margin-right: 6px;
 }
 
 .work-year {
@@ -593,7 +827,217 @@ html[data-theme="light"] .work-media.is-cad img {
 }
 
 /* ==========================================================================
-   ACT III : UNIFIED INDUSTRIAL SECTION (CAD LAB + MINIMAL ARCHIVE)
+   (03) REAL-TIME GRAPHICS & SOLVERS
+   ========================================================================== */
+.realtime-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 26px;
+}
+
+.rt-card {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.rt-poster {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #000000;
+  overflow: hidden;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.rt-card:hover .rt-poster {
+  border-color: var(--line-strong);
+}
+
+.rt-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rt-card:hover .rt-poster img {
+  transform: scale(1.03);
+}
+
+.rt-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(10, 12, 17, 0.72);
+  border: 1px solid rgba(236, 233, 225, 0.28);
+  backdrop-filter: blur(8px);
+  color: #ece9e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rt-card:hover .rt-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--accent-warm);
+  border-color: var(--accent-warm);
+  color: #ffffff;
+}
+
+.rt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.rt-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.rt-time {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-3);
+}
+
+.rt-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   (04) INDUSTRIAL DESIGN ARCHIVE : UNCROPPED PANORAMA + 2-COL SCHEDULE
+   ========================================================================== */
+.archive-banner {
+  position: relative;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: #141518;
+  aspect-ratio: 1600 / 402;
+  margin-bottom: 22px;
+  cursor: zoom-in;
+  transition: border-color 0.2s ease;
+}
+
+.archive-banner:hover {
+  border-color: var(--line-strong);
+}
+
+.archive-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.archive-banner:hover img {
+  transform: scale(1.018);
+}
+
+.archive-banner-cap {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #ece9e1;
+  background: rgba(10, 12, 17, 0.72);
+  border: 1px solid rgba(236, 233, 225, 0.16);
+  backdrop-filter: blur(8px);
+  padding: 3px 9px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.archive-intro {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+
+.index-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+}
+
+.index-col {
+  border-top: 1px solid var(--line);
+}
+
+.index-row {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 12px 4px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr auto;
+  gap: 10px;
+  align-items: baseline;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background-color 0.15s ease, padding-left 0.18s ease;
+}
+
+.index-row:hover {
+  background: var(--bg-subtle);
+  padding-left: 9px;
+}
+
+.ir-title {
+  font-family: var(--font-display);
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ir-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ir-year {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-2);
+}
+
+.index-row:hover .ir-year {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   FULL-SIZE CAD LAB & CASE STUDY SUBPAGES
    ========================================================================== */
 .cad-lab {
   display: grid;
@@ -603,7 +1047,6 @@ html[data-theme="light"] .work-media.is-cad img {
   background: var(--bg-elev);
   backdrop-filter: blur(12px);
   overflow: hidden;
-  margin-bottom: 40px;
 }
 
 .cad-stage {
@@ -718,284 +1161,6 @@ html[data-theme="light"] .cad-readout {
   color: var(--bg);
 }
 
-/* Minimalist Earlier Industrial Design Archive (p5aholic / teenage.engineering restraint) */
-.archive-split {
-  display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 32px;
-  align-items: start;
-}
-
-.archive-feature {
-  position: relative;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  background: var(--bg-stage);
-  aspect-ratio: 16 / 10.5;
-  cursor: zoom-in;
-}
-
-.archive-feature img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.archive-feature:hover img {
-  transform: scale(1.025);
-}
-
-.archive-list-wrap h3 {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 500;
-}
-
-.archive-intro {
-  margin: 0 0 18px;
-  font-size: 0.9rem;
-  color: var(--ink-2);
-}
-
-.index-list {
-  border-top: 1px solid var(--line);
-}
-
-.index-row {
-  width: 100%;
-  appearance: none;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: transparent;
-  padding: 12px 4px;
-  display: grid;
-  grid-template-columns: 1.25fr 1fr auto;
-  gap: 12px;
-  align-items: baseline;
-  text-align: left;
-  cursor: pointer;
-  color: var(--ink);
-  transition: background-color 0.15s ease, padding-left 0.18s ease;
-}
-
-.index-row:hover {
-  background: var(--bg-subtle);
-  padding-left: 10px;
-}
-
-.ir-title {
-  font-family: var(--font-display);
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.ir-sub {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-3);
-}
-
-.ir-year {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-2);
-}
-
-.index-row:hover .ir-year {
-  color: var(--accent);
-}
-
-/* ==========================================================================
-   ACT IV : REAL-TIME GRAPHICS & COMPUTATIONAL STUDIES
-   ========================================================================== */
-.realtime-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 24px;
-}
-
-.rt-card {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.rt-poster {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: #000000;
-  overflow: hidden;
-  margin-bottom: 12px;
-  transition: border-color 0.2s ease;
-}
-
-.rt-card:hover .rt-poster {
-  border-color: var(--line-strong);
-}
-
-.rt-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-}
-
-.rt-card:hover .rt-poster img {
-  transform: scale(1.03);
-}
-
-.rt-play {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(10, 12, 17, 0.72);
-  border: 1px solid rgba(236, 233, 225, 0.28);
-  backdrop-filter: blur(8px);
-  color: #ece9e1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.rt-card:hover .rt-play {
-  transform: translate(-50%, -50%) scale(1.08);
-  background: var(--accent-warm);
-  border-color: var(--accent-warm);
-  color: #ffffff;
-}
-
-.rt-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 4px;
-}
-
-.rt-head h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.04rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.rt-time {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--ink-3);
-}
-
-.rt-desc {
-  margin: 0;
-  font-size: 0.87rem;
-  color: var(--ink-2);
-}
-
-/* ==========================================================================
-   ACT V : ABOUT, EXPERIENCE & STACK (CLEAN SWISS LEDGER, NO BOX CLUTTER)
-   ========================================================================== */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 48px;
-  align-items: start;
-}
-
-.cv-row {
-  display: grid;
-  grid-template-columns: 145px minmax(0, 1fr);
-  gap: 18px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.cv-row:first-child {
-  padding-top: 0;
-}
-
-.cv-row:last-child {
-  border-bottom: none;
-}
-
-.cv-date {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.cv-body h3 {
-  margin: 0 0 2px;
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.cv-org {
-  margin: 0 0 6px;
-  font-size: 0.85rem;
-  color: var(--accent);
-}
-
-.cv-body p:last-child {
-  margin: 0;
-  font-size: 0.87rem;
-  color: var(--ink-2);
-}
-
-.stack-col {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.stack-block {
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.stack-block:last-child {
-  border-bottom: none;
-}
-
-.stack-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--ink-3);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 5px;
-}
-
-.stack-text {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--ink-2);
-}
-
-/* ==========================================================================
-   CASE STUDY SUBPAGES (SHARED CLEAN SYSTEM)
-   ========================================================================== */
 .case-hero {
   padding: 52px 0 34px;
   border-bottom: 1px solid var(--line);
@@ -1129,6 +1294,20 @@ html[data-theme="light"] .case-plate.is-cad img {
   color: var(--ink-3);
 }
 
+.diag-wide-plate {
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0c1220;
+  cursor: zoom-in;
+}
+
+.diag-wide-plate img {
+  width: 100%;
+  height: auto;
+}
+
 .corpus-mosaic {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1156,9 +1335,7 @@ html[data-theme="light"] .case-plate.is-cad img {
   color: var(--ink-3);
 }
 
-.table-scroll {
-  overflow-x: auto;
-}
+.table-scroll { overflow-x: auto; }
 
 .spec-table {
   width: 100%;
@@ -1302,11 +1479,15 @@ html[data-theme="light"] .case-plate.is-cad img {
 @media (max-width: 960px) {
   .hero-grid,
   .cad-lab,
-  .archive-split,
   .about-grid,
+  .index-grid-2col,
   .case-split,
   .plate-row-3 {
     grid-template-columns: 1fr;
+  }
+
+  .index-grid-2col .index-col:last-child {
+    border-top: none;
   }
 
   .cad-stage {
@@ -1317,6 +1498,10 @@ html[data-theme="light"] .case-plate.is-cad img {
 
   .case-meta-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .archive-banner {
+    aspect-ratio: 16 / 5.5;
   }
 }
 
@@ -1330,17 +1515,27 @@ html[data-theme="light"] .case-plate.is-cad img {
     grid-template-columns: 1fr;
   }
 
+  .hero-part-pills {
+    flex-wrap: wrap;
+  }
+
+  .triad-item.is-lead.is-3d-stage {
+    min-height: 236px;
+  }
+
   .index-row {
     grid-template-columns: 1fr auto;
   }
 
-  .ir-sub {
-    display: none;
-  }
+  .ir-sub { display: none; }
 
   .cv-row {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  .plate-foot {
+    white-space: normal;
   }
 }
 
