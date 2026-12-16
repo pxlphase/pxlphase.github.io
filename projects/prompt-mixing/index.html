@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,37 +11,78 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202704">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202707">
 </head>
 <body>
   <canvas id="ambientField" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-lockup" href="/">
-        <span class="logo-slot" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.35"/>
-            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
-            <circle cx="15.8" cy="6.4" r="2.7" fill="#E87A42"/>
-          </svg>
-        </span>
-        <span>Amin Rasti Pour</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/#about">About</a>
-        <a href="/#work">Work<sup>4</sup></a>
-        <a href="/#realtime">Real-Time<sup>4</sup></a>
-        <a href="/#industrial">Industrial<sup>6</sup></a>
-        <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme"><span class="dot" aria-hidden="true"></span>Dark</button>
+  <svg class="optical-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="965" cy="430" r="245" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 8"/>
+    <circle cx="965" cy="430" r="395" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 11"/>
+  </svg>
+
+  <div class="viewport-aperture" aria-hidden="true">
+    <span class="ap-fid tl"></span>
+    <span class="ap-fid tr"></span>
+    <span class="ap-fid bl"></span>
+    <span class="ap-fid br"></span>
+  </div>
+
+  <aside class="spine-left" aria-label="Spatial navigation and theme">
+    <a class="brand-lockup spine-brand" href="/">
+      <span class="logo-slot" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="20" height="20" rx="4" stroke="#DF9A90" stroke-width="1.4"/>
+          <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="#DF9A90" stroke-opacity="0.55" stroke-width="1"/>
+          <circle cx="15.8" cy="6.4" r="2.7" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Amin Rasti Pour</span>
+        <span class="brand-role">Computational Systems</span>
+      </span>
+    </a>
+
+    <div class="spine-mid">
+      <div class="scroll-ruler" aria-hidden="true">
+        <span class="ruler-thumb" id="rulerThumb"></span>
+        <span class="ruler-readout" id="rulerReadout">Z 000</span>
+      </div>
+
+      <nav class="spine-nav" aria-label="Primary">
+        <a href="/"><span class="nav-num">←</span><span>Overview</span></a>
+        <a href="/#about"><span class="nav-num">01</span><span>Profile</span></a>
+        <a href="/#work" class="is-active"><span class="nav-num">02</span><span>Systems<sup>4</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="/#realtime"><span class="nav-num">03</span><span>Shaders<sup>4</sup></span></a>
+        <a href="/#industrial"><span class="nav-num">04</span><span>Hardware<sup>6</sup></span></a>
+        <a href="/cv/Amin_Rasti_Pour_CV.pdf"><span class="nav-num">↗</span><span>CV (PDF)</span></a>
       </nav>
     </div>
-  </header>
 
-  <main class="studio-main">
+    <div class="spine-modes">
+      <div class="v-switch-rail" role="group" aria-label="Color theme">
+        <button type="button" class="v-switch is-active" data-theme-set="light"><span class="sq" aria-hidden="true"></span>Light</button>
+        <button type="button" class="v-switch" data-theme-set="dark"><span class="sq" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="telemetry-corner" aria-label="Nuremberg telemetry">
+    <span class="tele-pip" aria-hidden="true"></span>
+    <span>NUREMBERG · 49.45°N 11.08°E</span>
+    <span class="tele-sep" aria-hidden="true">/</span>
+    <span id="nurembergClock">CET</span>
+    <span class="tele-sep" aria-hidden="true">/</span>
+    <span class="tele-spec">SYSTEM 02 // PROMPT MIXING</span>
+  </div>
+
+  <div class="cursor-reticle" id="cursorReticle" aria-hidden="true">
+    <span class="cursor-reticle-tag" id="cursorReticleTag"></span>
+  </div>
+
+  <main class="spatial-canvas">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Work</a> / Prompt Mixing</div>
+      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Systems</a> / 02 Prompt Mixing</div>
       <h1>Prompt Mixing in Diffusion Models</h1>
       <p class="case-lede">
         Active research at TH Nürnberg with Prof. Moritz Schwind (private research repository) measuring how strong and weak prompts compete and shift semantic transition boundaries in <code>FLUX</code> and <code>Stable Diffusion 3.5</code>.
@@ -54,6 +95,26 @@
         <div><span class="cm-k">Compute</span><span class="cm-v">Multi-GPU CUDA</span></div>
       </div>
     </header>
+
+    <section class="case-section" aria-label="Interactive phase boundary monitor">
+      <div class="coord-stage" style="margin-bottom:0;">
+        <div class="coord-num">
+          <span>λ*</span>
+          <span class="coord-ref">ASYMMETRIC CONDITIONING TRANSITION · SCRUB HORIZONTALLY</span>
+        </div>
+        <div class="lambda-plate" data-cursor="SCRUB λ">
+          <div class="lambda-top">
+            <span class="lambda-kappa">κ = 0.88</span>
+            <span class="lambda-readout" id="lambdaReadout">λ = 0.64 · Strong 0.49 / Weak 0.50</span>
+          </div>
+          <canvas id="lambdaPhaseCanvas" width="760" height="150" aria-label="Interactive strong versus weak prompt conditioning phase transition curve"></canvas>
+          <div class="lambda-foot">
+            <span>Terracotta curve: Strong prior layout retention · Cerulean curve: Weak prompt emergence</span>
+            <span>Seeded CUDA z_T parity</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="case-section">
       <div class="case-split">
@@ -102,11 +163,11 @@
     </section>
 
     <footer class="site-footer">
-      <a href="/projects/seeing-machines/">← Seeing Machines</a>
-      <a href="/projects/mcbw-hci/">MCBW 2026 →</a>
+      <a href="/projects/prompt-to-cad/">← 01 Prompt-to-CAD</a>
+      <a href="/projects/seeing-machines/">03 Seeing Machines →</a>
     </footer>
   </main>
 
-  <script type="module" src="/assets/js/atelier-studio.js?v=202703"></script>
+  <script type="module" src="/assets/js/atelier-studio.js?v=202707"></script>
 </body>
 </html>

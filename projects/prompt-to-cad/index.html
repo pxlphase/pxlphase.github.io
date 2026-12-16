@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,40 +11,81 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202704">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202707">
 </head>
 <body>
   <canvas id="ambientField" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-lockup" href="/">
-        <span class="logo-slot" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.35"/>
-            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
-            <circle cx="15.8" cy="6.4" r="2.7" fill="#E87A42"/>
-          </svg>
-        </span>
-        <span>Amin Rasti Pour</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/#about">About</a>
-        <a href="/#work">Work<sup>4</sup></a>
-        <a href="/#realtime">Real-Time<sup>4</sup></a>
-        <a href="/#industrial">Industrial<sup>6</sup></a>
-        <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme"><span class="dot" aria-hidden="true"></span>Dark</button>
+  <svg class="optical-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="965" cy="430" r="245" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 8"/>
+    <circle cx="965" cy="430" r="395" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 11"/>
+  </svg>
+
+  <div class="viewport-aperture" aria-hidden="true">
+    <span class="ap-fid tl"></span>
+    <span class="ap-fid tr"></span>
+    <span class="ap-fid bl"></span>
+    <span class="ap-fid br"></span>
+  </div>
+
+  <aside class="spine-left" aria-label="Spatial navigation and theme">
+    <a class="brand-lockup spine-brand" href="/">
+      <span class="logo-slot" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="20" height="20" rx="4" stroke="#DF9A90" stroke-width="1.4"/>
+          <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="#DF9A90" stroke-opacity="0.55" stroke-width="1"/>
+          <circle cx="15.8" cy="6.4" r="2.7" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Amin Rasti Pour</span>
+        <span class="brand-role">Computational Systems</span>
+      </span>
+    </a>
+
+    <div class="spine-mid">
+      <div class="scroll-ruler" aria-hidden="true">
+        <span class="ruler-thumb" id="rulerThumb"></span>
+        <span class="ruler-readout" id="rulerReadout">Z 000</span>
+      </div>
+
+      <nav class="spine-nav" aria-label="Primary">
+        <a href="/"><span class="nav-num">←</span><span>Overview</span></a>
+        <a href="/#about"><span class="nav-num">01</span><span>Profile</span></a>
+        <a href="/#work" class="is-active"><span class="nav-num">02</span><span>Systems<sup>4</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="/#realtime"><span class="nav-num">03</span><span>Shaders<sup>4</sup></span></a>
+        <a href="/#industrial"><span class="nav-num">04</span><span>Hardware<sup>6</sup></span></a>
+        <a href="/cv/Amin_Rasti_Pour_CV.pdf"><span class="nav-num">↗</span><span>CV (PDF)</span></a>
       </nav>
     </div>
-  </header>
 
-  <main class="studio-main">
+    <div class="spine-modes">
+      <div class="v-switch-rail" role="group" aria-label="Color theme">
+        <button type="button" class="v-switch is-active" data-theme-set="light"><span class="sq" aria-hidden="true"></span>Light</button>
+        <button type="button" class="v-switch" data-theme-set="dark"><span class="sq" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="telemetry-corner" aria-label="Nuremberg telemetry">
+    <span class="tele-pip" aria-hidden="true"></span>
+    <span>NUREMBERG · 49.45°N 11.08°E</span>
+    <span class="tele-sep" aria-hidden="true">/</span>
+    <span id="nurembergClock">CET</span>
+    <span class="tele-sep" aria-hidden="true">/</span>
+    <span class="tele-spec">SYSTEM 01 // FORGECAD</span>
+  </div>
+
+  <div class="cursor-reticle" id="cursorReticle" aria-hidden="true">
+    <span class="cursor-reticle-tag" id="cursorReticleTag"></span>
+  </div>
+
+  <main class="spatial-canvas">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Work</a> / Prompt-to-CAD</div>
+      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Systems</a> / 01 Prompt-to-CAD</div>
       <h1>Prompt-to-CAD Agent: Sphere Forge #1</h1>
       <p class="case-lede">
-        Autonomous local-LLM CAD agent built at Sphere Energy's 44-hour Munich hackathon (Nov 2026), turning text briefs and 8-view orthographic images into single-solid <code>.STEP</code> models using <code>Qwen2.5-Coder</code>, <code>Qwen2-VL</code>, <code>OpenCV</code> metrology, <code>CadQuery</code>/<code>OpenCascade</code> verification, and 24-rotation rigid <code>SE(3)</code> ICP.
+        Autonomous local-LLM CAD agent built at Sphere Energy's Munich hackathon (Nov 2026, featuring NVIDIA and BMW Group keynotes), turning text briefs and 8-view orthographic images into single-solid <code>.STEP</code> models using <code>Qwen2.5-Coder</code>, <code>Qwen2-VL</code>, <code>OpenCV</code> metrology, <code>CadQuery</code>/<code>OpenCascade</code> verification, and 24-rotation rigid <code>SE(3)</code> ICP.
       </p>
 
       <div class="hero-links">
@@ -61,22 +102,22 @@
     </header>
 
     <section class="case-section" aria-label="Interactive CAD Lab">
-      <div class="cad-lab" style="margin-bottom:0;">
-        <div class="cad-stage" id="cadThreeStage">
+      <div class="cad-lab">
+        <div class="cad-stage" id="cadThreeStage" data-cursor="ORBIT 3D">
           <span class="cad-hint">Drag to orbit · Scroll to zoom</span>
           <div class="cad-readout" id="cadStageCaption">Loading OpenCascade solids...</div>
         </div>
         <div class="cad-panel">
           <div>
-            <h3>Compiled B-Rep Solids</h3>
+            <h3>Impasto B-Rep Solids</h3>
             <p>Manifold OpenCascade <code>.STEP</code> parts exported directly from the ForgeCAD pipeline.</p>
           </div>
           <div class="ctrl-group"><span class="ctrl-label">Part</span><div class="ctrl-row" id="cadPartBank"></div></div>
           <div class="ctrl-group">
             <span class="ctrl-label">Shading</span>
             <div class="ctrl-row">
-              <button type="button" class="detent is-active" data-cad-shade="anodized">Anodized</button>
-              <button type="button" class="detent" data-cad-shade="clay">Clay</button>
+              <button type="button" class="detent is-active" data-cad-shade="anodized">Impasto</button>
+              <button type="button" class="detent" data-cad-shade="clay">Cutaway</button>
               <button type="button" class="detent" data-cad-shade="wire">Wireframe</button>
             </div>
           </div>
@@ -98,20 +139,21 @@
         class="diag-wide-plate"
         data-lightbox="/assets/media/forgecad_hero_diagnostic.png"
         data-caption="ForgeCAD orthographic and isometric OpenCascade B-Rep diagnostic sheet"
+        data-cursor="INSPECT"
       >
         <img src="/assets/media/forgecad_hero_diagnostic.png" alt="ForgeCAD orthographic and isometric OpenCascade B-Rep diagnostic sheet" loading="lazy">
       </figure>
 
       <div class="plate-row-3">
-        <figure class="case-plate is-cad" data-lightbox="/assets/media/sf_xray_crankshaft.png" data-caption="Part 04: Three-Throw Crankshaft in V6 assembly context (0.913)" data-cad-invert>
+        <figure class="case-plate is-cad" data-lightbox="/assets/media/sf_xray_crankshaft.png" data-caption="Part 04: Three-Throw Crankshaft in V6 assembly context (0.913)" data-cad-invert data-cursor="INSPECT">
           <img src="/assets/media/sf_xray_crankshaft.png" alt="X-ray V6 crankshaft assembly" loading="lazy">
           <figcaption>Part 04 · Crankshaft (0.913)</figcaption>
         </figure>
-        <figure class="case-plate" data-lightbox="/assets/media/sf_part_pump_alpha.png" data-caption="Part 08: Hydraulic Pump Body, 152 faces (0.937)">
+        <figure class="case-plate" data-lightbox="/assets/media/sf_part_pump_alpha.png" data-caption="Part 08: Hydraulic Pump Body, 152 faces (0.937)" data-cursor="INSPECT">
           <img src="/assets/media/sf_part_pump_alpha.png" alt="Hydraulic pump CAD solid" loading="lazy">
           <figcaption>Part 08 · Hydraulic Pump (0.937)</figcaption>
         </figure>
-        <figure class="case-plate is-cad" data-lightbox="/assets/media/sf_part_v6block.png" data-caption="Part 09: V6 Engine Block, 180 faces (0.844)" data-cad-invert>
+        <figure class="case-plate is-cad" data-lightbox="/assets/media/sf_part_v6block.png" data-caption="Part 09: V6 Engine Block, 180 faces (0.844)" data-cad-invert data-cursor="INSPECT">
           <img src="/assets/media/sf_part_v6block.png" alt="V6 engine block CAD solid" loading="lazy">
           <figcaption>Part 09 · V6 Engine Block (0.844)</figcaption>
         </figure>
@@ -172,8 +214,8 @@
     </section>
 
     <footer class="site-footer">
-      <a href="/">← Home</a>
-      <a href="/projects/seeing-machines/">Seeing Machines →</a>
+      <a href="/">← Overview</a>
+      <a href="/projects/prompt-mixing/">02 Prompt Mixing →</a>
     </footer>
   </main>
 
@@ -187,6 +229,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/js/atelier-studio.js?v=202703"></script>
+  <script type="module" src="/assets/js/atelier-studio.js?v=202707"></script>
 </body>
 </html>

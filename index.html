@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202704">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202707">
 
   <script type="application/ld+json">
   {
@@ -49,42 +49,102 @@
   </script>
 </head>
 <body>
-  <canvas id="ambientField" aria-hidden="true"></canvas>
+  <!-- FULL-VIEWPORT UNBOXED CUSTOM GLSL STIPPLE + 18K-PARTICLE B-REP STAGE -->
+  <div id="spatialStage" aria-hidden="true"></div>
 
-  <!-- MINIMAL NAVIGATION MATCHING EXACT SCROLL SEQUENCE -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-lockup" href="/">
-        <!-- Modular Custom Logo Slot: replace with your personal mark when ready -->
-        <span class="logo-slot" id="customLogoSlot" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.35"/>
-            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
-            <circle cx="15.8" cy="6.4" r="2.7" fill="#E87A42"/>
-          </svg>
-        </span>
-        <span>Amin Rasti Pour</span>
-      </a>
+  <!-- OPTICAL VIEWFINDER CONSTRUCTION GEOMETRY -->
+  <svg class="optical-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="965" cy="430" r="245" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 8"/>
+    <circle cx="965" cy="430" r="395" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 11"/>
+    <line x1="965" y1="0" x2="965" y2="900" stroke="currentColor" stroke-width="1" stroke-dasharray="2 12"/>
+    <line x1="0" y1="430" x2="1440" y2="430" stroke="currentColor" stroke-width="1" stroke-dasharray="2 12"/>
+  </svg>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#work">Work<sup>4</sup></a>
-        <a href="#realtime">Real-Time<sup>4</sup></a>
-        <a href="#industrial">Industrial<sup>6</sup></a>
-        <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-          <span class="dot" aria-hidden="true"></span>Dark
-        </button>
+  <!-- PERIPHERAL INSET ARCHITECTURAL APERTURE FRAME -->
+  <div class="viewport-aperture" aria-hidden="true">
+    <span class="ap-fid tl"></span>
+    <span class="ap-fid tr"></span>
+    <span class="ap-fid bl"></span>
+    <span class="ap-fid br"></span>
+  </div>
+
+  <!-- FIXED LEFT VERTICAL SPINE (BRAND + CHAPTER RAIL + VERNIER RULER + MODE SWITCHES) -->
+  <aside class="spine-left" aria-label="Spatial navigation and viewport controls">
+    <a class="brand-lockup spine-brand" href="/">
+      <!-- Modular Custom Logo Slot: replace with your personal mark when ready -->
+      <span class="logo-slot" id="customLogoSlot" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="20" height="20" rx="4" stroke="#DF9A90" stroke-width="1.4"/>
+          <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="#DF9A90" stroke-opacity="0.55" stroke-width="1"/>
+          <circle cx="15.8" cy="6.4" r="2.7" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Amin Rasti Pour</span>
+        <span class="brand-role">Computational Systems</span>
+      </span>
+    </a>
+
+    <div class="spine-mid">
+      <div class="scroll-ruler" aria-hidden="true">
+        <span class="ruler-thumb" id="rulerThumb"></span>
+        <span class="ruler-readout" id="rulerReadout">Z 000</span>
+      </div>
+
+      <nav class="spine-nav" aria-label="Primary">
+        <a href="#intro" class="is-active"><span class="nav-num">00</span><span>Intro</span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#about"><span class="nav-num">01</span><span>Profile</span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#work"><span class="nav-num">02</span><span>Systems<sup>4</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#realtime"><span class="nav-num">03</span><span>Shaders<sup>4</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#industrial"><span class="nav-num">04</span><span>Hardware<sup>6</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="/cv/Amin_Rasti_Pour_CV.pdf"><span class="nav-num">↗</span><span>CV (PDF)</span></a>
       </nav>
     </div>
-  </header>
 
-  <main class="studio-main">
-    <!-- HERO : LIVE CET CLOCK + INTERACTIVE 3D OPENCASCADE B-REP LEAD STAGE -->
-    <section class="hero" aria-labelledby="hero-name">
-      <div class="hero-grid">
-        <div>
-          <p class="hero-eyebrow">Nuremberg, DE<span class="hero-clock-sep" aria-hidden="true">·</span><span id="nurembergClock">CET</span></p>
+    <div class="spine-modes">
+      <div class="v-switch-rail" role="group" aria-label="Color theme">
+        <button type="button" class="v-switch is-active" data-theme-set="light"><span class="sq" aria-hidden="true"></span>Light</button>
+        <button type="button" class="v-switch" data-theme-set="dark"><span class="sq" aria-hidden="true"></span>Dark</button>
+      </div>
+      <div class="v-switch-rail" role="group" aria-label="3D B-Rep render mode">
+        <button type="button" class="v-switch is-accent is-active" data-render-mode="solid"><span class="sq" aria-hidden="true"></span>Solid</button>
+        <button type="button" class="v-switch is-accent" data-render-mode="wire"><span class="sq" aria-hidden="true"></span>Wire</button>
+        <button type="button" class="v-switch is-accent" data-render-mode="cloud"><span class="sq" aria-hidden="true"></span>Cloud</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOP-RIGHT LIVE OPTICAL TELEMETRY -->
+  <div class="telemetry-corner" aria-label="Nuremberg telemetry">
+    <span class="tele-pip" aria-hidden="true"></span>
+    <span>NUREMBERG · 49.45°N 11.08°E</span>
+    <span class="tele-sep" aria-hidden="true">/</span>
+    <span id="nurembergClock">CET</span>
+    <span class="tele-sep" aria-hidden="true">/</span>
+    <span class="tele-spec" id="activeSpecimenReadout">B-REP // SPUR GEAR</span>
+  </div>
+
+  <!-- MAGNETIC SPRING CURSOR RETICLE & FLOATING INDUSTRIAL PREVIEW PORTAL -->
+  <div class="cursor-reticle" id="cursorReticle" aria-hidden="true">
+    <span class="cursor-reticle-tag" id="cursorReticleTag"></span>
+  </div>
+
+  <div class="floating-preview-portal" id="industrialPreviewPortal" aria-hidden="true">
+    <div class="fp-img-wrap">
+      <img id="fpImg" src="" alt="">
+    </div>
+    <div class="fp-meta">
+      <span id="fpCode">PLATE 001</span>
+      <span id="fpYear">2024</span>
+    </div>
+  </div>
+
+  <main class="spatial-canvas">
+    <!-- CHAPTER 00 : UNBOXED SCULPTURAL HERO + 18K-PARTICLE MORPH DOCK -->
+    <section class="hero-spatial" id="intro" aria-labelledby="hero-name">
+      <div class="hero-stage-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">00 / Generative Geometry, Vision &amp; Applied AI</p>
           <h1 class="hero-title" id="hero-name">Amin Rasti Pour</h1>
           <p class="hero-sub">Computational &amp; Generative Systems Designer</p>
           <p class="hero-bio">
@@ -92,7 +152,7 @@
           </p>
 
           <div class="hero-links">
-            <a class="is-primary" href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
+            <a class="is-primary" href="/cv/Amin_Rasti_Pour_CV.pdf" data-cursor="OPEN PDF">CV (PDF)</a>
             <a href="https://github.com/pxlphase" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/amin-rasti-pour" rel="noopener">LinkedIn</a>
             <a href="https://www.behance.net/aminrastipour" rel="noopener">Behance ↗</a>
@@ -100,59 +160,71 @@
           </div>
         </div>
 
-        <!-- CURATED 3-FRAME TRIAD: 1. LIVE 3D FORGECAD · 2. INTERACTIVE BLUME · 3. PARTO MEDICAL -->
-        <div class="hero-triad" aria-label="Selected highlights">
-          <div class="triad-item is-lead is-3d-stage" id="cadThreeStage" role="region" aria-label="Interactive OpenCascade B-Rep 3D CAD viewer">
-            <span class="stage-tick tl" aria-hidden="true">+</span>
-            <span class="stage-tick tr" aria-hidden="true">+</span>
-            <div class="hero-cad-top">
-              <span id="cadStageCaption">ForgeCAD · SPUR GEAR</span>
-              <span class="hero-cad-hint">Drag to orbit</span>
-            </div>
-            <div class="hero-cad-bar">
-              <div class="hero-part-pills" id="cadPartBank" aria-label="Select OpenCascade B-Rep specimen"></div>
-              <button type="button" class="hero-pill is-wire" id="heroWireToggle">Wire</button>
-            </div>
-          </div>
+        <!-- Open spatial drag-to-orbit hit plane over the monumental full-viewport 3D B-Rep sculpture -->
+        <div
+          class="hero-orbit-zone"
+          id="heroOrbitZone"
+          data-cursor="ORBIT 3D"
+          role="region"
+          aria-label="Drag to orbit full-viewport OpenCascade B-Rep 3D sculpture"
+        ></div>
+      </div>
 
+      <div class="hero-bottom-strip">
+        <div class="specimen-dock">
+          <div class="specimen-meta-line" id="cadStageCaption">
+            <strong>SPUR GEAR // DIN 6885</strong> · 82 B-Rep faces · 18 teeth · m=2.0 · IoU 0.958
+          </div>
+          <div class="specimen-tabs" id="cadPartBank" aria-label="Morph 18,000-particle OpenCascade B-Rep specimen"></div>
+        </div>
+
+        <div class="hero-portals" aria-label="Featured live studies">
           <button
             type="button"
-            class="triad-item is-sub"
+            class="portal-chip"
             data-vimeo-id="1075169714"
             data-vimeo-hash="2956e8285d"
             data-vimeo-ratio="portrait"
             data-vimeo-title="Interactive Blume (0:28)"
+            data-cursor="PLAY 0:28"
           >
-            <img src="/assets/media/reel_interactive_blume.jpg" alt="Interactive Blume GPU particle torus">
-            <div class="triad-fade" aria-hidden="true"></div>
-            <div class="triad-label">
-              <span>Interactive Blume</span>
-              <span class="triad-meta is-play">▶ 0:28</span>
-            </div>
+            <span class="portal-thumb">
+              <img src="/assets/media/reel_interactive_blume.jpg" alt="Interactive Blume GPU particle torus">
+            </span>
+            <span class="portal-info">
+              <span class="portal-title">Interactive Blume</span>
+              <span class="portal-tag is-warm">▶ 00:28 GPU</span>
+            </span>
           </button>
 
-          <a class="triad-item is-sub" href="#industrial">
-            <img src="/assets/media/id_lamp_studio_dark.jpg" alt="Parto Medical infrared therapy lamp" style="object-position:center 38%;">
-            <div class="triad-fade" aria-hidden="true"></div>
-            <div class="triad-label">
-              <span>Parto Medical</span>
-              <span class="triad-meta">Industrial ↓</span>
-            </div>
+          <a class="portal-chip" href="#industrial" data-cursor="HARDWARE ↓">
+            <span class="portal-thumb">
+              <img src="/assets/media/id_lamp_studio_dark.jpg" alt="Parto Medical infrared therapy lamp" style="object-position:center 38%;">
+            </span>
+            <span class="portal-info">
+              <span class="portal-title">Parto Medical</span>
+              <span class="portal-tag">04 Hardware ↓</span>
+            </span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- (01) BACKGROUND & STACK : PLACED AHEAD OF SELECTED WORK TO MIRROR CV FLOW -->
-    <section class="section reveal" id="about" aria-labelledby="about-heading">
-      <div class="section-head">
-        <h2 id="about-heading"><span class="sec-idx">(01)</span>Background &amp; Stack</h2>
-        <span class="section-note"><a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a></span>
+    <!-- CHAPTER 01 : ARCHITECTURAL SPLIT-LEDGER (BACKGROUND & STACK AHEAD OF WORK) -->
+    <section class="chapter shutter" id="about" aria-labelledby="about-heading">
+      <div class="chapter-head">
+        <h2 id="about-heading"><span class="ch-idx">01 /</span>Background &amp; Stack</h2>
+        <span class="chapter-meta">Hover trajectory rows to cross-index domains · <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF) ↗</a></span>
       </div>
 
-      <div class="about-grid">
-        <div>
-          <div class="cv-row">
+      <div class="ledger-sheet">
+        <div class="ledger-col-left">
+          <div class="ledger-subhead">
+            <span>01.A / Trajectory</span>
+            <span>2018 - 2027</span>
+          </div>
+
+          <div class="cv-row" data-domains="ai,cv3d,des">
             <span class="cv-date">Oct 2025 - Sep 2027<span class="cv-loc">Nuremberg, DE</span></span>
             <div class="cv-body">
               <h3>M.A. Design for Digital Futures (Grade: 1.7)</h3>
@@ -161,7 +233,7 @@
             </div>
           </div>
 
-          <div class="cv-row">
+          <div class="cv-row" data-domains="ai,cv3d,prog,des">
             <span class="cv-date">Feb 2024 - Sep 2025<span class="cv-loc">Part-Time · Tabriz</span></span>
             <div class="cv-body">
               <h3>Computational Design &amp; HCI Developer</h3>
@@ -170,7 +242,7 @@
             </div>
           </div>
 
-          <div class="cv-row">
+          <div class="cv-row" data-domains="cv3d,des">
             <span class="cv-date">Nov 2023 - Oct 2024<span class="cv-loc">Tabriz</span></span>
             <div class="cv-body">
               <h3>Industrial Design &amp; Prototyping Intern</h3>
@@ -179,7 +251,7 @@
             </div>
           </div>
 
-          <div class="cv-row">
+          <div class="cv-row" data-domains="cv3d,des">
             <span class="cv-date">Sep 2019 - Aug 2024<span class="cv-loc">Tabriz</span></span>
             <div class="cv-body">
               <h3>B.S. Industrial Design (15.85 / 20)</h3>
@@ -188,7 +260,7 @@
             </div>
           </div>
 
-          <div class="cv-row">
+          <div class="cv-row" data-domains="prog">
             <span class="cv-date">Apr 2018 - Mar 2023<span class="cv-loc">Part-Time · Iran</span></span>
             <div class="cv-body">
               <h3>IT &amp; Network Systems Technician</h3>
@@ -198,53 +270,85 @@
           </div>
         </div>
 
-        <aside class="stack-col">
-          <div class="stack-block">
-            <span class="stack-label">AI, Agents &amp; Multimodal ML</span>
+        <aside class="ledger-col-right" aria-label="Technical stack matrix">
+          <div class="ledger-subhead">
+            <span>01.B / Discipline Matrix</span>
+            <span>S.01 - S.05</span>
+          </div>
+
+          <div class="stack-cell" data-stack-id="ai">
+            <div class="stack-head">
+              <span class="stack-label">AI, Agents &amp; Multimodal ML</span>
+              <span class="stack-code">S.01</span>
+            </div>
             <p class="stack-text">PyTorch, Transformers, Diffusers, Agentic Workflows, Qwen-VL, Gemma 3, SigLIP 2, OpenCLIP, DINOv2, OWLv2, Multimodal RAG, LoRA, bitsandbytes, Ollama, ComfyUI</p>
           </div>
-          <div class="stack-block">
-            <span class="stack-label">Computer Vision &amp; 3D Systems</span>
+
+          <div class="stack-cell" data-stack-id="cv3d">
+            <div class="stack-head">
+              <span class="stack-label">Computer Vision &amp; 3D Systems</span>
+              <span class="stack-code">S.02</span>
+            </div>
             <p class="stack-text">OpenCV (Tracking, 2D Metrology), CadQuery (OpenCascade / B-Rep / STEP), 3D ICP Registration, 3D Gaussian Splatting, Fusion 360, Rhino 3D, Blender, TouchDesigner</p>
           </div>
-          <div class="stack-block">
-            <span class="stack-label">Programming &amp; MLOps</span>
+
+          <div class="stack-cell" data-stack-id="prog">
+            <div class="stack-head">
+              <span class="stack-label">Programming &amp; MLOps</span>
+              <span class="stack-code">S.03</span>
+            </div>
             <p class="stack-text">Python (NumPy, SciPy, Pydantic, pytest), C/C++ (ESP32 / Arduino), GLSL, Bash, FastAPI, REST APIs, Docker, Git, Linux/CUDA, Gradio</p>
           </div>
-          <div class="stack-block">
-            <span class="stack-label">Design, HCI &amp; Prototyping</span>
+
+          <div class="stack-cell" data-stack-id="des">
+            <div class="stack-head">
+              <span class="stack-label">Design, HCI &amp; Prototyping</span>
+              <span class="stack-code">S.04</span>
+            </div>
             <p class="stack-text">Human-Computer Interaction (HCI), Computational &amp; Generative Design, Design Systems, Parametric Modeling, Physical Prototyping, Design for Manufacturability (DFM)</p>
           </div>
-          <div class="stack-block">
-            <span class="stack-label">Languages</span>
+
+          <div class="stack-cell" data-stack-id="lang">
+            <div class="stack-head">
+              <span class="stack-label">Languages</span>
+              <span class="stack-code">S.05</span>
+            </div>
             <p class="stack-text">English (C1), German (A2.2), Persian (Native), Azerbaijani (Native)</p>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- (02) SELECTED WORK : STAGGERED MONOGRAPH 2×2 -->
-    <section class="section reveal" id="work" aria-labelledby="work-heading">
-      <div class="section-head">
-        <h2 id="work-heading"><span class="sec-idx">(02)</span>Selected Work</h2>
-        <span class="section-note">2026</span>
+    <!-- CHAPTER 02 : EXPOSED COORDINATE-GRID ASYMMETRIC MONOGRAPH (SELECTED WORK) -->
+    <section class="chapter" id="work" aria-labelledby="work-heading">
+      <div class="chapter-head shutter">
+        <h2 id="work-heading"><span class="ch-idx">02 /</span>Selected Systems</h2>
+        <span class="chapter-meta">2026 Flagship Engineering &amp; Research Monograph</span>
       </div>
 
-      <div class="work-grid">
-        <article class="work-card">
-          <div
-            class="work-media is-alpha-cad"
-            data-lightbox="/assets/media/sf_part_pump_alpha.png"
-            data-caption="Sphere Forge #1: Part 08 Hydraulic Pump Body (0.937)"
-          >
-            <img src="/assets/media/sf_part_pump_alpha.png" alt="Hydraulic pump OpenCascade CAD solid model" loading="lazy">
+      <div class="monograph-12">
+        <!-- 01 : WIDE 7-COLUMN LEAD -->
+        <article class="mono-piece span-7-left shutter">
+          <div class="coord-stage">
+            <div class="coord-num">
+              <span>01</span>
+              <span class="coord-ref">SPHERE ENERGY MUNICH · NVIDIA &amp; BMW GROUP · 0.877 MEAN</span>
+            </div>
+            <div
+              class="parallax-window ratio-wide is-alpha-cad"
+              data-lightbox="/assets/media/sf_part_pump_alpha.png"
+              data-caption="Sphere Forge #1: Part 08 Hydraulic Pump Body (0.937)"
+              data-cursor="INSPECT"
+            >
+              <img src="/assets/media/sf_part_pump_alpha.png" alt="Hydraulic pump OpenCascade CAD solid model" loading="lazy">
+            </div>
           </div>
-          <div class="work-head">
-            <h3><span class="work-idx">01</span>Prompt-to-CAD Agent: Sphere Forge #1</h3>
-            <span class="work-year">Nov 2026</span>
+          <div class="mono-head">
+            <h3>Prompt-to-CAD Agent: Sphere Forge #1</h3>
+            <span class="mono-year">Nov 2026</span>
           </div>
-          <p class="work-desc">
-            Autonomous local-LLM agent turning text briefs and multi-view images into manifold OpenCascade STEP solids, achieving 0.877 mean (0.997 peak, 9/9 valid solids) on the official evaluator.
+          <p class="mono-desc">
+            Autonomous local-LLM agent built at Sphere Energy's Munich hackathon (with NVIDIA and BMW Group keynotes), turning prompts and multi-view images into manifold OpenCascade STEP solids (0.877 mean / 0.997 peak, 9/9 valid).
           </p>
           <div class="work-links">
             <a href="/projects/prompt-to-cad/">Case Study →</a>
@@ -252,20 +356,30 @@
           </div>
         </article>
 
-        <article class="work-card">
-          <div class="work-media is-plate">
-            <div class="plate-eyebrow">
-              <span>TH Nürnberg Research</span>
-              <span>FLUX / SD 3.5</span>
+        <!-- 02 : OFFSET 5-COLUMN INTERACTIVE LAMBDA PHASE SPECIMEN -->
+        <article class="mono-piece span-5-right shutter">
+          <div class="coord-stage">
+            <div class="coord-num">
+              <span>02</span>
+              <span class="coord-ref">TH NÜRNBERG · FLUX &amp; SD 3.5</span>
             </div>
-            <div class="plate-figure">κ = 0.88</div>
-            <div class="plate-foot">OWLv2 + VLM judge · CUDA noise banks · 32 pytest</div>
+            <div class="lambda-plate" data-cursor="SCRUB λ">
+              <div class="lambda-top">
+                <span class="lambda-kappa">κ = 0.88</span>
+                <span class="lambda-readout" id="lambdaReadout">λ = 0.64 · Strong 0.49 / Weak 0.50</span>
+              </div>
+              <canvas id="lambdaPhaseCanvas" width="420" height="126" aria-label="Interactive strong versus weak prompt conditioning phase transition curve"></canvas>
+              <div class="lambda-foot">
+                <span>OWLv2 + VLM judge · CUDA noise banks</span>
+                <span>32 pytest</span>
+              </div>
+            </div>
           </div>
-          <div class="work-head">
-            <h3><span class="work-idx">02</span>Prompt Mixing in Diffusion Models</h3>
-            <span class="work-year">Oct 2026 - Present</span>
+          <div class="mono-head">
+            <h3>Prompt Mixing in Diffusion Models</h3>
+            <span class="mono-year">Oct 2026 - Present</span>
           </div>
-          <p class="work-desc">
+          <p class="mono-desc">
             Multi-prompt conditioning study with Prof. Moritz Schwind analyzing how strong and weak prompts interact and shift semantic boundaries in FLUX and Stable Diffusion 3.5.
           </p>
           <div class="work-links">
@@ -274,19 +388,27 @@
           </div>
         </article>
 
-        <article class="work-card">
-          <div
-            class="work-media"
-            data-lightbox="/assets/media/gen_02_filament.jpg"
-            data-caption="Seeing Machines: Procedural particle filament frame from the 346-image dataset"
-          >
-            <img src="/assets/media/gen_02_filament.jpg" alt="Seeing Machines particle filament procedural render" loading="lazy">
+        <!-- 03 : 5-COLUMN LEFT -->
+        <article class="mono-piece span-5-left shutter">
+          <div class="coord-stage">
+            <div class="coord-num">
+              <span>03</span>
+              <span class="coord-ref">SIGLIP 2 + 4-BIT GEMMA 3 · +55% P@5</span>
+            </div>
+            <div
+              class="parallax-window ratio-tall"
+              data-lightbox="/assets/media/gen_02_filament.jpg"
+              data-caption="Seeing Machines: Procedural particle filament frame from the 346-image dataset"
+              data-cursor="INSPECT"
+            >
+              <img src="/assets/media/gen_02_filament.jpg" alt="Seeing Machines particle filament procedural render" loading="lazy">
+            </div>
           </div>
-          <div class="work-head">
-            <h3><span class="work-idx">03</span>Seeing Machines</h3>
-            <span class="work-year">Apr - Aug 2026</span>
+          <div class="mono-head">
+            <h3>Seeing Machines</h3>
+            <span class="mono-year">Apr - Aug 2026</span>
           </div>
-          <p class="work-desc">
+          <p class="mono-desc">
             Multimodal RAG and visual search pipeline over a 346-image procedural dataset, fusing SigLIP 2 embeddings with 4-bit NF4 Gemma 3 captions (+15% visual / +55% caption P@5 lift).
           </p>
           <div class="work-links">
@@ -296,19 +418,27 @@
           </div>
         </article>
 
-        <article class="work-card">
-          <div
-            class="work-media"
-            data-lightbox="/assets/media/fluid_molten.jpg"
-            data-caption="Real-time vision-driven GLSL fluid advection study"
-          >
-            <img src="/assets/media/fluid_molten.jpg" alt="Molten real-time fluid advection render" loading="lazy">
+        <!-- 04 : WIDE 7-COLUMN OFFSET RIGHT -->
+        <article class="mono-piece span-7-right shutter">
+          <div class="coord-stage">
+            <div class="coord-num">
+              <span>04</span>
+              <span class="coord-ref">60 FPS OPENCV · ESP32 / ARDUINO · ASYNC UDP</span>
+            </div>
+            <div
+              class="parallax-window ratio-wide"
+              data-lightbox="/assets/media/fluid_molten.jpg"
+              data-caption="Real-time vision-driven GLSL fluid advection study"
+              data-cursor="INSPECT"
+            >
+              <img src="/assets/media/fluid_molten.jpg" alt="Molten real-time fluid advection render" loading="lazy">
+            </div>
           </div>
-          <div class="work-head">
-            <h3><span class="work-idx">04</span>Multimodal HCI &amp; Vision: MCBW 2026</h3>
-            <span class="work-year">Feb - May 2026</span>
+          <div class="mono-head">
+            <h3>Multimodal HCI &amp; Vision: MCBW 2026</h3>
+            <span class="mono-year">Feb - May 2026</span>
           </div>
-          <p class="work-desc">
+          <p class="mono-desc">
             Real-time HCI exhibition prototype in Munich coupling 60 FPS OpenCV tracking and calibrated ESP32/Arduino ultrasonic and IR arrays with live TouchDesigner and GLSL pipelines over UDP.
           </p>
           <div class="work-links">
@@ -318,161 +448,183 @@
       </div>
     </section>
 
-    <!-- (03) REAL-TIME GRAPHICS & SOLVERS -->
-    <section class="section reveal" id="realtime" aria-labelledby="rt-heading">
-      <div class="section-head">
-        <h2 id="rt-heading"><span class="sec-idx">(03)</span>Real-Time Graphics &amp; Solvers</h2>
-        <span class="section-note">
+    <!-- CHAPTER 03 : GPU CINEMA GATE & TIMECODE CONTACT-SHEET -->
+    <section class="chapter shutter" id="realtime" aria-labelledby="rt-heading">
+      <div class="chapter-head">
+        <h2 id="rt-heading"><span class="ch-idx">03 /</span>Real-Time Graphics &amp; Solvers</h2>
+        <span class="chapter-meta">
           <a href="https://www.behance.net/gallery/223672255/New-Media-Portfolio" rel="noopener">Full Archive (Behance) ↗</a>
         </span>
       </div>
 
-      <div class="realtime-grid">
+      <div class="timecode-ruler" aria-hidden="true">
+        <span>IN 00:00:00</span>
+        <span class="tc-ticks"></span>
+        <span>60 HZ · GLSL / TOUCHDESIGNER / OPENCV</span>
+        <span class="tc-ticks"></span>
+        <span>OUT 00:02:06</span>
+      </div>
+
+      <div class="cinema-mosaic">
         <button
           type="button"
-          class="rt-card"
+          class="cinema-item c-wide-left"
           data-vimeo-id="1075174075"
           data-vimeo-hash="7b1b4ac5b7"
           data-vimeo-ratio="portrait"
           data-vimeo-title="Fluid Canvas (0:51)"
+          data-cursor="PLAY 0:51"
         >
-          <div class="rt-poster">
+          <div class="cinema-frame">
             <img src="/assets/media/fluid_obsidian.jpg" alt="Fluid Canvas obsidian advection study" loading="lazy">
-            <span class="rt-play" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><polygon points="5,3 15,9 5,15"/></svg>
-            </span>
+            <div class="cinema-gate-hud" aria-hidden="true">
+              <div class="cg-row"><span>GATE 03.A // MEDIAPIPE + GLSL</span><span>TC 00:51</span></div>
+              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+            </div>
           </div>
-          <div class="rt-head">
+          <div class="cinema-head">
             <h3>Fluid Canvas</h3>
-            <span class="rt-time">0:51</span>
           </div>
-          <p class="rt-desc">Webcam MediaPipe hand tracking driving real-time GLSL fluid advection.</p>
+          <p class="cinema-desc">Webcam MediaPipe hand tracking driving real-time GLSL fluid advection.</p>
         </button>
 
         <button
           type="button"
-          class="rt-card"
+          class="cinema-item c-sub-right"
           data-vimeo-id="1075177645"
           data-vimeo-hash="82791350bd"
           data-vimeo-ratio="landscape"
           data-vimeo-title="Ambers: Blob Tracking &amp; Mesh (0:39)"
+          data-cursor="PLAY 0:39"
         >
-          <div class="rt-poster">
+          <div class="cinema-frame">
             <img src="/assets/media/reel_ambers_av.jpg" alt="Real-time blob tracking and wireframe mesh over fluid shader" loading="lazy">
-            <span class="rt-play" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><polygon points="5,3 15,9 5,15"/></svg>
-            </span>
+            <div class="cinema-gate-hud" aria-hidden="true">
+              <div class="cg-row"><span>GATE 03.B // CV MESH</span><span>TC 00:39</span></div>
+              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+            </div>
           </div>
-          <div class="rt-head">
+          <div class="cinema-head">
             <h3>Ambers: CV Tracking &amp; Mesh</h3>
-            <span class="rt-time">0:39</span>
           </div>
-          <p class="rt-desc">Real-time blob detection, bounding telemetry, and mesh links on GPU fluid fields.</p>
+          <p class="cinema-desc">Real-time blob detection, bounding telemetry, and mesh links on GPU fluid fields.</p>
         </button>
 
         <button
           type="button"
-          class="rt-card"
+          class="cinema-item c-sub-left"
           data-vimeo-id="1075174857"
           data-vimeo-hash="5d9ffacd84"
           data-vimeo-ratio="landscape"
           data-vimeo-title="Genuary 2025: Black on Black (0:17)"
+          data-cursor="PLAY 0:17"
         >
-          <div class="rt-poster">
+          <div class="cinema-frame">
             <img src="/assets/media/reel_genuary_black.jpg" alt="Genuary 2025 Black on Black dark specular ferrofluid relief" loading="lazy">
-            <span class="rt-play" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><polygon points="5,3 15,9 5,15"/></svg>
-            </span>
+            <div class="cinema-gate-hud" aria-hidden="true">
+              <div class="cg-row"><span>GATE 03.C // SDF NORMALS</span><span>TC 00:17</span></div>
+              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+            </div>
           </div>
-          <div class="rt-head">
+          <div class="cinema-head">
             <h3>Genuary 2025: Black on Black</h3>
-            <span class="rt-time">0:17</span>
           </div>
-          <p class="rt-desc">Monochrome specular surface displacement and normal shading study.</p>
+          <p class="cinema-desc">Monochrome specular surface displacement and normal shading study.</p>
         </button>
 
         <button
           type="button"
-          class="rt-card"
+          class="cinema-item c-wide-right"
           data-vimeo-id="1075167005"
           data-vimeo-hash="48c21fdc3f"
           data-vimeo-ratio="landscape"
           data-vimeo-title="Genuary 2025: Isometric Field (0:19)"
+          data-cursor="PLAY 0:19"
         >
-          <div class="rt-poster">
+          <div class="cinema-frame">
             <img src="/assets/media/reel_genuary_iso.jpg" alt="Genuary 2025 isometric voxel array" loading="lazy">
-            <span class="rt-play" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><polygon points="5,3 15,9 5,15"/></svg>
-            </span>
+            <div class="cinema-gate-hud" aria-hidden="true">
+              <div class="cg-row"><span>GATE 03.D // GPU INSTANCING</span><span>TC 00:19</span></div>
+              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+            </div>
           </div>
-          <div class="rt-head">
+          <div class="cinema-head">
             <h3>Genuary 2025: Isometric Field</h3>
-            <span class="rt-time">0:19</span>
           </div>
-          <p class="rt-desc">GPU-instanced volumetric cube lattice modulated by procedural waves.</p>
+          <p class="cinema-desc">GPU-instanced volumetric cube lattice modulated by procedural waves.</p>
         </button>
       </div>
     </section>
 
-    <!-- (04) INDUSTRIAL DESIGN ARCHIVE : UNCROPPED PANORAMA + 2-COLUMN SWISS SCHEDULE -->
-    <section class="section reveal" id="industrial" aria-labelledby="ind-heading">
-      <div class="section-head">
-        <h2 id="ind-heading"><span class="sec-idx">(04)</span>Industrial Design Archive</h2>
-        <span class="section-note">2023 - 2024 · Hardware &amp; DFM</span>
+    <!-- CHAPTER 04 : SWISS 001..006 CATALOG & CURSOR-FLOATING PREVIEW PORTAL -->
+    <section class="chapter shutter" id="industrial" aria-labelledby="ind-heading">
+      <div class="chapter-head">
+        <h2 id="ind-heading"><span class="ch-idx">04 /</span>Industrial Design Archive</h2>
+        <span class="chapter-meta">2023 - 2024 · Glide across rows to preview · Select to inspect</span>
       </div>
 
       <div
         class="archive-banner"
         data-lightbox="/assets/media/id_lamp_triptych.jpg"
         data-caption="Parto Medical: Infrared Therapy Lamp studio lighting study (2024)"
+        data-cursor="INSPECT"
       >
         <img src="/assets/media/id_lamp_triptych.jpg" alt="Parto Medical infrared therapy lamp panoramic three-view studio study" loading="lazy">
         <span class="archive-banner-cap">Parto Medical · Infrared Therapy Lamp (2024)</span>
       </div>
 
-      <p class="archive-intro">
-        Selected clinical hardware, mechanical CAD assemblies, and physical prototypes from Parto Medical Engineering and Tabriz Art University. Select any row to inspect the plate.
-      </p>
-
-      <div class="index-grid-2col">
-        <div class="index-col">
-          <button type="button" class="index-row" data-lightbox="/assets/media/id_lamp_head_closeup.jpg" data-caption="Infrared Therapy Lamp: articulated emitter assembly (Parto Medical)">
-            <span class="ir-title">Infrared Therapy Lamp</span>
-            <span class="ir-sub">Parto Medical · Sheet-metal</span>
-            <span class="ir-year">2024</span>
-          </button>
-          <button type="button" class="index-row" data-lightbox="/assets/media/id_lamp_cad_exploded.jpg" data-caption="Infrared Therapy Lamp: exploded mechanical CAD wireframe" data-cad-invert>
-            <span class="ir-title">Lamp Exploded Assembly CAD</span>
-            <span class="ir-sub">Mechanical tolerances &amp; DFM</span>
-            <span class="ir-year">2024</span>
-          </button>
-          <button type="button" class="index-row" data-lightbox="/assets/media/id_hydrocollator_cad.jpg" data-caption="Hydrocollator Hot-Pack Unit: orthographic dimensions and exploded CAD (Parto Medical)">
-            <span class="ir-title">Hydrocollator Hot-Pack Unit</span>
-            <span class="ir-sub">Parto Medical · Enclosure</span>
-            <span class="ir-year">2024</span>
-          </button>
+      <div class="swiss-catalog" role="region" aria-label="Industrial hardware catalog">
+        <div class="catalog-header" aria-hidden="true">
+          <span>No.</span>
+          <span>Artifact</span>
+          <span>Engineering Context</span>
+          <span style="text-align:right;">Year</span>
         </div>
 
-        <div class="index-col">
-          <button type="button" class="index-row" data-lightbox="/assets/media/id_olfactory_headwear.jpg" data-caption="Olfactory Headwear: wearable hardware concept">
-            <span class="ir-title">Olfactory Headwear</span>
-            <span class="ir-sub">Wearable hardware concept</span>
-            <span class="ir-year">2024</span>
-          </button>
-          <button type="button" class="index-row" data-lightbox="/assets/media/id_bionic_optics.jpg" data-caption="Bionic Optical Headgear: dual-lens housing study">
-            <span class="ir-title">Bionic Optical Headgear</span>
-            <span class="ir-sub">Optics packaging study</span>
-            <span class="ir-year">2024</span>
-          </button>
-          <button type="button" class="index-row" data-lightbox="/assets/media/id_urban_bench.jpg" data-caption="Arg-e Alishah Urban Bench: slatted timber and precast concrete (Tabriz)">
-            <span class="ir-title">Arg-e Alishah Urban Bench</span>
-            <span class="ir-sub">Timber &amp; precast concrete</span>
-            <span class="ir-year">2023</span>
-          </button>
-        </div>
+        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_lamp_head_closeup.jpg" data-caption="Infrared Therapy Lamp: articulated emitter assembly (Parto Medical)" data-cursor="INSPECT">
+          <span class="cat-no">001</span>
+          <span class="cat-title">Infrared Therapy Lamp</span>
+          <span class="cat-spec">Parto Medical · Sheet-metal &amp; CNC</span>
+          <span class="cat-year">2024</span>
+        </button>
+
+        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_lamp_cad_exploded.jpg" data-caption="Infrared Therapy Lamp: exploded mechanical CAD wireframe" data-cad-invert data-cursor="INSPECT">
+          <span class="cat-no">002</span>
+          <span class="cat-title">Lamp Exploded Assembly CAD</span>
+          <span class="cat-spec">Mechanical tolerances &amp; DFM</span>
+          <span class="cat-year">2024</span>
+        </button>
+
+        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_hydrocollator_cad.jpg" data-caption="Hydrocollator Hot-Pack Unit: orthographic dimensions and exploded CAD (Parto Medical)" data-cad-invert data-cursor="INSPECT">
+          <span class="cat-no">003</span>
+          <span class="cat-title">Hydrocollator Hot-Pack Unit</span>
+          <span class="cat-spec">Parto Medical · Clinical enclosure</span>
+          <span class="cat-year">2024</span>
+        </button>
+
+        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_olfactory_headwear.jpg" data-caption="Olfactory Headwear: wearable hardware concept" data-cursor="INSPECT">
+          <span class="cat-no">004</span>
+          <span class="cat-title">Olfactory Headwear</span>
+          <span class="cat-spec">Wearable hardware concept</span>
+          <span class="cat-year">2024</span>
+        </button>
+
+        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_bionic_optics.jpg" data-caption="Bionic Optical Headgear: dual-lens housing study" data-cursor="INSPECT">
+          <span class="cat-no">005</span>
+          <span class="cat-title">Bionic Optical Headgear</span>
+          <span class="cat-spec">Optics packaging study</span>
+          <span class="cat-year">2024</span>
+        </button>
+
+        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_urban_bench.jpg" data-caption="Arg-e Alishah Urban Bench: slatted timber and precast concrete (Tabriz)" data-cursor="INSPECT">
+          <span class="cat-no">006</span>
+          <span class="cat-title">Arg-e Alishah Urban Bench</span>
+          <span class="cat-spec">Timber &amp; precast concrete</span>
+          <span class="cat-year">2023</span>
+        </button>
       </div>
 
-      <div class="work-links" style="margin-top:18px;">
+      <div class="work-links" style="margin-top:20px;">
         <a href="https://www.behance.net/gallery/223775679/Industrial-Design-Portfolio" rel="noopener">Full Industrial Archive on Behance ↗</a>
       </div>
     </section>
@@ -511,6 +663,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/js/atelier-studio.js?v=202703"></script>
+  <script type="module" src="/assets/js/atelier-studio.js?v=202707"></script>
 </body>
 </html>

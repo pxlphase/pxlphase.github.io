@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,37 +11,78 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202704">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202707">
 </head>
 <body>
   <canvas id="ambientField" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-lockup" href="/">
-        <span class="logo-slot" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.35"/>
-            <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
-            <circle cx="15.8" cy="6.4" r="2.7" fill="#E87A42"/>
-          </svg>
-        </span>
-        <span>Amin Rasti Pour</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/#about">About</a>
-        <a href="/#work">Work<sup>4</sup></a>
-        <a href="/#realtime">Real-Time<sup>4</sup></a>
-        <a href="/#industrial">Industrial<sup>6</sup></a>
-        <a href="/cv/Amin_Rasti_Pour_CV.pdf">CV (PDF)</a>
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme"><span class="dot" aria-hidden="true"></span>Dark</button>
+  <svg class="optical-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="965" cy="430" r="245" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 8"/>
+    <circle cx="965" cy="430" r="395" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 11"/>
+  </svg>
+
+  <div class="viewport-aperture" aria-hidden="true">
+    <span class="ap-fid tl"></span>
+    <span class="ap-fid tr"></span>
+    <span class="ap-fid bl"></span>
+    <span class="ap-fid br"></span>
+  </div>
+
+  <aside class="spine-left" aria-label="Spatial navigation and theme">
+    <a class="brand-lockup spine-brand" href="/">
+      <span class="logo-slot" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="20" height="20" rx="4" stroke="#DF9A90" stroke-width="1.4"/>
+          <line x1="11" y1="1.5" x2="11" y2="20.5" stroke="#DF9A90" stroke-opacity="0.55" stroke-width="1"/>
+          <circle cx="15.8" cy="6.4" r="2.7" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Amin Rasti Pour</span>
+        <span class="brand-role">Computational Systems</span>
+      </span>
+    </a>
+
+    <div class="spine-mid">
+      <div class="scroll-ruler" aria-hidden="true">
+        <span class="ruler-thumb" id="rulerThumb"></span>
+        <span class="ruler-readout" id="rulerReadout">Z 000</span>
+      </div>
+
+      <nav class="spine-nav" aria-label="Primary">
+        <a href="/"><span class="nav-num">←</span><span>Overview</span></a>
+        <a href="/#about"><span class="nav-num">01</span><span>Profile</span></a>
+        <a href="/#work" class="is-active"><span class="nav-num">02</span><span>Systems<sup>4</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="/#realtime"><span class="nav-num">03</span><span>Shaders<sup>4</sup></span></a>
+        <a href="/#industrial"><span class="nav-num">04</span><span>Hardware<sup>6</sup></span></a>
+        <a href="/cv/Amin_Rasti_Pour_CV.pdf"><span class="nav-num">↗</span><span>CV (PDF)</span></a>
       </nav>
     </div>
-  </header>
 
-  <main class="studio-main">
+    <div class="spine-modes">
+      <div class="v-switch-rail" role="group" aria-label="Color theme">
+        <button type="button" class="v-switch is-active" data-theme-set="light"><span class="sq" aria-hidden="true"></span>Light</button>
+        <button type="button" class="v-switch" data-theme-set="dark"><span class="sq" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="telemetry-corner" aria-label="Nuremberg telemetry">
+    <span class="tele-pip" aria-hidden="true"></span>
+    <span>NUREMBERG · 49.45°N 11.08°E</span>
+    <span class="tele-sep" aria-hidden="true">/</span>
+    <span id="nurembergClock">CET</span>
+    <span class="tele-sep" aria-hidden="true">/</span>
+    <span class="tele-spec">SYSTEM 03 // SEEING MACHINES</span>
+  </div>
+
+  <div class="cursor-reticle" id="cursorReticle" aria-hidden="true">
+    <span class="cursor-reticle-tag" id="cursorReticleTag"></span>
+  </div>
+
+  <main class="spatial-canvas">
     <header class="case-hero">
-      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Work</a> / Seeing Machines</div>
+      <div class="crumb"><a href="/">Home</a> / <a href="/#work">Systems</a> / 03 Seeing Machines</div>
       <h1>Seeing Machines</h1>
       <p class="case-lede">
         Multimodal RAG and pareidolia evaluation over a 346-image procedural TouchDesigner and GLSL dataset, combining <code>SigLIP 2</code> embeddings with 9-field JSON captions from 4-bit NF4 <code>Gemma 3 4B</code> and <code>all-MiniLM-L6-v2</code>.
@@ -55,34 +96,34 @@
       <div class="case-meta-row">
         <div><span class="cm-k">Hybrid P@5</span><span class="cm-v">0.31 (76% of 0.41)</span></div>
         <div><span class="cm-k">Relative Lift</span><span class="cm-v">+15% Vis / +55% Cap</span></div>
-        <div><span class="cm-k">Corpus</span><span class="cm-v">346 Frames · 20 Queries</span></div>
+        <div><span class="cm-k">Dataset</span><span class="cm-v">346 Frames · 20 Queries</span></div>
         <div><span class="cm-k">VLM</span><span class="cm-v">4-Bit Gemma 3 4B</span></div>
       </div>
     </header>
 
-    <section class="case-section" aria-label="Corpus plates">
+    <section class="case-section" aria-label="Dataset plates">
       <div class="corpus-mosaic">
-        <div class="cm-card" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Plate 01: Particle Filament Solver (TouchDesigner)">
+        <div class="cm-card" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Plate 01: Particle Filament Solver (TouchDesigner)" data-cursor="INSPECT">
           <img src="/assets/media/gen_02_filament.jpg" alt="Particle filament render">
           <div class="cm-cap">01 · Particle Filament</div>
         </div>
-        <div class="cm-card" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="Plate 02: Cellular Reaction-Diffusion Relief">
+        <div class="cm-card" data-lightbox="/assets/media/gen_05_cellular.jpg" data-caption="Plate 02: Cellular Reaction-Diffusion Relief" data-cursor="INSPECT">
           <img src="/assets/media/gen_05_cellular.jpg" alt="Cellular surface render" loading="lazy">
           <div class="cm-cap">02 · Cellular Relief</div>
         </div>
-        <div class="cm-card" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="Plate 03: Discrete Pixel Grid Matrix">
+        <div class="cm-card" data-lightbox="/assets/media/gen_04_matrix.png" data-caption="Plate 03: Discrete Pixel Grid Matrix" data-cursor="INSPECT">
           <img src="/assets/media/gen_04_matrix.png" alt="Pixel grid render" loading="lazy">
           <div class="cm-cap">03 · Grid Matrix</div>
         </div>
-        <div class="cm-card" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Plate 04: Radial Feedback Interference (GLSL)">
+        <div class="cm-card" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Plate 04: Radial Feedback Interference (GLSL)" data-cursor="INSPECT">
           <img src="/assets/media/gen_06_interference.jpg" alt="Radial interference render" loading="lazy">
           <div class="cm-cap">04 · Radial Interference</div>
         </div>
-        <div class="cm-card" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Plate 05: 2D Fluid Chromatography">
+        <div class="cm-card" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Plate 05: 2D Fluid Chromatography" data-cursor="INSPECT">
           <img src="/assets/media/gen_01_fluid.jpg" alt="2D fluid render" loading="lazy">
           <div class="cm-cap">05 · Fluid 2D</div>
         </div>
-        <div class="cm-card" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Plate 06: Parametric Concentric Rings">
+        <div class="cm-card" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Plate 06: Parametric Concentric Rings" data-cursor="INSPECT">
           <img src="/assets/media/gen_03_rings.jpg" alt="Concentric rings render" loading="lazy">
           <div class="cm-cap">06 · Concentric Rings</div>
         </div>
@@ -117,8 +158,8 @@
     </section>
 
     <footer class="site-footer">
-      <a href="/projects/prompt-to-cad/">← Prompt-to-CAD</a>
-      <a href="/projects/prompt-mixing/">Prompt Mixing →</a>
+      <a href="/projects/prompt-mixing/">← 02 Prompt Mixing</a>
+      <a href="/projects/mcbw-hci/">04 MCBW 2026 →</a>
     </footer>
   </main>
 
@@ -132,6 +173,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/js/atelier-studio.js?v=202703"></script>
+  <script type="module" src="/assets/js/atelier-studio.js?v=202707"></script>
 </body>
 </html>
