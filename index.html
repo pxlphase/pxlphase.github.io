@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202707">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202708">
 
   <script type="application/ld+json">
   {
@@ -49,7 +49,7 @@
   </script>
 </head>
 <body>
-  <!-- FULL-VIEWPORT UNBOXED CUSTOM GLSL STIPPLE + 18K-PARTICLE B-REP STAGE -->
+  <!-- FULL-VIEWPORT UNBOXED OIL-IMPASTO + 18K-PARTICLE B-REP STAGE -->
   <div id="spatialStage" aria-hidden="true"></div>
 
   <!-- OPTICAL VIEWFINDER CONSTRUCTION GEOMETRY -->
@@ -68,8 +68,8 @@
     <span class="ap-fid br"></span>
   </div>
 
-  <!-- FIXED LEFT VERTICAL SPINE (BRAND + CHAPTER RAIL + VERNIER RULER + MODE SWITCHES) -->
-  <aside class="spine-left" aria-label="Spatial navigation and viewport controls">
+  <!-- FIXED LEFT VERTICAL SPINE (BRAND + CHAPTER RAIL + VERNIER RULER + VISIBLE LIGHT/DARK PILL) -->
+  <aside class="spine-left" aria-label="Spatial navigation and theme controls">
     <a class="brand-lockup spine-brand" href="/">
       <!-- Modular Custom Logo Slot: replace with your personal mark when ready -->
       <span class="logo-slot" id="customLogoSlot" aria-hidden="true">
@@ -95,21 +95,16 @@
         <a href="#intro" class="is-active"><span class="nav-num">00</span><span>Intro</span><span class="nav-dot" aria-hidden="true"></span></a>
         <a href="#about"><span class="nav-num">01</span><span>Profile</span><span class="nav-dot" aria-hidden="true"></span></a>
         <a href="#work"><span class="nav-num">02</span><span>Systems<sup>4</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
-        <a href="#realtime"><span class="nav-num">03</span><span>Shaders<sup>4</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
-        <a href="#industrial"><span class="nav-num">04</span><span>Hardware<sup>6</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#realtime"><span class="nav-num">03</span><span>Shaders<sup>8</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#industrial"><span class="nav-num">04</span><span>Hardware<sup>4</sup></span><span class="nav-dot" aria-hidden="true"></span></a>
         <a href="/cv/Amin_Rasti_Pour_CV.pdf"><span class="nav-num">↗</span><span>CV (PDF)</span></a>
       </nav>
     </div>
 
     <div class="spine-modes">
-      <div class="v-switch-rail" role="group" aria-label="Color theme">
+      <div class="theme-pill-group" role="group" aria-label="Color theme">
         <button type="button" class="v-switch is-active" data-theme-set="light"><span class="sq" aria-hidden="true"></span>Light</button>
         <button type="button" class="v-switch" data-theme-set="dark"><span class="sq" aria-hidden="true"></span>Dark</button>
-      </div>
-      <div class="v-switch-rail" role="group" aria-label="3D B-Rep render mode">
-        <button type="button" class="v-switch is-accent is-active" data-render-mode="solid"><span class="sq" aria-hidden="true"></span>Solid</button>
-        <button type="button" class="v-switch is-accent" data-render-mode="wire"><span class="sq" aria-hidden="true"></span>Wire</button>
-        <button type="button" class="v-switch is-accent" data-render-mode="cloud"><span class="sq" aria-hidden="true"></span>Cloud</button>
       </div>
     </div>
   </aside>
@@ -124,23 +119,13 @@
     <span class="tele-spec" id="activeSpecimenReadout">B-REP // SPUR GEAR</span>
   </div>
 
-  <!-- MAGNETIC SPRING CURSOR RETICLE & FLOATING INDUSTRIAL PREVIEW PORTAL -->
+  <!-- MAGNETIC SPRING CURSOR RETICLE -->
   <div class="cursor-reticle" id="cursorReticle" aria-hidden="true">
     <span class="cursor-reticle-tag" id="cursorReticleTag"></span>
   </div>
 
-  <div class="floating-preview-portal" id="industrialPreviewPortal" aria-hidden="true">
-    <div class="fp-img-wrap">
-      <img id="fpImg" src="" alt="">
-    </div>
-    <div class="fp-meta">
-      <span id="fpCode">PLATE 001</span>
-      <span id="fpYear">2024</span>
-    </div>
-  </div>
-
   <main class="spatial-canvas">
-    <!-- CHAPTER 00 : UNBOXED SCULPTURAL HERO + 18K-PARTICLE MORPH DOCK -->
+    <!-- CHAPTER 00 : UNBOXED SCULPTURAL HERO + AUTONOMOUS & HOVER-REACTIVE 3D B-REP -->
     <section class="hero-spatial" id="intro" aria-labelledby="hero-name">
       <div class="hero-stage-grid">
         <div class="hero-copy">
@@ -160,20 +145,21 @@
           </div>
         </div>
 
-        <!-- Open spatial drag-to-orbit hit plane over the monumental full-viewport 3D B-Rep sculpture -->
+        <!-- Open spatial stage: hovering shifts smoothly Solid -> Wireframe -> 18k Pigment Cloud; dragging orbits -->
         <div
           class="hero-orbit-zone"
           id="heroOrbitZone"
-          data-cursor="ORBIT 3D"
+          data-cursor="HOVER WIRE · CLOUD"
           role="region"
-          aria-label="Drag to orbit full-viewport OpenCascade B-Rep 3D sculpture"
+          aria-label="Interactive OpenCascade B-Rep 3D sculpture: hover to inspect wireframe and 18,000-particle cloud, drag to orbit"
         ></div>
       </div>
 
       <div class="hero-bottom-strip">
         <div class="specimen-dock">
-          <div class="specimen-meta-line" id="cadStageCaption">
-            <strong>SPUR GEAR // DIN 6885</strong> · 82 B-Rep faces · 18 teeth · m=2.0 · IoU 0.958
+          <div class="specimen-meta-line">
+            <span class="render-state-pill" id="renderStatePill">IMPASTO SOLID</span>
+            <span id="cadStageCaption"><strong>SPUR GEAR // DIN 6885</strong> · 82 B-Rep faces · 18 teeth · m=2.0 · IoU 0.958</span>
           </div>
           <div class="specimen-tabs" id="cadPartBank" aria-label="Morph 18,000-particle OpenCascade B-Rep specimen"></div>
         </div>
@@ -182,18 +168,18 @@
           <button
             type="button"
             class="portal-chip"
-            data-vimeo-id="1075169714"
-            data-vimeo-hash="2956e8285d"
+            data-vimeo-id="1075174075"
+            data-vimeo-hash="7b1b4ac5b7"
             data-vimeo-ratio="portrait"
-            data-vimeo-title="Interactive Blume (0:28)"
-            data-cursor="PLAY 0:28"
+            data-vimeo-title="Fluid Canvas (0:51)"
+            data-cursor="PLAY 0:51"
           >
             <span class="portal-thumb">
-              <img src="/assets/media/reel_interactive_blume.jpg" alt="Interactive Blume GPU particle torus">
+              <img src="/assets/media/fluid_obsidian.jpg" alt="Fluid Canvas obsidian GLSL advection study">
             </span>
             <span class="portal-info">
-              <span class="portal-title">Interactive Blume</span>
-              <span class="portal-tag is-warm">▶ 00:28 GPU</span>
+              <span class="portal-title">Fluid Canvas</span>
+              <span class="portal-tag is-warm">▶ 00:51 GLSL</span>
             </span>
           </button>
 
@@ -332,7 +318,7 @@
           <div class="coord-stage">
             <div class="coord-num">
               <span>01</span>
-              <span class="coord-ref">SPHERE ENERGY MUNICH · NVIDIA &amp; BMW GROUP · 0.877 MEAN</span>
+              <span class="coord-ref">SPHERE ENERGY MUNICH · NVIDIA &amp; BMW KEYNOTES · 0.877 MEAN</span>
             </div>
             <div
               class="parallax-window ratio-wide is-alpha-cad"
@@ -348,7 +334,7 @@
             <span class="mono-year">Nov 2026</span>
           </div>
           <p class="mono-desc">
-            Autonomous local-LLM agent built at Sphere Energy's Munich hackathon (with NVIDIA and BMW Group keynotes), turning prompts and multi-view images into manifold OpenCascade STEP solids (0.877 mean / 0.997 peak, 9/9 valid).
+            Autonomous local-LLM agent built at Sphere Energy's Munich hackathon (featuring NVIDIA and BMW Group keynotes), turning prompts and multi-view images into manifold OpenCascade STEP solids (0.877 mean / 0.997 peak, 9/9 valid).
           </p>
           <div class="work-links">
             <a href="/projects/prompt-to-cad/">Case Study →</a>
@@ -388,20 +374,30 @@
           </div>
         </article>
 
-        <!-- 03 : 5-COLUMN LEFT -->
+        <!-- 03 : 5-COLUMN LEFT WITH KALEIDOSCOPE + LEAD CORPUS 4-PLATE MOSAIC -->
         <article class="mono-piece span-5-left shutter">
           <div class="coord-stage">
             <div class="coord-num">
               <span>03</span>
-              <span class="coord-ref">SIGLIP 2 + 4-BIT GEMMA 3 · +55% P@5</span>
+              <span class="coord-ref">SIGLIP 2 + 4-BIT GEMMA 3 · 346-IMAGE DATASET</span>
             </div>
-            <div
-              class="parallax-window ratio-tall"
-              data-lightbox="/assets/media/gen_02_filament.jpg"
-              data-caption="Seeing Machines: Procedural particle filament frame from the 346-image dataset"
-              data-cursor="INSPECT"
-            >
-              <img src="/assets/media/gen_02_filament.jpg" alt="Seeing Machines particle filament procedural render" loading="lazy">
+            <div class="sm-quad-grid" aria-label="Seeing Machines lead corpus specimens">
+              <div class="sm-quad-tile" data-lightbox="/assets/media/gen_06_interference.jpg" data-caption="Seeing Machines: Radial feedback kaleidoscope study (GLSL)" data-cursor="INSPECT">
+                <img src="/assets/media/gen_06_interference.jpg" alt="Radial kaleidoscope procedural render" loading="lazy">
+                <span class="sm-quad-cap">01 · KALEIDOSCOPE</span>
+              </div>
+              <div class="sm-quad-tile" data-lightbox="/assets/media/gen_01_fluid.jpg" data-caption="Seeing Machines: Corpus sample 01, 2D fluid chromatography" data-cursor="INSPECT">
+                <img src="/assets/media/gen_01_fluid.jpg" alt="Seeing Machines 2D fluid chromatography sample 01" loading="lazy">
+                <span class="sm-quad-cap">02 · FLUID 2D</span>
+              </div>
+              <div class="sm-quad-tile" data-lightbox="/assets/media/gen_02_filament.jpg" data-caption="Seeing Machines: Corpus sample 02, particle filament solver" data-cursor="INSPECT">
+                <img src="/assets/media/gen_02_filament.jpg" alt="Seeing Machines particle filament sample 02" loading="lazy">
+                <span class="sm-quad-cap">03 · FILAMENT</span>
+              </div>
+              <div class="sm-quad-tile" data-lightbox="/assets/media/gen_03_rings.jpg" data-caption="Seeing Machines: Corpus sample 03, parametric concentric rings" data-cursor="INSPECT">
+                <img src="/assets/media/gen_03_rings.jpg" alt="Seeing Machines parametric concentric rings sample 03" loading="lazy">
+                <span class="sm-quad-cap">04 · RINGS</span>
+              </div>
             </div>
           </div>
           <div class="mono-head">
@@ -448,7 +444,7 @@
       </div>
     </section>
 
-    <!-- CHAPTER 03 : GPU CINEMA GATE & TIMECODE CONTACT-SHEET -->
+    <!-- CHAPTER 03 : CURATED REAL-TIME GRAPHICS & SOLVERS + QUIET LATTICE LOOPS -->
     <section class="chapter shutter" id="realtime" aria-labelledby="rt-heading">
       <div class="chapter-head">
         <h2 id="rt-heading"><span class="ch-idx">03 /</span>Real-Time Graphics &amp; Solvers</h2>
@@ -460,59 +456,16 @@
       <div class="timecode-ruler" aria-hidden="true">
         <span>IN 00:00:00</span>
         <span class="tc-ticks"></span>
-        <span>60 HZ · GLSL / TOUCHDESIGNER / OPENCV</span>
+        <span>60 HZ · GLSL / TOUCHDESIGNER / PROCEDURAL STUDIES</span>
         <span class="tc-ticks"></span>
-        <span>OUT 00:02:06</span>
+        <span>OUT 00:01:58</span>
       </div>
 
       <div class="cinema-mosaic">
+        <!-- 1. BIG LEAD: BLACK ON BLACK -->
         <button
           type="button"
           class="cinema-item c-wide-left"
-          data-vimeo-id="1075174075"
-          data-vimeo-hash="7b1b4ac5b7"
-          data-vimeo-ratio="portrait"
-          data-vimeo-title="Fluid Canvas (0:51)"
-          data-cursor="PLAY 0:51"
-        >
-          <div class="cinema-frame">
-            <img src="/assets/media/fluid_obsidian.jpg" alt="Fluid Canvas obsidian advection study" loading="lazy">
-            <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.A // MEDIAPIPE + GLSL</span><span>TC 00:51</span></div>
-              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
-            </div>
-          </div>
-          <div class="cinema-head">
-            <h3>Fluid Canvas</h3>
-          </div>
-          <p class="cinema-desc">Webcam MediaPipe hand tracking driving real-time GLSL fluid advection.</p>
-        </button>
-
-        <button
-          type="button"
-          class="cinema-item c-sub-right"
-          data-vimeo-id="1075177645"
-          data-vimeo-hash="82791350bd"
-          data-vimeo-ratio="landscape"
-          data-vimeo-title="Ambers: Blob Tracking &amp; Mesh (0:39)"
-          data-cursor="PLAY 0:39"
-        >
-          <div class="cinema-frame">
-            <img src="/assets/media/reel_ambers_av.jpg" alt="Real-time blob tracking and wireframe mesh over fluid shader" loading="lazy">
-            <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.B // CV MESH</span><span>TC 00:39</span></div>
-              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
-            </div>
-          </div>
-          <div class="cinema-head">
-            <h3>Ambers: CV Tracking &amp; Mesh</h3>
-          </div>
-          <p class="cinema-desc">Real-time blob detection, bounding telemetry, and mesh links on GPU fluid fields.</p>
-        </button>
-
-        <button
-          type="button"
-          class="cinema-item c-sub-left"
           data-vimeo-id="1075174857"
           data-vimeo-hash="5d9ffacd84"
           data-vimeo-ratio="landscape"
@@ -522,109 +475,304 @@
           <div class="cinema-frame">
             <img src="/assets/media/reel_genuary_black.jpg" alt="Genuary 2025 Black on Black dark specular ferrofluid relief" loading="lazy">
             <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.C // SDF NORMALS</span><span>TC 00:17</span></div>
+              <div class="cg-row"><span>GATE 03.A // SDF NORMALS</span><span>TC 00:17</span></div>
               <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
             </div>
           </div>
           <div class="cinema-head">
             <h3>Genuary 2025: Black on Black</h3>
           </div>
-          <p class="cinema-desc">Monochrome specular surface displacement and normal shading study.</p>
+          <p class="cinema-desc">Monochrome specular surface displacement and normal-field relief study.</p>
         </button>
 
+        <!-- 2. INTERACTIVE BLUME -->
         <button
           type="button"
-          class="cinema-item c-wide-right"
-          data-vimeo-id="1075167005"
-          data-vimeo-hash="48c21fdc3f"
-          data-vimeo-ratio="landscape"
-          data-vimeo-title="Genuary 2025: Isometric Field (0:19)"
-          data-cursor="PLAY 0:19"
+          class="cinema-item c-sub-right"
+          data-vimeo-id="1075169714"
+          data-vimeo-hash="2956e8285d"
+          data-vimeo-ratio="portrait"
+          data-vimeo-title="Interactive Blume (0:28)"
+          data-cursor="PLAY 0:28"
         >
-          <div class="cinema-frame">
-            <img src="/assets/media/reel_genuary_iso.jpg" alt="Genuary 2025 isometric voxel array" loading="lazy">
+          <div class="cinema-frame is-portrait-crop">
+            <img src="/assets/media/reel_interactive_blume.jpg" alt="Interactive Blume GPU particle torus" loading="lazy">
             <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.D // GPU INSTANCING</span><span>TC 00:19</span></div>
+              <div class="cg-row"><span>GATE 03.B // GPU PARTICLES</span><span>TC 00:28</span></div>
               <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
             </div>
           </div>
           <div class="cinema-head">
-            <h3>Genuary 2025: Isometric Field</h3>
+            <h3>Interactive Blume</h3>
           </div>
-          <p class="cinema-desc">GPU-instanced volumetric cube lattice modulated by procedural waves.</p>
+          <p class="cinema-desc">Real-time particle torus driven by interactive pointer and velocity curl fields.</p>
         </button>
+
+        <!-- 3. BITTERSWEET -->
+        <button
+          type="button"
+          class="cinema-item c-sub-left"
+          data-vimeo-id="1075171684"
+          data-vimeo-hash="11e448a69d"
+          data-vimeo-ratio="portrait"
+          data-vimeo-title="Bittersweet: Urban Cartography (0:22)"
+          data-cursor="PLAY 0:22"
+        >
+          <div class="cinema-frame is-portrait-crop">
+            <img src="/assets/media/reel_bittersweet.jpg" alt="Bittersweet urban cartography and procedural relief study" style="object-position:center 46%;" loading="lazy">
+            <div class="cinema-gate-hud" aria-hidden="true">
+              <div class="cg-row"><span>GATE 03.C // CARTOGRAPHY</span><span>TC 00:22</span></div>
+              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+            </div>
+          </div>
+          <div class="cinema-head">
+            <h3>Bittersweet</h3>
+          </div>
+          <p class="cinema-desc">Urban map displacement and procedural chromatic relief synthesis.</p>
+        </button>
+
+        <!-- 4. VERTICAL & HORIZONTAL LINES -->
+        <button
+          type="button"
+          class="cinema-item c-wide-right"
+          data-vimeo-id="1075173645"
+          data-vimeo-hash="df69f250ab"
+          data-vimeo-ratio="landscape"
+          data-vimeo-title="Genuary 2025: Vertical &amp; Horizontal Lines (0:22)"
+          data-cursor="PLAY 0:22"
+        >
+          <div class="cinema-frame">
+            <img src="/assets/media/reel_vh_lines.jpg" alt="Genuary 2025 orthographic vertical and horizontal line lattice" loading="lazy">
+            <div class="cinema-gate-hud" aria-hidden="true">
+              <div class="cg-row"><span>GATE 03.D // ORTHOGONAL LINES</span><span>TC 00:22</span></div>
+              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+            </div>
+          </div>
+          <div class="cinema-head">
+            <h3>Vertical &amp; Horizontal Lines</h3>
+          </div>
+          <p class="cinema-desc">Recursive orthogonal line subdivision and architectural spatial symmetry.</p>
+        </button>
+
+        <!-- 5. NOT RORSCHACH!! -->
+        <button
+          type="button"
+          class="cinema-item c-wide-left"
+          data-vimeo-id="1075173567"
+          data-vimeo-hash="1787b2a221"
+          data-vimeo-ratio="landscape"
+          data-vimeo-title="not Rorschach!! (0:16)"
+          data-cursor="PLAY 0:16"
+        >
+          <div class="cinema-frame">
+            <img src="/assets/media/reel_rorschach.jpg" alt="Bilateral ink-symmetry procedural fluid shader study" loading="lazy">
+            <div class="cinema-gate-hud" aria-hidden="true">
+              <div class="cg-row"><span>GATE 03.E // SYMMETRY FLUID</span><span>TC 00:16</span></div>
+              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+            </div>
+          </div>
+          <div class="cinema-head">
+            <h3>not Rorschach!!</h3>
+          </div>
+          <p class="cinema-desc">Bilateral ink-dispersion shader coupling mirrored fluid buffers with perceptual feedback.</p>
+        </button>
+
+        <!-- 6. FLUX, GLEAM, LUSTER (QUIET ANIMATED POSTER LOOP + FULL HD VIMEO ON CLICK) -->
+        <button
+          type="button"
+          class="cinema-item c-sub-right"
+          data-vimeo-id="1075505724"
+          data-vimeo-hash="2be7cd21c9"
+          data-vimeo-ratio="portrait"
+          data-vimeo-title="Flux, Gleam, Luster: Animated Poster Series (0:13)"
+          data-cursor="PLAY 0:13"
+        >
+          <div class="cinema-frame is-portrait-crop is-loop-poster">
+            <img src="/assets/media/loop_flux_gleam.webp" alt="Flux, Gleam, Luster looping shader poster study" style="object-position:center 38%;" loading="lazy">
+            <div class="cinema-gate-hud" aria-hidden="true">
+              <div class="cg-row"><span>GATE 03.F // POSTER SHADER</span><span>TC 00:13</span></div>
+              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+            </div>
+          </div>
+          <div class="cinema-head">
+            <h3>Flux, Gleam, Luster</h3>
+          </div>
+          <p class="cinema-desc">Generative kinetic poster series coupling refractive fluid shaders with editorial grids.</p>
+        </button>
+      </div>
+
+      <!-- QUIET ARCHITECTURAL LOOPING LATTICE STUDIES (SQUARES LINING UP) -->
+      <div class="loop-strip-head">
+        <span>03.G / Procedural Lattice Loops</span>
+        <span>Modular Square Arrays · Real-Time Shaders</span>
+      </div>
+
+      <div class="loop-diptych">
+        <div
+          class="loop-card"
+          data-lightbox="/assets/media/loop_squares_cobalt.webp"
+          data-caption="Procedural Shaded Lattice Study I: modular alignment array in cobalt gradient lighting"
+          data-cursor="INSPECT"
+        >
+          <div class="loop-frame">
+            <img src="/assets/media/loop_squares_cobalt.webp" alt="Looping modular square lattice in cobalt light" loading="lazy">
+          </div>
+          <div class="loop-meta">
+            <span>Shaded Lattice Study I</span>
+            <span>48f · Modular Array</span>
+          </div>
+        </div>
+
+        <div
+          class="loop-card"
+          data-lightbox="/assets/media/loop_squares_violet.webp"
+          data-caption="Procedural Shaded Lattice Study II: phase-shifted chromatic square alignment grid"
+          data-cursor="INSPECT"
+        >
+          <div class="loop-frame">
+            <img src="/assets/media/loop_squares_violet.webp" alt="Looping modular square lattice in chromatic gradient light" loading="lazy">
+          </div>
+          <div class="loop-meta">
+            <span>Shaded Lattice Study II</span>
+            <span>49f · Phase Grid</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- CHAPTER 04 : SWISS 001..006 CATALOG & CURSOR-FLOATING PREVIEW PORTAL -->
+    <!-- CHAPTER 04 : HARMONIZED INDUSTRIAL DESIGN MONOGRAPH (PARTO MEDICAL + ARCHIVAL STUDIES) -->
     <section class="chapter shutter" id="industrial" aria-labelledby="ind-heading">
       <div class="chapter-head">
-        <h2 id="ind-heading"><span class="ch-idx">04 /</span>Industrial Design Archive</h2>
-        <span class="chapter-meta">2023 - 2024 · Glide across rows to preview · Select to inspect</span>
+        <h2 id="ind-heading"><span class="ch-idx">04 /</span>Industrial Design &amp; Hardware</h2>
+        <span class="chapter-meta">2023 - 2024 · Clinical DFM &amp; B.S. Prototyping Monograph</span>
       </div>
 
-      <div
-        class="archive-banner"
-        data-lightbox="/assets/media/id_lamp_triptych.jpg"
-        data-caption="Parto Medical: Infrared Therapy Lamp studio lighting study (2024)"
-        data-cursor="INSPECT"
-      >
-        <img src="/assets/media/id_lamp_triptych.jpg" alt="Parto Medical infrared therapy lamp panoramic three-view studio study" loading="lazy">
-        <span class="archive-banner-cap">Parto Medical · Infrared Therapy Lamp (2024)</span>
-      </div>
+      <!-- 04.A : PARTO MEDICAL CLINICAL HARDWARE CASE BLOCK -->
+      <div class="ind-feature-grid">
+        <div class="ind-feature-visuals">
+          <div
+            class="archive-banner"
+            data-lightbox="/assets/media/id_lamp_triptych_archival.jpg"
+            data-caption="Parto Medical: Infrared Therapy Lamp thermal lighting and articulated emitter study (2024)"
+            data-cursor="INSPECT"
+          >
+            <img src="/assets/media/id_lamp_triptych_archival.jpg" alt="Parto Medical infrared therapy lamp harmonized three-view studio study" loading="lazy">
+            <span class="archive-banner-cap">Parto Medical · Infrared Therapy Lamp (2024)</span>
+          </div>
 
-      <div class="swiss-catalog" role="region" aria-label="Industrial hardware catalog">
-        <div class="catalog-header" aria-hidden="true">
-          <span>No.</span>
-          <span>Artifact</span>
-          <span>Engineering Context</span>
-          <span style="text-align:right;">Year</span>
+          <div class="ind-cad-pair">
+            <figure
+              class="ind-cad-tile"
+              data-lightbox="/assets/media/id_lamp_cad_archival.jpg"
+              data-caption="Infrared Therapy Lamp: exploded mechanical CAD wireframe and sheet-metal tolerances"
+              data-cad-invert
+              data-cursor="INSPECT"
+            >
+              <img src="/assets/media/id_lamp_cad_archival.jpg" alt="Infrared therapy lamp exploded mechanical CAD assembly" loading="lazy">
+              <figcaption><span>Emitter Exploded Assembly</span><span>CAD / DFM</span></figcaption>
+            </figure>
+
+            <figure
+              class="ind-cad-tile"
+              data-lightbox="/assets/media/id_hydrocollator_cad_archival.jpg"
+              data-caption="Hydrocollator Hot-Pack Unit: orthographic envelope (35.62 × 60.06 × 22.12 cm) and exploded clinical enclosure"
+              data-cad-invert
+              data-cursor="INSPECT"
+            >
+              <img src="/assets/media/id_hydrocollator_cad_archival.jpg" alt="Hydrocollator hot-pack unit orthographic dimensions and exploded CAD" loading="lazy">
+              <figcaption><span>Hydrocollator Clinical Unit</span><span>35.6 × 60.1 cm</span></figcaption>
+            </figure>
+          </div>
         </div>
 
-        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_lamp_head_closeup.jpg" data-caption="Infrared Therapy Lamp: articulated emitter assembly (Parto Medical)" data-cursor="INSPECT">
-          <span class="cat-no">001</span>
-          <span class="cat-title">Infrared Therapy Lamp</span>
-          <span class="cat-spec">Parto Medical · Sheet-metal &amp; CNC</span>
-          <span class="cat-year">2024</span>
-        </button>
+        <div class="ind-feature-brief">
+          <span class="ind-kicker">04.A / Clinical Physiotherapy Hardware</span>
+          <h3>Parto Medical Engineering Redesign</h3>
+          <p>
+            During a 12-month industrial design internship and B.S. thesis with Parto Medical Engineering, I redesigned sheet-metal and polymer housings for two clinical physiotherapy units: an articulated infrared therapy lamp and a benchtop hydrocollator hot-pack tank.
+          </p>
+          <p>
+            Work focused on passive thermal airflow around the high-wattage emitter shroud, balanced arm articulation, serviceability, and clean sheet-metal/CNC manufacturability verified through workshop prototypes.
+          </p>
 
-        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_lamp_cad_exploded.jpg" data-caption="Infrared Therapy Lamp: exploded mechanical CAD wireframe" data-cad-invert data-cursor="INSPECT">
-          <span class="cat-no">002</span>
-          <span class="cat-title">Lamp Exploded Assembly CAD</span>
-          <span class="cat-spec">Mechanical tolerances &amp; DFM</span>
-          <span class="cat-year">2024</span>
-        </button>
-
-        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_hydrocollator_cad.jpg" data-caption="Hydrocollator Hot-Pack Unit: orthographic dimensions and exploded CAD (Parto Medical)" data-cad-invert data-cursor="INSPECT">
-          <span class="cat-no">003</span>
-          <span class="cat-title">Hydrocollator Hot-Pack Unit</span>
-          <span class="cat-spec">Parto Medical · Clinical enclosure</span>
-          <span class="cat-year">2024</span>
-        </button>
-
-        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_olfactory_headwear.jpg" data-caption="Olfactory Headwear: wearable hardware concept" data-cursor="INSPECT">
-          <span class="cat-no">004</span>
-          <span class="cat-title">Olfactory Headwear</span>
-          <span class="cat-spec">Wearable hardware concept</span>
-          <span class="cat-year">2024</span>
-        </button>
-
-        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_bionic_optics.jpg" data-caption="Bionic Optical Headgear: dual-lens housing study" data-cursor="INSPECT">
-          <span class="cat-no">005</span>
-          <span class="cat-title">Bionic Optical Headgear</span>
-          <span class="cat-spec">Optics packaging study</span>
-          <span class="cat-year">2024</span>
-        </button>
-
-        <button type="button" class="catalog-row" data-lightbox="/assets/media/id_urban_bench.jpg" data-caption="Arg-e Alishah Urban Bench: slatted timber and precast concrete (Tabriz)" data-cursor="INSPECT">
-          <span class="cat-no">006</span>
-          <span class="cat-title">Arg-e Alishah Urban Bench</span>
-          <span class="cat-spec">Timber &amp; precast concrete</span>
-          <span class="cat-year">2023</span>
-        </button>
+          <div class="ind-spec-list">
+            <div class="ind-spec-row">
+              <span class="ind-spec-k">Timeline</span>
+              <span class="ind-spec-v">Nov 2023 - Oct 2024 · Tabriz</span>
+            </div>
+            <div class="ind-spec-row">
+              <span class="ind-spec-k">CAD Stack</span>
+              <span class="ind-spec-v">Fusion 360, Rhino 3D, Technical Drawings</span>
+            </div>
+            <div class="ind-spec-row">
+              <span class="ind-spec-k">Fabrication</span>
+              <span class="ind-spec-v">Sheet-Metal Bending, CNC Milling &amp; Assembly Verification</span>
+            </div>
+            <div class="ind-spec-row">
+              <span class="ind-spec-k">Focus</span>
+              <span class="ind-spec-v">Heat Dissipation, Clinical Ergonomics &amp; DFM</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="work-links" style="margin-top:20px;">
+      <!-- 04.B : HARMONIZED 3-COLUMN EARLIER HARDWARE & SPATIAL STUDIES -->
+      <div class="ind-sub-head">
+        <span>04.B / Earlier Product &amp; Spatial Studies (Tabriz Art University)</span>
+        <span>Archival Plates · 2023 - 2024</span>
+      </div>
+
+      <div class="ind-archive-trio">
+        <article class="ind-study-card">
+          <div
+            class="ind-study-plate"
+            data-lightbox="/assets/media/id_olfactory_archival.jpg"
+            data-caption="Olfactory Headwear: wearable multi-shell scent delivery concept (2024)"
+            data-cursor="INSPECT"
+          >
+            <img src="/assets/media/id_olfactory_archival.jpg" alt="Olfactory headwear wearable hardware concept on archival warm gesso" loading="lazy">
+          </div>
+          <div class="ind-study-top">
+            <h4>Olfactory Headwear</h4>
+            <span class="ind-study-yr">2024</span>
+          </div>
+          <p class="ind-study-desc">Wearable scent-delivery concept investigating faceted polymer shell surfacing and modular lateral air-channel routing.</p>
+        </article>
+
+        <article class="ind-study-card">
+          <div
+            class="ind-study-plate"
+            data-lightbox="/assets/media/id_bionic_archival.jpg"
+            data-caption="Bionic Optical Headgear: dual-lens optical chassis study (2024)"
+            data-cursor="INSPECT"
+          >
+            <img src="/assets/media/id_bionic_archival.jpg" alt="Bionic optical headgear dual-lens housing study on archival warm gesso" loading="lazy">
+          </div>
+          <div class="ind-study-top">
+            <h4>Bionic Optical Headgear</h4>
+            <span class="ind-study-yr">2024</span>
+          </div>
+          <p class="ind-study-desc">Dual-lens optical packaging study balancing recessed lens geometry, cranial weight distribution, and side actuator mounts.</p>
+        </article>
+
+        <article class="ind-study-card">
+          <div
+            class="ind-study-plate"
+            data-lightbox="/assets/media/id_bench_archival.jpg"
+            data-caption="Arg-e Alishah Urban Bench: slatted timber and precast concrete (Tabriz, 2023)"
+            data-cursor="INSPECT"
+          >
+            <img src="/assets/media/id_bench_archival.jpg" alt="Arg-e Alishah double-sided timber and concrete urban bench on archival warm gesso" loading="lazy">
+          </div>
+          <div class="ind-study-top">
+            <h4>Arg-e Alishah Urban Bench</h4>
+            <span class="ind-study-yr">2023</span>
+          </div>
+          <p class="ind-study-desc">Double-sided civic seating pairing weathered timber slats with a monolithic precast concrete base for Tabriz's historic district.</p>
+        </article>
+      </div>
+
+      <div class="work-links" style="margin-top:22px;">
         <a href="https://www.behance.net/gallery/223775679/Industrial-Design-Portfolio" rel="noopener">Full Industrial Archive on Behance ↗</a>
       </div>
     </section>
@@ -663,6 +811,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/js/atelier-studio.js?v=202707"></script>
+  <script type="module" src="/assets/js/atelier-studio.js?v=202708"></script>
 </body>
 </html>

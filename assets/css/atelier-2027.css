@@ -335,40 +335,40 @@ html[data-theme="dark"] .optical-arcs {
   margin-left: 1px;
 }
 
-/* Bottom-Left Vertical Rotated Mode Spine (Theme + WebGL Render Mode) */
+/* Bottom-Left Theme Toggle Pill (Clearly Visible Light / Dark Switch) */
 .spine-modes {
   display: flex;
-  align-items: flex-end;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.v-switch-rail {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+.theme-pill-group {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+  border: 1px solid var(--line-frame);
+  background: var(--bg-panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2px;
+  gap: 2px;
 }
 
 .v-switch {
   appearance: none;
   border: 0;
   background: transparent;
-  padding: 2px 0;
+  padding: 5px 10px;
   color: var(--ink-3);
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: color 0.16s ease;
+  transition: color 0.16s ease, background-color 0.18s ease;
 }
 
 .v-switch:hover {
@@ -376,24 +376,33 @@ html[data-theme="dark"] .optical-arcs {
 }
 
 .v-switch .sq {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   border: 1px solid currentColor;
   display: inline-block;
   flex-shrink: 0;
 }
 
 .v-switch.is-active {
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .v-switch.is-active .sq {
   background: currentColor;
 }
 
-.v-switch.is-accent.is-active .sq {
-  background: var(--accent);
-  border-color: var(--accent);
+.render-state-pill {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--line-frame);
+  background: var(--bg-panel);
+  padding: 2px 7px;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -520,9 +529,8 @@ html[data-theme="dark"] .optical-arcs {
 .spatial-canvas {
   position: relative;
   z-index: 10;
-  max-width: 1480px;
-  margin: 0 auto;
-  padding: 34px 52px 96px 248px;
+  width: 100%;
+  padding: 34px clamp(36px, 3.6vw, 72px) 96px clamp(232px, 16vw, 268px);
 }
 
 .chapter {
@@ -609,8 +617,8 @@ html[data-theme="dark"] .optical-arcs {
 
 .hero-stage-grid {
   display: grid;
-  grid-template-columns: minmax(300px, 430px) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(320px, 40%) minmax(0, 1fr);
+  gap: clamp(28px, 3.5vw, 60px);
   align-items: center;
   flex: 1;
 }
@@ -651,8 +659,8 @@ html[data-theme="dark"] .optical-arcs {
 .hero-bio {
   margin: 0 0 28px;
   color: var(--ink-2);
-  font-size: 0.95rem;
-  max-width: 42ch;
+  font-size: 0.96rem;
+  max-width: 48ch;
 }
 
 .hero-links {
@@ -1096,6 +1104,46 @@ html[data-theme="dark"] .spec-tab.is-active {
   transform: scale(1.02) translateY(var(--py, 0px));
 }
 
+/* Seeing Machines 2x2 Curated Plate Mosaic (Kaleidoscope + Lead Corpus Frames) */
+.sm-quad-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sm-quad-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-stage);
+  cursor: zoom-in;
+}
+
+.sm-quad-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.sm-quad-tile:hover img {
+  transform: scale(1.05);
+}
+
+.sm-quad-cap {
+  position: absolute;
+  left: 7px;
+  bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  color: #f4f2ec;
+  background: rgba(24, 25, 27, 0.70);
+  padding: 1px 6px;
+  pointer-events: none;
+}
+
 /* Interactive Prompt-Mixing Lambda Phase Specimen Plate (Project 02) */
 .lambda-plate {
   position: relative;
@@ -1255,6 +1303,88 @@ html[data-theme="dark"] .spec-tab.is-active {
 .cinema-item.c-sub-left   { grid-column: 1 / 6; }
 .cinema-item.c-wide-right { grid-column: 6 / 13; margin-top: 28px; }
 
+.cinema-frame.is-portrait-crop {
+  aspect-ratio: 4 / 3.45;
+}
+
+.cinema-frame.is-loop-poster img {
+  transform: none;
+  filter: saturate(0.84) contrast(0.96);
+  transition: filter 0.35s ease;
+}
+
+.cinema-item:hover .cinema-frame.is-loop-poster img {
+  filter: saturate(1) contrast(1);
+}
+
+/* Quiet Architectural Looping Lattice Diptych (Subtle Motion Studies) */
+.loop-strip-head {
+  margin: 44px 0 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.loop-diptych {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.loop-card {
+  border: 1px solid var(--line-frame);
+  background: var(--bg-panel);
+  padding: 12px;
+  cursor: zoom-in;
+  transition: border-color 0.2s ease;
+}
+
+.loop-card:hover {
+  border-color: var(--line-strong);
+}
+
+.loop-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d0e12;
+  margin-bottom: 10px;
+}
+
+.loop-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.76) contrast(0.94);
+  transition: filter 0.4s ease, transform 0.5s var(--ease-out-expo);
+}
+
+.loop-card:hover .loop-frame img {
+  filter: saturate(0.98) contrast(1);
+  transform: scale(1.03);
+}
+
+.loop-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-2);
+}
+
+.loop-meta span:last-child {
+  color: var(--ink-3);
+  font-size: 0.63rem;
+}
+
 .cinema-frame {
   position: relative;
   aspect-ratio: 16 / 9.2;
@@ -1332,15 +1462,36 @@ html[data-theme="dark"] .spec-tab.is-active {
 }
 
 /* ==========================================================================
-   10. CHAPTER 04 : SWISS 001..006 CATALOG & CURSOR-FLOATING PREVIEW PORTAL
+   10. CHAPTER 04 : HARMONIZED INDUSTRIAL DESIGN MONOGRAPH (PARTO MED + ARCHIVE)
    ========================================================================== */
+.ind-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px;
+  padding: 24px;
+  border: 1px solid var(--line-frame);
+  background-color: var(--bg-panel);
+  background-image:
+    linear-gradient(to right, var(--line-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  margin-bottom: 34px;
+  align-items: start;
+}
+
+.ind-feature-visuals {
+  grid-column: 1 / 8;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .archive-banner {
   position: relative;
-  border: 1px solid var(--line-frame);
+  border: 1px solid var(--line);
   overflow: hidden;
-  background: #121317;
+  background: #1a1b1f;
   aspect-ratio: 1600 / 402;
-  margin-bottom: 26px;
   cursor: zoom-in;
 }
 
@@ -1348,147 +1499,204 @@ html[data-theme="dark"] .spec-tab.is-active {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.05) translateY(var(--py, 0px));
+  transform: scale(1.04) translateY(var(--py, 0px));
 }
 
 .archive-banner-cap {
   position: absolute;
-  left: 14px;
-  bottom: 10px;
+  left: 12px;
+  bottom: 9px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: #ece9e1;
-  background: rgba(8, 9, 13, 0.76);
-  border: 1px solid rgba(236, 233, 225, 0.18);
-  backdrop-filter: blur(8px);
-  padding: 3px 9px;
+  font-size: 0.63rem;
+  color: #f3f0e9;
+  background: rgba(24, 25, 27, 0.76);
+  border: 1px solid rgba(243, 240, 233, 0.18);
+  padding: 2px 8px;
   pointer-events: none;
 }
 
-.swiss-catalog {
-  border-top: 1px solid var(--line-frame);
-  background: var(--bg-panel);
-  backdrop-filter: blur(8px);
+.ind-cad-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.catalog-header {
-  display: grid;
-  grid-template-columns: 64px 1.35fr 1.25fr 72px;
-  gap: 16px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line-frame);
+.ind-cad-tile {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #efece4;
+  padding: 10px;
+  cursor: zoom-in;
+  transition: border-color 0.2s ease;
+}
+
+html[data-theme="dark"] .ind-cad-tile {
+  background: #1c1e23;
+}
+
+.ind-cad-tile:hover {
+  border-color: var(--line-strong);
+}
+
+.ind-cad-tile img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+html[data-theme="dark"] .ind-cad-tile img {
+  filter: invert(0.90) hue-rotate(180deg) contrast(1.04);
+}
+
+.ind-cad-tile figcaption {
+  margin-top: 7px;
   font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.07em;
+  font-size: 0.64rem;
+  color: var(--ink-2);
+  display: flex;
+  justify-content: space-between;
+}
+
+.ind-feature-brief {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ind-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ind-feature-brief h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.ind-feature-brief p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.ind-spec-list {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+
+.ind-spec-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
+.ind-spec-k {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+
+.ind-spec-v {
+  color: var(--ink-2);
+}
+
+/* Harmonized 3-Column Earlier Hardware & Spatial Studies */
+.ind-sub-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
-.catalog-row {
-  width: 100%;
-  appearance: none;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: transparent;
-  padding: 14px 12px;
+.ind-archive-trio {
   display: grid;
-  grid-template-columns: 64px 1.35fr 1.25fr 72px;
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ind-study-card {
+  border: 1px solid var(--line-frame);
+  background: var(--bg-panel);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.ind-study-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.ind-study-plate {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #efece4;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+
+html[data-theme="dark"] .ind-study-plate {
+  background: #23252b;
+}
+
+.ind-study-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.ind-study-card:hover .ind-study-plate img {
+  transform: scale(1.04);
+}
+
+.ind-study-top {
+  display: flex;
+  justify-content: space-between;
   align-items: baseline;
-  text-align: left;
-  cursor: pointer;
-  color: var(--ink);
-  transition: background-color 0.16s ease, padding-left 0.22s var(--ease-out-expo);
+  gap: 8px;
 }
 
-.catalog-row:hover {
-  background: var(--bg-subtle);
-  padding-left: 20px;
-}
-
-.cat-no {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.catalog-row:hover .cat-no {
-  color: var(--accent);
-}
-
-.cat-title {
+.ind-study-top h4 {
+  margin: 0;
   font-family: var(--font-display);
   font-size: 0.98rem;
   font-weight: 500;
   color: var(--ink);
 }
 
-.cat-spec {
+.ind-study-yr {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-2);
-}
-
-.cat-year {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.67rem;
   color: var(--ink-3);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
-/* Floating Cursor-Tracked Specimen Preview Window */
-.floating-preview-portal {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 292px;
-  background: var(--bg);
-  border: 1px solid var(--line-frame);
-  box-shadow: 0 22px 48px rgba(24, 25, 27, 0.18);
-  padding: 8px;
-  z-index: 190;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.22s ease, visibility 0.22s ease;
-  will-change: transform;
-}
-
-html[data-theme="dark"] .floating-preview-portal {
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
-}
-
-.floating-preview-portal.is-active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.fp-img-wrap {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: var(--bg-stage);
-  overflow: hidden;
-}
-
-.fp-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.fp-meta {
-  margin-top: 6px;
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--ink);
-}
-
-.fp-meta span:last-child {
-  color: var(--accent);
+.ind-study-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--ink-2);
+  line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -2007,9 +2215,19 @@ html[data-theme="dark"] .case-plate.is-cad img {
   .cinema-item.c-wide-left,
   .cinema-item.c-sub-right,
   .cinema-item.c-sub-left,
-  .cinema-item.c-wide-right {
+  .cinema-item.c-wide-right,
+  .ind-feature-visuals,
+  .ind-feature-brief {
     grid-column: 1 / -1;
     margin-top: 0;
+  }
+
+  .ind-archive-trio {
+    grid-template-columns: 1fr;
+  }
+
+  .loop-diptych {
+    grid-template-columns: 1fr;
   }
 
   .cad-stage {
@@ -2068,16 +2286,12 @@ html[data-theme="dark"] .case-plate.is-cad img {
 
   .spine-modes {
     order: 2;
-    gap: 8px;
-  }
-
-  .v-switch-rail {
     gap: 6px;
-    font-size: 0.56rem;
   }
 
-  .v-switch-rail[aria-label="3D B-Rep render mode"] {
-    display: none;
+  .v-switch {
+    padding: 3px 7px;
+    font-size: 0.58rem;
   }
 
   .spatial-canvas {
@@ -2115,7 +2329,8 @@ html[data-theme="dark"] .case-plate.is-cad img {
     display: none;
   }
 
-  .corpus-mosaic {
+  .corpus-mosaic,
+  .ind-cad-pair {
     grid-template-columns: 1fr;
   }
 }

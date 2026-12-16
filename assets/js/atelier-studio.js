@@ -10,7 +10,7 @@ import {
   createBRepStippleMaterial,
   createMorphCloudMaterial,
   createPainterlyWashMaterial,
-} from "/assets/js/spatial-shaders.js?v=202707";
+} from "/assets/js/spatial-shaders.js?v=202708";
 
 const REDUCED_MOTION =
   typeof window !== "undefined" &&
@@ -90,6 +90,7 @@ function initSpatialStage() {
   const partBank = document.getElementById("cadPartBank");
   const captionEl = document.getElementById("cadStageCaption");
   const teleSpecEl = document.getElementById("activeSpecimenReadout");
+  const renderStatePill = document.getElementById("renderStatePill");
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 80);
@@ -164,20 +165,24 @@ function initSpatialStage() {
   const compiled = [];
   const shortNames = ["Gear", "Coupling", "Manifold", "Heatsink", "Clevis"];
   let activeIdx = 0;
-  let renderMode = "solid"; // "solid" | "wire" | "cloud"
+  let renderMode = "solid"; // Dynamically driven by hover / drag / chapter scroll
 
-  // Morph animation state
+  // Morph animation & autonomous cycle state
   let morphActive = false;
   let morphStart = 0;
-  const MORPH_DURATION = 920;
+  const MORPH_DURATION = 960;
   let swappedMidpoint = false;
   let pendingIdx = 0;
+  let lastAutoMorphAt = performance.now();
+  let lastManualPickAt = 0;
 
   // Intro convergence animation on initial arrival
   let introStart = performance.now();
 
-  // Interactive orbit & pointer state
+  // Interactive orbit & hover-driven mode state
   let isDragging = false;
+  let isHoveringStage = false;
+  let hoverU = 0.25;
   let lastPtrX = 0;
   let lastPtrY = 0;
   let rotY = -0.52;
@@ -194,24 +199,23 @@ function initSpatialStage() {
   const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   const worldHit = new THREE.Vector3();
 
-  function syncModeButtons() {
-    document.querySelectorAll("[data-render-mode]").forEach((btn) => {
-      const on = btn.getAttribute("data-render-mode") === renderMode;
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
+  const MODE_LABELS = {
+    solid: "IMPASTO SOLID",
+    wire: "B-REP WIREFRAME",
+    cloud: "18K PIGMENT CLOUD",
+  };
+
+  function setActiveRenderMode(nextMode) {
+    if (renderMode === nextMode) return;
+    renderMode = nextMode;
+    if (renderStatePill) renderStatePill.textContent = MODE_LABELS[renderMode] || "IMPASTO SOLID";
   }
 
-  document.querySelectorAll("[data-render-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const m = btn.getAttribute("data-render-mode");
-      if (m === "solid" || m === "wire" || m === "cloud") {
-        renderMode = m;
-        syncModeButtons();
-      }
-    });
-  });
-  syncModeButtons();
+  function syncPartTabs(idx) {
+    if (!partBank) return;
+    const btns = partBank.querySelectorAll(".spec-tab");
+    btns.forEach((b, bi) => b.classList.toggle("is-active", bi === idx));
+  }
 
   function mountSolidAndEdges(idx) {
     if (solidMesh) tiltGroup.remove(solidMesh);
@@ -323,8 +327,9 @@ function initSpatialStage() {
           const idxStr = String(i + 1).padStart(2, "0");
           btn.innerHTML = `<span class="st-idx">${idxStr}</span><span>${shortNames[i] || sp.label}</span>`;
           btn.addEventListener("click", () => {
-            partBank.querySelectorAll(".spec-tab").forEach((b) => b.classList.remove("is-active"));
-            btn.classList.add("is-active");
+            lastManualPickAt = performance.now();
+            lastAutoMorphAt = performance.now();
+            syncPartTabs(i);
             triggerMorph(i);
           });
           partBank.appendChild(btn);
@@ -333,25 +338,50 @@ function initSpatialStage() {
     })
     .catch(() => {});
 
-  // Drag-to-orbit on Hero open stage zone (never hijacks mousewheel scrolling)
+  // Hover & drag choreography on Hero open stage (Solid -> Wireframe -> 18k Pigment Cloud)
   if (orbitZone) {
+    orbitZone.addEventListener("pointerenter", (e) => {
+      isHoveringStage = true;
+      const r = orbitZone.getBoundingClientRect();
+      hoverU = r.width > 0 ? clamp((e.clientX - r.left) / r.width, 0, 1) : 0.3;
+    });
+
+    orbitZone.addEventListener("pointerleave", () => {
+      isHoveringStage = false;
+      if (!isDragging) {
+        orbitZone.setAttribute("data-cursor", "HOVER WIRE · CLOUD");
+      }
+    });
+
     orbitZone.addEventListener("pointerdown", (e) => {
       isDragging = true;
+      lastManualPickAt = performance.now();
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
       orbitZone.setPointerCapture(e.pointerId);
     });
 
     orbitZone.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - lastPtrX;
-      const dy = e.clientY - lastPtrY;
-      lastPtrX = e.clientX;
-      lastPtrY = e.clientY;
-      velY = dx * 0.0065;
-      velX = dy * 0.0052;
-      rotY += velY;
-      rotX = clamp(rotX + velX, -1.15, 1.25);
+      const r = orbitZone.getBoundingClientRect();
+      if (r.width > 0) {
+        hoverU = clamp((e.clientX - r.left) / r.width, 0, 1);
+      }
+      if (isDragging) {
+        const dx = e.clientX - lastPtrX;
+        const dy = e.clientY - lastPtrY;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        velY = dx * 0.0065;
+        velX = dy * 0.0052;
+        rotY += velY;
+        rotX = clamp(rotX + velX, -1.15, 1.25);
+        orbitZone.setAttribute("data-cursor", "18K CLOUD · ORBIT");
+      } else if (isHoveringStage) {
+        orbitZone.setAttribute(
+          "data-cursor",
+          hoverU >= 0.52 ? "18K CLOUD · DRAG" : "WIREFRAME · DRAG"
+        );
+      }
     });
 
     const endDrag = () => {
@@ -521,8 +551,51 @@ function initSpatialStage() {
     tiltGroup.rotation.y = rotY + scrollSpin + curParallaxX;
     tiltGroup.rotation.x = rotX + curParallaxY;
 
+    // Autonomous living choreography & pointer-driven Solid / Wire / Cloud mode
+    if (heroPresence > 0.35) {
+      if (isDragging) {
+        setActiveRenderMode("cloud");
+      } else if (isHoveringStage) {
+        setActiveRenderMode(hoverU >= 0.52 ? "cloud" : "wire");
+      } else {
+        setActiveRenderMode("solid");
+      }
+
+      // Auto-morph smoothly across the 5 OpenCascade specimens every 8.5s when idle
+      if (
+        !REDUCED_MOTION &&
+        compiled.length > 1 &&
+        !morphActive &&
+        !isDragging &&
+        !isHoveringStage &&
+        now - lastAutoMorphAt > 8500 &&
+        now - lastManualPickAt > 12000
+      ) {
+        const nextIdx = (activeIdx + 1) % compiled.length;
+        lastAutoMorphAt = now;
+        syncPartTabs(nextIdx);
+        triggerMorph(nextIdx);
+      }
+    } else {
+      // Scrolled down: smoothly vary background architectural mode by scroll chapter
+      const scrollRatio = clamp(window.scrollY / docMax, 0, 1);
+      if (scrollRatio < 0.34) setActiveRenderMode("wire");
+      else if (scrollRatio < 0.62) setActiveRenderMode("solid");
+      else if (scrollRatio < 0.84) setActiveRenderMode("cloud");
+      else setActiveRenderMode("wire");
+    }
+
     // Intro particle convergence (0..950ms) & active specimen morph
     let dissolveTarget = renderMode === "solid" ? 0.0 : 1.0;
+
+    // Gentle living wireframe shimmer pulse every ~7s when idle on Solid in Hero
+    if (!REDUCED_MOTION && !morphActive && heroPresence > 0.5 && renderMode === "solid") {
+      const cycle = (tSec % 7.2) / 7.2;
+      if (cycle > 0.72 && cycle < 0.94) {
+        const pulse = Math.sin(((cycle - 0.72) / 0.22) * Math.PI);
+        dissolveTarget = Math.max(dissolveTarget, pulse * 0.42);
+      }
+    }
 
     if (morphActive) {
       const p = clamp((now - morphStart) / MORPH_DURATION, 0, 1);
