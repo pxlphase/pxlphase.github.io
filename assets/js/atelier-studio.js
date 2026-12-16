@@ -10,7 +10,7 @@ import {
   createBRepStippleMaterial,
   createMorphCloudMaterial,
   createPainterlyWashMaterial,
-} from "/assets/js/spatial-shaders.js?v=202708";
+} from "/assets/js/spatial-shaders.js?v=202709";
 
 const REDUCED_MOTION =
   typeof window !== "undefined" &&
@@ -68,7 +68,6 @@ function initNurembergClock() {
         timeZone: "Europe/Berlin",
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit",
         hour12: false,
         timeZoneName: "short",
       });
@@ -78,7 +77,7 @@ function initNurembergClock() {
     }
   }
   update();
-  setInterval(update, 1000);
+  setInterval(update, 15000);
 }
 
 /* ---------- 3. FULL-VIEWPORT UNBOXED GLSL + 18K-PARTICLE B-REP DIRECTOR ---------- */
@@ -90,7 +89,7 @@ function initSpatialStage() {
   const partBank = document.getElementById("cadPartBank");
   const captionEl = document.getElementById("cadStageCaption");
   const teleSpecEl = document.getElementById("activeSpecimenReadout");
-  const renderStatePill = document.getElementById("renderStatePill");
+  const modeButtons = Array.from(document.querySelectorAll("[data-render-mode]"));
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 80);
@@ -165,12 +164,12 @@ function initSpatialStage() {
   const compiled = [];
   const shortNames = ["Gear", "Coupling", "Manifold", "Heatsink", "Clevis"];
   let activeIdx = 0;
-  let renderMode = "solid"; // Dynamically driven by hover / drag / chapter scroll
+  let renderMode = "solid"; // Explicit user-selected shading mode (smoothly interpolated)
 
-  // Morph animation & autonomous cycle state
+  // Weighted morph animation & calm autonomous specimen cycle
   let morphActive = false;
   let morphStart = 0;
-  const MORPH_DURATION = 960;
+  const MORPH_DURATION = 1650;
   let swappedMidpoint = false;
   let pendingIdx = 0;
   let lastAutoMorphAt = performance.now();
@@ -179,10 +178,8 @@ function initSpatialStage() {
   // Intro convergence animation on initial arrival
   let introStart = performance.now();
 
-  // Interactive orbit & hover-driven mode state
+  // Interactive orbit state (dragging orbits smoothly; hovering never snaps shading modes)
   let isDragging = false;
-  let isHoveringStage = false;
-  let hoverU = 0.25;
   let lastPtrX = 0;
   let lastPtrY = 0;
   let rotY = -0.52;
@@ -199,17 +196,33 @@ function initSpatialStage() {
   const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   const worldHit = new THREE.Vector3();
 
-  const MODE_LABELS = {
-    solid: "IMPASTO SOLID",
-    wire: "B-REP WIREFRAME",
-    cloud: "18K PIGMENT CLOUD",
-  };
+  // Smoothly interpolated material states (zero 1-frame snapping)
+  let curEdgeOpacity = isLightMode() ? 0.34 : 0.30;
+  const curEdgeColor = new THREE.Color(isLightMode() ? 0x1e252e : 0xe8e4db);
+  const targetEdgeColor = new THREE.Color(isLightMode() ? 0x1e252e : 0xe8e4db);
+  let curRingOpacity = isLightMode() ? 0.40 : 0.28;
+  const targetRingColor = new THREE.Color(isLightMode() ? 0xd99288 : 0xc4877e);
 
   function setActiveRenderMode(nextMode) {
-    if (renderMode === nextMode) return;
+    if (nextMode !== "solid" && nextMode !== "wire" && nextMode !== "cloud") return;
     renderMode = nextMode;
-    if (renderStatePill) renderStatePill.textContent = MODE_LABELS[renderMode] || "IMPASTO SOLID";
+    modeButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-render-mode") === renderMode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
   }
+
+  modeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-render-mode");
+      if (target) {
+        lastManualPickAt = performance.now();
+        setActiveRenderMode(target);
+      }
+    });
+  });
+  setActiveRenderMode("solid");
 
   function syncPartTabs(idx) {
     if (!partBank) return;
@@ -338,54 +351,32 @@ function initSpatialStage() {
     })
     .catch(() => {});
 
-  // Hover & drag choreography on Hero open stage (Solid -> Wireframe -> 18k Pigment Cloud)
+  // Calm drag-to-orbit interaction on Hero open stage (no sudden mode switching on hover)
   if (orbitZone) {
-    orbitZone.addEventListener("pointerenter", (e) => {
-      isHoveringStage = true;
-      const r = orbitZone.getBoundingClientRect();
-      hoverU = r.width > 0 ? clamp((e.clientX - r.left) / r.width, 0, 1) : 0.3;
-    });
-
-    orbitZone.addEventListener("pointerleave", () => {
-      isHoveringStage = false;
-      if (!isDragging) {
-        orbitZone.setAttribute("data-cursor", "HOVER WIRE · CLOUD");
-      }
-    });
-
     orbitZone.addEventListener("pointerdown", (e) => {
       isDragging = true;
       lastManualPickAt = performance.now();
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
       orbitZone.setPointerCapture(e.pointerId);
+      orbitZone.setAttribute("data-cursor", "ORBITING");
     });
 
     orbitZone.addEventListener("pointermove", (e) => {
-      const r = orbitZone.getBoundingClientRect();
-      if (r.width > 0) {
-        hoverU = clamp((e.clientX - r.left) / r.width, 0, 1);
-      }
-      if (isDragging) {
-        const dx = e.clientX - lastPtrX;
-        const dy = e.clientY - lastPtrY;
-        lastPtrX = e.clientX;
-        lastPtrY = e.clientY;
-        velY = dx * 0.0065;
-        velX = dy * 0.0052;
-        rotY += velY;
-        rotX = clamp(rotX + velX, -1.15, 1.25);
-        orbitZone.setAttribute("data-cursor", "18K CLOUD · ORBIT");
-      } else if (isHoveringStage) {
-        orbitZone.setAttribute(
-          "data-cursor",
-          hoverU >= 0.52 ? "18K CLOUD · DRAG" : "WIREFRAME · DRAG"
-        );
-      }
+      if (!isDragging) return;
+      const dx = e.clientX - lastPtrX;
+      const dy = e.clientY - lastPtrY;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+      velY = dx * 0.0062;
+      velX = dy * 0.0050;
+      rotY += velY;
+      rotX = clamp(rotX + velX, -1.15, 1.25);
     });
 
     const endDrag = () => {
       isDragging = false;
+      orbitZone.setAttribute("data-cursor", "DRAG TO ORBIT");
     };
     orbitZone.addEventListener("pointerup", endDrag);
     orbitZone.addEventListener("pointercancel", endDrag);
@@ -397,8 +388,8 @@ function initSpatialStage() {
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = -(e.clientY / window.innerHeight) * 2 + 1;
       pointerNDC.set(nx, ny);
-      targetParallaxX = nx * 0.11;
-      targetParallaxY = -ny * 0.08;
+      targetParallaxX = nx * 0.09;
+      targetParallaxY = -ny * 0.065;
     },
     { passive: true }
   );
@@ -409,20 +400,8 @@ function initSpatialStage() {
   window.addEventListener("pxl-theme-change", () => {
     const light = isLightMode();
     targetLightMode = light ? 1.0 : 0.0;
-    ringMat.color.setHex(light ? 0xd99288 : 0xc4877e);
-    updateEdgeStyle(1.0);
+    targetRingColor.setHex(light ? 0xd99288 : 0xc4877e);
   });
-
-  function updateEdgeStyle(scrollPresence) {
-    const light = isLightMode();
-    if (renderMode === "wire") {
-      edgeMat.color.setHex(light ? 0x2c78a3 : 0x74b9df);
-    } else {
-      edgeMat.color.setHex(light ? 0x1e252e : 0xe8e4db);
-    }
-    const baseOp = renderMode === "cloud" ? 0.06 : renderMode === "wire" ? 0.86 : light ? 0.38 : 0.34;
-    edgeMat.opacity = baseOp * (0.28 + 0.72 * scrollPresence);
-  }
 
   function computeTargetPlacement(scrollNorm) {
     const w = window.innerWidth;
@@ -445,14 +424,14 @@ function initSpatialStage() {
       const zoneWorldH = (r.height / h) * visibleH;
 
       if (w >= 1024) {
-        // Desktop: fit cleanly inside right #heroOrbitZone with clear margin from left copy
+        // Desktop: fit cleanly inside right #heroOrbitZone with balanced Full HD gallery proportion
         const heroX = ndcX * (visibleW * 0.5);
-        const heroY = clamp(ndcY * (visibleH * 0.5), -0.22, 0.24);
-        const heroScale = clamp(Math.min(zoneWorldW * 0.86, visibleH * 0.68) / 2.18, 0.52, 0.82);
+        const heroY = clamp(ndcY * (visibleH * 0.5), -0.20, 0.22);
+        const heroScale = clamp(Math.min(zoneWorldW * 0.84, visibleH * 0.64) / 2.22, 0.50, 0.78);
 
-        const scrolledX = visibleW * 0.25;
-        const scrolledY = -0.06;
-        const scrolledScale = heroScale * 1.16;
+        const scrolledX = w >= 1680 ? visibleW * 0.31 : visibleW * 0.26;
+        const scrolledY = -0.04;
+        const scrolledScale = heroScale * 1.12;
 
         return {
           x: heroX + (scrolledX - heroX) * scrollNorm,
@@ -529,143 +508,148 @@ function initSpatialStage() {
       );
     }
 
-    // Smooth placement & scale
+    // Smooth placement & scale (weighted luxury easing)
     const targetPlace = computeTargetPlacement(scrollSmooth);
-    curPosX += (targetPlace.x - curPosX) * 0.09;
-    curPosY += (targetPlace.y - curPosY) * 0.09;
-    curScale += (targetPlace.scale - curScale) * 0.09;
+    curPosX += (targetPlace.x - curPosX) * 0.075;
+    curPosY += (targetPlace.y - curPosY) * 0.075;
+    curScale += (targetPlace.scale - curScale) * 0.075;
     sculptureRoot.position.set(curPosX, curPosY, 0);
     sculptureRoot.scale.setScalar(curScale);
 
-    // Rotation: gentle continuous spin + drag inertia + scroll rotation
+    // Rotation: calm continuous gallery turntable + drag inertia + scroll spin
     if (!isDragging) {
-      rotY += velY + (REDUCED_MOTION ? 0 : 0.0032);
+      rotY += velY + (REDUCED_MOTION ? 0 : 0.0024);
       rotX = clamp(rotX + velX, -1.15, 1.25);
       velY *= 0.92;
       velX *= 0.92;
     }
-    curParallaxX += (targetParallaxX - curParallaxX) * 0.07;
-    curParallaxY += (targetParallaxY - curParallaxY) * 0.07;
+    curParallaxX += (targetParallaxX - curParallaxX) * 0.055;
+    curParallaxY += (targetParallaxY - curParallaxY) * 0.055;
 
-    const scrollSpin = window.scrollY * 0.00085;
+    const scrollSpin = window.scrollY * 0.0007;
     tiltGroup.rotation.y = rotY + scrollSpin + curParallaxX;
     tiltGroup.rotation.x = rotX + curParallaxY;
 
-    // Autonomous living choreography & pointer-driven Solid / Wire / Cloud mode
-    if (heroPresence > 0.35) {
-      if (isDragging) {
-        setActiveRenderMode("cloud");
-      } else if (isHoveringStage) {
-        setActiveRenderMode(hoverU >= 0.52 ? "cloud" : "wire");
-      } else {
-        setActiveRenderMode("solid");
-      }
-
-      // Auto-morph smoothly across the 5 OpenCascade specimens every 8.5s when idle
-      if (
-        !REDUCED_MOTION &&
-        compiled.length > 1 &&
-        !morphActive &&
-        !isDragging &&
-        !isHoveringStage &&
-        now - lastAutoMorphAt > 8500 &&
-        now - lastManualPickAt > 12000
-      ) {
-        const nextIdx = (activeIdx + 1) % compiled.length;
-        lastAutoMorphAt = now;
-        syncPartTabs(nextIdx);
-        triggerMorph(nextIdx);
-      }
-    } else {
-      // Scrolled down: smoothly vary background architectural mode by scroll chapter
-      const scrollRatio = clamp(window.scrollY / docMax, 0, 1);
-      if (scrollRatio < 0.34) setActiveRenderMode("wire");
-      else if (scrollRatio < 0.62) setActiveRenderMode("solid");
-      else if (scrollRatio < 0.84) setActiveRenderMode("cloud");
-      else setActiveRenderMode("wire");
+    // Calm autonomous specimen morphing across the 5 OpenCascade parts (both in Hero & background)
+    if (
+      !REDUCED_MOTION &&
+      compiled.length > 1 &&
+      !morphActive &&
+      !isDragging &&
+      now - lastAutoMorphAt > 11000 &&
+      now - lastManualPickAt > 14000
+    ) {
+      const nextIdx = (activeIdx + 1) % compiled.length;
+      lastAutoMorphAt = now;
+      syncPartTabs(nextIdx);
+      triggerMorph(nextIdx);
     }
 
-    // Intro particle convergence (0..950ms) & active specimen morph
-    let dissolveTarget = renderMode === "solid" ? 0.0 : 1.0;
-
-    // Gentle living wireframe shimmer pulse every ~7s when idle on Solid in Hero
-    if (!REDUCED_MOTION && !morphActive && heroPresence > 0.5 && renderMode === "solid") {
-      const cycle = (tSec % 7.2) / 7.2;
-      if (cycle > 0.72 && cycle < 0.94) {
-        const pulse = Math.sin(((cycle - 0.72) / 0.22) * Math.PI);
-        dissolveTarget = Math.max(dissolveTarget, pulse * 0.42);
-      }
-    }
+    // Weighted S-curve morph & intro convergence (zero sudden cuts or snaps)
+    const light = isLightMode();
+    let dissolveTarget = renderMode === "solid" ? 0.0 : renderMode === "wire" ? 0.92 : 1.0;
+    let morphSolidMask = 1.0;
+    let morphEdgeMask = 1.0;
+    let morphCloudBoost = 0.0;
+    let targetDispersion = 0.0;
 
     if (morphActive) {
       const p = clamp((now - morphStart) / MORPH_DURATION, 0, 1);
+      const bell = Math.sin(p * Math.PI);
       cloudMat.uniforms.uMorph.value = p;
-      cloudMat.uniforms.uDispersion.value = 1.0;
+      targetDispersion = bell * 0.92;
+      morphEdgeMask = 1.0 - bell * 0.86;
+      morphCloudBoost = bell * (0.42 + 0.48 * heroPresence);
 
-      // Dissolve solid out during first half, swap mesh at 0.50, crystallize in during second half
-      if (p < 0.5) {
-        dissolveTarget = Math.max(dissolveTarget, p * 2.0);
+      if (p < 0.46) {
+        const outT = p / 0.46;
+        morphSolidMask = Math.pow(1.0 - outT, 1.5);
+        dissolveTarget = Math.max(dissolveTarget, outT);
+      } else if (p < 0.54) {
+        morphSolidMask = 0.0;
+        dissolveTarget = 1.0;
+        if (!swappedMidpoint) {
+          swappedMidpoint = true;
+          mountSolidAndEdges(pendingIdx);
+        }
       } else {
         if (!swappedMidpoint) {
           swappedMidpoint = true;
           mountSolidAndEdges(pendingIdx);
         }
+        const inT = (p - 0.54) / 0.46;
+        morphSolidMask = Math.pow(inT, 1.5);
         if (renderMode === "solid") {
-          dissolveTarget = (1.0 - p) * 2.0;
+          dissolveTarget = 1.0 - inT;
         }
       }
 
       if (p >= 1.0) {
         morphActive = false;
-        cloudMat.uniforms.uDispersion.value = 0.0;
       }
     } else {
-      const introElapsed = clamp((now - introStart) / 1050, 0, 1);
+      const introElapsed = clamp((now - introStart) / 1300, 0, 1);
       if (introElapsed < 1 && !REDUCED_MOTION) {
         const inv = 1.0 - introElapsed;
-        cloudMat.uniforms.uDispersion.value = inv * inv * 0.85;
-        if (renderMode === "solid") dissolveTarget = inv * 0.9;
-      } else {
-        cloudMat.uniforms.uDispersion.value *= 0.9;
+        targetDispersion = inv * inv * 0.72;
+        if (renderMode === "solid") dissolveTarget = inv * 0.85;
       }
     }
 
-    // Smoothly blend shader uniforms for render mode & scroll blueprint transition
-    const curDissolve = solidMat.uniforms.uDissolve.value;
-    solidMat.uniforms.uDissolve.value += (dissolveTarget - curDissolve) * 0.16;
+    // Silky, uniform 60fps exponential damping across ALL materials (no sudden type jumps)
+    const ease = 0.055;
+    solidMat.uniforms.uDissolve.value += (dissolveTarget - solidMat.uniforms.uDissolve.value) * 0.065;
 
-    const targetSolidOpacity =
-      renderMode === "solid" ? 0.12 + 0.88 * heroPresence : 0.0;
-    solidMat.uniforms.uOpacity.value +=
-      (targetSolidOpacity - solidMat.uniforms.uOpacity.value) * 0.12;
+    const baseSolidOp = renderMode === "solid" ? (0.16 + 0.84 * heroPresence) : 0.0;
+    const targetSolidOp = baseSolidOp * morphSolidMask;
+    solidMat.uniforms.uOpacity.value += (targetSolidOp - solidMat.uniforms.uOpacity.value) * ease;
 
     const targetCloudMode = renderMode === "cloud" ? 1.0 : 0.0;
-    cloudMat.uniforms.uCloudMode.value +=
-      (targetCloudMode - cloudMat.uniforms.uCloudMode.value) * 0.12;
+    cloudMat.uniforms.uCloudMode.value += (targetCloudMode - cloudMat.uniforms.uCloudMode.value) * ease;
 
-    const targetCloudOp =
+    const baseCloudOp =
       renderMode === "cloud"
-        ? 0.28 + 0.68 * heroPresence
+        ? 0.28 + 0.66 * heroPresence
         : renderMode === "wire"
-          ? 0.20 + 0.42 * heroPresence
-          : 0.18 + 0.62 * heroPresence;
-    cloudMat.uniforms.uOpacity.value +=
-      (targetCloudOp - cloudMat.uniforms.uOpacity.value) * 0.12;
+          ? 0.14 + 0.28 * heroPresence
+          : 0.12 + 0.36 * heroPresence;
+    const targetCloudOp = Math.min(0.95, Math.max(baseCloudOp, morphCloudBoost));
+    cloudMat.uniforms.uOpacity.value += (targetCloudOp - cloudMat.uniforms.uOpacity.value) * ease;
 
-    const targetHalo = 1.0 + scrollSmooth * 1.35;
-    cloudMat.uniforms.uHaloAmp.value +=
-      (targetHalo - cloudMat.uniforms.uHaloAmp.value) * 0.08;
+    cloudMat.uniforms.uDispersion.value += (targetDispersion - cloudMat.uniforms.uDispersion.value) * 0.085;
 
-    measureRing.material.opacity = (isLightMode() ? 0.44 : 0.30) * (0.25 + 0.75 * heroPresence);
-    updateEdgeStyle(heroPresence);
+    const targetHalo = 1.0 + scrollSmooth * 1.15;
+    cloudMat.uniforms.uHaloAmp.value += (targetHalo - cloudMat.uniforms.uHaloAmp.value) * 0.06;
 
-    // Project cursor ray into sculpture local coordinates for subtle particle repulsion
+    // Smoothly interpolate B-Rep edges (color + opacity) so Solid <-> Wire <-> Cloud never snaps
+    if (renderMode === "wire") {
+      targetEdgeColor.setHex(light ? 0x2c78a3 : 0x74b9df);
+    } else if (renderMode === "cloud") {
+      targetEdgeColor.setHex(light ? 0x317da8 : 0x74b9df);
+    } else {
+      targetEdgeColor.setHex(light ? 0x1e252e : 0xe8e4db);
+    }
+    curEdgeColor.lerp(targetEdgeColor, ease);
+    edgeMat.color.copy(curEdgeColor);
+
+    const baseEdgeOp =
+      renderMode === "cloud" ? 0.04 : renderMode === "wire" ? (light ? 0.78 : 0.82) : light ? 0.34 : 0.30;
+    const targetEdgeOp = baseEdgeOp * (0.28 + 0.72 * heroPresence) * morphEdgeMask;
+    curEdgeOpacity += (targetEdgeOp - curEdgeOpacity) * ease;
+    edgeMat.opacity = curEdgeOpacity;
+
+    const targetRingOp = (light ? 0.40 : 0.28) * (0.22 + 0.78 * heroPresence);
+    curRingOpacity += (targetRingOp - curRingOpacity) * ease;
+    ringMat.opacity = curRingOpacity;
+    ringMat.color.lerp(targetRingColor, 0.06);
+
+    // Project cursor ray into sculpture local coordinates for subtle particle drift
     if (pointerNDC.x < 10 && heroPresence > 0.25) {
       raycaster.setFromCamera(pointerNDC, camera);
       hitPlane.constant = -sculptureRoot.position.z;
       if (raycaster.ray.intersectPlane(hitPlane, worldHit)) {
         tiltGroup.worldToLocal(worldHit);
-        cloudMat.uniforms.uPointerLocal.value.lerp(worldHit, 0.22);
+        cloudMat.uniforms.uPointerLocal.value.lerp(worldHit, 0.16);
       }
     } else {
       cloudMat.uniforms.uPointerLocal.value.set(99, 99, 99);
@@ -928,12 +912,14 @@ function initSpineAndKinematics() {
       arcsSvg.style.transform = `translate3d(0, ${(-pct * 34).toFixed(1)}px, 0)`;
     }
 
-    // Active chapter spy
+    document.body.classList.toggle("is-scrolled", window.scrollY > 140);
+
+    // Active chapter spy using exact viewport bounding rect
     if (sections.length) {
-      const probeY = window.scrollY + window.innerHeight * 0.34;
+      const triggerY = window.innerHeight * 0.38;
       let currentId = sections[0].id;
       for (const sec of sections) {
-        if (sec.offsetTop <= probeY) currentId = sec.id;
+        if (sec.getBoundingClientRect().top <= triggerY) currentId = sec.id;
       }
       navLinks.forEach((a) => {
         a.classList.toggle("is-active", a.getAttribute("href") === `#${currentId}`);

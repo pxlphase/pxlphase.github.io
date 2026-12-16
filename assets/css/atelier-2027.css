@@ -10,10 +10,10 @@
   --bg-stage: #ece9e1;
   --bg-subtle: rgba(24, 25, 27, 0.036);
 
-  --line: rgba(24, 25, 27, 0.11);
-  --line-frame: rgba(218, 144, 134, 0.62);
-  --line-grid: rgba(56, 126, 166, 0.08);
-  --line-strong: rgba(24, 25, 27, 0.30);
+  --line: rgba(24, 25, 27, 0.10);
+  --line-frame: rgba(218, 144, 134, 0.56);
+  --line-grid: rgba(56, 126, 166, 0.055);
+  --line-strong: rgba(24, 25, 27, 0.28);
 
   --ink: #18191b;
   --ink-2: #414650;
@@ -289,7 +289,7 @@ html[data-theme="dark"] .optical-arcs {
   font-size: 0.74rem;
   color: var(--ink-3);
   padding: 2px 0;
-  transition: color 0.18s ease, transform 0.18s ease;
+  transition: color 0.16s ease, transform 0.16s ease;
 }
 
 .spine-nav a:hover {
@@ -302,16 +302,17 @@ html[data-theme="dark"] .optical-arcs {
   color: var(--ink-3);
   opacity: 0.75;
   min-width: 16px;
+  transition: color 0.16s ease, opacity 0.16s ease;
 }
 
 .spine-nav a .nav-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--ink);
   opacity: 0;
   transform: scale(0.4);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease;
   align-self: center;
 }
 
@@ -393,16 +394,34 @@ html[data-theme="dark"] .optical-arcs {
   background: currentColor;
 }
 
-.render-state-pill {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
+.mode-pill-group {
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--line-frame);
   background: var(--bg-panel);
-  padding: 2px 7px;
-  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2px;
+  gap: 2px;
+}
+
+.mode-pill-group .v-switch {
+  padding: 4px 9px;
+  font-size: 0.62rem;
+}
+
+.specimen-controls-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--line-frame);
+  opacity: 0.75;
 }
 
 /* ==========================================================================
@@ -411,22 +430,28 @@ html[data-theme="dark"] .optical-arcs {
 .telemetry-corner {
   position: fixed;
   right: 30px;
-  top: 25px;
+  top: 23px;
   z-index: 75;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 11px;
+  gap: 9px;
+  padding: 4px 10px;
   background: var(--bg-panel);
   border: 1px solid var(--line);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.63rem;
   letter-spacing: 0.03em;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
+  opacity: 0.88;
+  transition: opacity 0.35s ease;
+}
+
+body.is-scrolled .telemetry-corner {
+  opacity: 0.45;
 }
 
 .tele-pip {
@@ -529,13 +554,15 @@ html[data-theme="dark"] .optical-arcs {
 .spatial-canvas {
   position: relative;
   z-index: 10;
-  width: 100%;
-  padding: 34px clamp(36px, 3.6vw, 72px) 96px clamp(232px, 16vw, 268px);
+  width: min(1460px, calc(100% - 220px));
+  margin-left: max(220px, calc(50% - 690px));
+  margin-right: auto;
+  padding: 36px clamp(40px, 4.8vw, 84px) 96px clamp(36px, 3.8vw, 68px);
 }
 
 .chapter {
-  padding-top: 118px;
-  scroll-margin-top: 68px;
+  padding-top: 100px;
+  scroll-margin-top: 64px;
 }
 
 .chapter-head {
@@ -607,18 +634,18 @@ html[data-theme="dark"] .optical-arcs {
    6. CHAPTER 00 : UNBOXED SCULPTURAL HERO + SPECIMEN MORPH BAR
    ========================================================================== */
 .hero-spatial {
-  min-height: calc(100vh - 68px);
+  min-height: calc(100vh - 72px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: 38px;
-  gap: 32px;
+  padding-top: 34px;
+  gap: 28px;
 }
 
 .hero-stage-grid {
   display: grid;
-  grid-template-columns: minmax(320px, 40%) minmax(0, 1fr);
-  gap: clamp(28px, 3.5vw, 60px);
+  grid-template-columns: minmax(340px, 44%) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
   align-items: center;
   flex: 1;
 }
@@ -629,21 +656,21 @@ html[data-theme="dark"] .optical-arcs {
 }
 
 .hero-kicker {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
 .hero-title {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 5.1vw, 4.35rem);
+  font-size: clamp(2.35rem, 3.35vw, 3.4rem);
   font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
   color: var(--ink);
 }
 
@@ -696,7 +723,7 @@ html[data-theme="dark"] .optical-arcs {
 .hero-orbit-zone {
   position: relative;
   width: 100%;
-  min-height: 460px;
+  min-height: 430px;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -711,7 +738,7 @@ html[data-theme="dark"] .optical-arcs {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 28px;
+  gap: 18px;
   padding-top: 16px;
   border-top: 1px solid var(--line-frame);
   flex-wrap: wrap;
@@ -752,12 +779,12 @@ html[data-theme="dark"] .optical-arcs {
   -webkit-backdrop-filter: blur(10px);
   color: var(--ink-2);
   font-family: var(--font-mono);
-  font-size: 0.69rem;
-  padding: 6px 11px;
+  font-size: 0.67rem;
+  padding: 5px 9px;
   cursor: pointer;
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
   transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
 
@@ -863,6 +890,7 @@ html[data-theme="dark"] .spec-tab.is-active {
 .ledger-sheet {
   display: grid;
   grid-template-columns: 1.24fr 0.76fr;
+  padding: 6px 24px;
   border-top: 1px solid var(--line-frame);
   border-bottom: 1px solid var(--line-frame);
   background: var(--bg-panel);
@@ -1124,23 +1152,27 @@ html[data-theme="dark"] .spec-tab.is-active {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s var(--ease-out-expo);
+  filter: saturate(0.92) contrast(0.98);
+  transition: transform 0.45s var(--ease-out-expo), filter 0.35s ease;
 }
 
 .sm-quad-tile:hover img {
-  transform: scale(1.05);
+  transform: scale(1.04);
+  filter: saturate(1) contrast(1);
 }
 
 .sm-quad-cap {
   position: absolute;
-  left: 7px;
+  left: 6px;
   bottom: 6px;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.04em;
+  font-size: 0.56rem;
+  letter-spacing: 0.05em;
   color: #f4f2ec;
-  background: rgba(24, 25, 27, 0.70);
-  padding: 1px 6px;
+  background: rgba(24, 25, 27, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 2px 6px;
   pointer-events: none;
 }
 
@@ -1282,26 +1314,47 @@ html[data-theme="dark"] .spec-tab.is-active {
 .cinema-mosaic {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 32px 24px;
+  gap: 26px 22px;
   align-items: start;
 }
 
 .cinema-item {
   appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 0;
+  border: 1px solid var(--line-frame);
+  background: var(--bg-panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 12px 12px 14px;
   text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   width: 100%;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.cinema-item:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
 }
 
 .cinema-item.c-wide-left  { grid-column: 1 / 8; }
-.cinema-item.c-sub-right  { grid-column: 8 / 13; margin-top: 38px; }
+.cinema-item.c-sub-right  { grid-column: 8 / 13; margin-top: 24px; }
 .cinema-item.c-sub-left   { grid-column: 1 / 6; }
-.cinema-item.c-wide-right { grid-column: 6 / 13; margin-top: 28px; }
+.cinema-item.c-wide-right { grid-column: 6 / 13; margin-top: 18px; }
+
+.cinema-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
 
 .cinema-frame.is-portrait-crop {
   aspect-ratio: 4 / 3.45;
@@ -1388,49 +1441,45 @@ html[data-theme="dark"] .spec-tab.is-active {
 .cinema-frame {
   position: relative;
   aspect-ratio: 16 / 9.2;
-  background: #000000;
-  border: 1px solid var(--line-frame);
+  background: #0d0e12;
+  border: 1px solid var(--line);
   overflow: hidden;
   margin-bottom: 10px;
   transition: border-color 0.2s ease;
 }
 
 .cinema-item:hover .cinema-frame {
-  border-color: var(--accent-warm);
+  border-color: var(--line-strong);
 }
 
 .cinema-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.08) translateY(var(--py, 0px));
+  transform: scale(1.06) translateY(var(--py, 0px));
   transition: opacity 0.3s ease;
 }
 
 .cinema-gate-hud {
   position: absolute;
-  inset: 10px;
+  right: 9px;
+  bottom: 9px;
   pointer-events: none;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.cg-row {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  color: #ece9e1;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  align-items: center;
 }
 
 .cg-play-badge {
-  color: var(--accent-warm);
-  background: rgba(8, 9, 13, 0.78);
-  border: 1px solid rgba(236, 233, 225, 0.22);
-  padding: 2px 7px;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.05em;
+  color: #f3f0e9;
+  background: rgba(24, 25, 27, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(243, 240, 233, 0.20);
+  padding: 2px 8px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .cinema-item:hover .cg-play-badge {
@@ -2178,7 +2227,17 @@ html[data-theme="dark"] .case-plate.is-cad img {
   }
 
   .spatial-canvas {
+    width: 100%;
+    margin-left: 0;
     padding: 20px 26px 80px;
+  }
+
+  .ledger-sheet {
+    padding: 4px 16px;
+  }
+
+  .dock-sep {
+    display: none;
   }
 
   .hero-spatial {

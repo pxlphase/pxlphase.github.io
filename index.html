@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202708">
+  <link rel="stylesheet" href="/assets/css/atelier-2027.css?v=202709">
 
   <script type="application/ld+json">
   {
@@ -112,7 +112,7 @@
   <!-- TOP-RIGHT LIVE OPTICAL TELEMETRY -->
   <div class="telemetry-corner" aria-label="Nuremberg telemetry">
     <span class="tele-pip" aria-hidden="true"></span>
-    <span>NUREMBERG · 49.45°N 11.08°E</span>
+    <span>NUREMBERG</span>
     <span class="tele-sep" aria-hidden="true">/</span>
     <span id="nurembergClock">CET</span>
     <span class="tele-sep" aria-hidden="true">/</span>
@@ -145,23 +145,30 @@
           </div>
         </div>
 
-        <!-- Open spatial stage: hovering shifts smoothly Solid -> Wireframe -> 18k Pigment Cloud; dragging orbits -->
+        <!-- Open spatial stage: calm drag-to-orbit with explicit Solid / Wire / Cloud controls below -->
         <div
           class="hero-orbit-zone"
           id="heroOrbitZone"
-          data-cursor="HOVER WIRE · CLOUD"
+          data-cursor="DRAG TO ORBIT"
           role="region"
-          aria-label="Interactive OpenCascade B-Rep 3D sculpture: hover to inspect wireframe and 18,000-particle cloud, drag to orbit"
+          aria-label="Interactive OpenCascade B-Rep 3D sculpture: drag to orbit"
         ></div>
       </div>
 
       <div class="hero-bottom-strip">
         <div class="specimen-dock">
           <div class="specimen-meta-line">
-            <span class="render-state-pill" id="renderStatePill">IMPASTO SOLID</span>
             <span id="cadStageCaption"><strong>SPUR GEAR // DIN 6885</strong> · 82 B-Rep faces · 18 teeth · m=2.0 · IoU 0.958</span>
           </div>
-          <div class="specimen-tabs" id="cadPartBank" aria-label="Morph 18,000-particle OpenCascade B-Rep specimen"></div>
+          <div class="specimen-controls-row">
+            <div class="specimen-tabs" id="cadPartBank" aria-label="Morph 18,000-particle OpenCascade B-Rep specimen"></div>
+            <span class="dock-sep" aria-hidden="true"></span>
+            <div class="mode-pill-group" role="group" aria-label="3D shading mode">
+              <button type="button" class="v-switch is-active" data-render-mode="solid"><span class="sq" aria-hidden="true"></span>Solid</button>
+              <button type="button" class="v-switch" data-render-mode="wire"><span class="sq" aria-hidden="true"></span>Wire</button>
+              <button type="button" class="v-switch" data-render-mode="cloud"><span class="sq" aria-hidden="true"></span>Cloud</button>
+            </div>
+          </div>
         </div>
 
         <div class="hero-portals" aria-label="Featured live studies">
@@ -475,9 +482,12 @@
           <div class="cinema-frame">
             <img src="/assets/media/reel_genuary_black.jpg" alt="Genuary 2025 Black on Black dark specular ferrofluid relief" loading="lazy">
             <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.A // SDF NORMALS</span><span>TC 00:17</span></div>
-              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+              <span class="cg-play-badge">▶ 00:17</span>
             </div>
+          </div>
+          <div class="cinema-meta-bar">
+            <span>03.A · SDF Normals</span>
+            <span>GLSL / TouchDesigner</span>
           </div>
           <div class="cinema-head">
             <h3>Genuary 2025: Black on Black</h3>
@@ -498,9 +508,12 @@
           <div class="cinema-frame is-portrait-crop">
             <img src="/assets/media/reel_interactive_blume.jpg" alt="Interactive Blume GPU particle torus" loading="lazy">
             <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.B // GPU PARTICLES</span><span>TC 00:28</span></div>
-              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+              <span class="cg-play-badge">▶ 00:28</span>
             </div>
+          </div>
+          <div class="cinema-meta-bar">
+            <span>03.B · GPU Particles</span>
+            <span>Curl Field</span>
           </div>
           <div class="cinema-head">
             <h3>Interactive Blume</h3>
@@ -521,9 +534,12 @@
           <div class="cinema-frame is-portrait-crop">
             <img src="/assets/media/reel_bittersweet.jpg" alt="Bittersweet urban cartography and procedural relief study" style="object-position:center 46%;" loading="lazy">
             <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.C // CARTOGRAPHY</span><span>TC 00:22</span></div>
-              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+              <span class="cg-play-badge">▶ 00:22</span>
             </div>
+          </div>
+          <div class="cinema-meta-bar">
+            <span>03.C · Cartography</span>
+            <span>Chromatic Relief</span>
           </div>
           <div class="cinema-head">
             <h3>Bittersweet</h3>
@@ -544,9 +560,12 @@
           <div class="cinema-frame">
             <img src="/assets/media/reel_vh_lines.jpg" alt="Genuary 2025 orthographic vertical and horizontal line lattice" loading="lazy">
             <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.D // ORTHOGONAL LINES</span><span>TC 00:22</span></div>
-              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+              <span class="cg-play-badge">▶ 00:22</span>
             </div>
+          </div>
+          <div class="cinema-meta-bar">
+            <span>03.D · Orthogonal Lines</span>
+            <span>Subdivision Grid</span>
           </div>
           <div class="cinema-head">
             <h3>Vertical &amp; Horizontal Lines</h3>
@@ -567,9 +586,12 @@
           <div class="cinema-frame">
             <img src="/assets/media/reel_rorschach.jpg" alt="Bilateral ink-symmetry procedural fluid shader study" loading="lazy">
             <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.E // SYMMETRY FLUID</span><span>TC 00:16</span></div>
-              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+              <span class="cg-play-badge">▶ 00:16</span>
             </div>
+          </div>
+          <div class="cinema-meta-bar">
+            <span>03.E · Symmetry Fluid</span>
+            <span>Feedback Buffer</span>
           </div>
           <div class="cinema-head">
             <h3>not Rorschach!!</h3>
@@ -590,9 +612,12 @@
           <div class="cinema-frame is-portrait-crop is-loop-poster">
             <img src="/assets/media/loop_flux_gleam.webp" alt="Flux, Gleam, Luster looping shader poster study" style="object-position:center 38%;" loading="lazy">
             <div class="cinema-gate-hud" aria-hidden="true">
-              <div class="cg-row"><span>GATE 03.F // POSTER SHADER</span><span>TC 00:13</span></div>
-              <div class="cg-row"><span></span><span class="cg-play-badge">▶ LAUNCH</span></div>
+              <span class="cg-play-badge">▶ 00:13</span>
             </div>
+          </div>
+          <div class="cinema-meta-bar">
+            <span>03.F · Poster Shader</span>
+            <span>Kinetic Series</span>
           </div>
           <div class="cinema-head">
             <h3>Flux, Gleam, Luster</h3>
@@ -811,6 +836,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/js/atelier-studio.js?v=202708"></script>
+  <script type="module" src="/assets/js/atelier-studio.js?v=202709"></script>
 </body>
 </html>
