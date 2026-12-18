@@ -1,7 +1,5 @@
 # pxlphase.github.io
 
-Computational and generative systems portfolio for **Amin Rasti Pour** (`pxlphase`), deployed to [https://pxlphase.github.io/](https://pxlphase.github.io/) via GitHub Actions.
-
 ## Routes
 
 - `/` : Hero with interactive Three.js OpenCascade B-Rep viewer, background & technical stack, 4 flagship case study summaries, real-time graphics & solvers, and industrial design archive
